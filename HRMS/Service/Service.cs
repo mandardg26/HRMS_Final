@@ -36,7 +36,7 @@ public class Service : IHrmsInterface
 
                 return user;
             }
-            if (r["Email"].Equals(u.Email) && r["PasswordHash"].Equals(u.PasswordHash) && r["RoleName"].Equals("User"))
+            if (r["Email"].Equals(u.Email) && r["PasswordHash"].Equals(u.PasswordHash) && r["RoleName"].Equals("Employee"))
             {
                 return user;
             }

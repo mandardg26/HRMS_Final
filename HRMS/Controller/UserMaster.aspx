@@ -1,4 +1,4 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/UserWeb.Master" AutoEventWireup="true" CodeBehind="UserMaster.aspx.cs" Inherits="HRMS.WebForm2" %>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Controller/UserWeb.Master" AutoEventWireup="true" CodeBehind="UserMaster.aspx.cs" Inherits="HRMS.WebForm2" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
 </asp:Content>

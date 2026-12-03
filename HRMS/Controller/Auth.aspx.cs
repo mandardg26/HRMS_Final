@@ -31,18 +31,18 @@ namespace HRMS
             {
                 if (usdata.RoleName.Equals("Admin"))
                 {
-                    Session["Usession"] = usdata.Email;
-                    Response.Redirect("~/Admin.aspx");
+                    Session["Admin"] = usdata.Email;
+                    Response.Redirect("~/Controller/Admin.aspx");
                 }
-                else if (usdata.RoleName.Equals("User"))
+                else if (usdata.RoleName.Equals("Employee"))
                 {
-                    Session["Usession"] = usdata.Email;
-                    Response.Redirect("~/UserMaster.aspx");
+                    Session["User"] = usdata.Email;
+                    Response.Redirect("~/Controller/UserMaster.aspx");
                 }
                 else if (usdata.RoleName.Equals("Manager"))
                 {
-                    Session["Usession"] = usdata.Email;
-                    Response.Redirect("~/Manager.aspx");
+                    Session["Manager"] = usdata.Email;
+                    Response.Redirect("~/Controller/Manager.aspx");
                 }
             }
         }

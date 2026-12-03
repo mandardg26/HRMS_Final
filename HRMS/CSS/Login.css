@@ -198,3 +198,28 @@ body {
         font-size: 14px;
     }
 }
+
+/* Main Page Layout */
+.page-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* Left Side Image */
+.left-section {
+    width: 50%;
+    background-image: url('../assets/login-image.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Right Side Login Form */
+.right-section {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}

@@ -13,7 +13,7 @@
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
-    <link href="<%= ResolveUrl("~/CSS/Login.css") %>" rel="stylesheet" />
+  <link href="../CSS/Login.css" rel="stylesheet" />
 </head>
 
 <body>
@@ -22,16 +22,16 @@
 
     <div class="page-container">
 
-        <div class="left-section">
-        </div>
+         <div class="left-section">
+        <img src="../assets/login-image.jpg" alt="Login Image" />
+    </div>
 
         <div class="right-section">
 
             <div class="login-container">
 
                 <div class="logo">
-                    <img src="<%= ResolveUrl("~/assets/masstech-logo.png") %>"
-                         alt="Masstech Business Solutions" />
+                   <img src="../assets/masstech-logo.png" alt="Masstech Business Solutions" />
                 </div>
 
                 <div class="login-heading">

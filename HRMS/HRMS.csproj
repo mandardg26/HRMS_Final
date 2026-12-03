@@ -1996,68 +1996,68 @@
     <Content Include="assets\plugins\twitter-bootstrap-wizard\prettify.js" />
     <Content Include="CSS\Login.css" />
     <Content Include="Web.config" />
-    <Content Include="Auth.aspx" />
-    <Content Include="Admin.aspx" />
-    <Content Include="UserMaster.aspx" />
-    <Content Include="Manager.aspx" />
+    <Content Include="Controller\Auth.aspx" />
+    <Content Include="Controller\Admin.aspx" />
+    <Content Include="Controller\UserMaster.aspx" />
+    <Content Include="Controller\Manager.aspx" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Admin.Master.cs">
+    <Compile Include="Controller\Admin.Master.cs">
       <DependentUpon>Admin.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Admin.Master.designer.cs">
+    <Compile Include="Controller\Admin.Master.designer.cs">
       <DependentUpon>Admin.Master</DependentUpon>
     </Compile>
     <Compile Include="Interface\IHrmsInterface.cs" />
-    <Compile Include="Manager.Master.cs">
+    <Compile Include="Controller\Manager.Master.cs">
       <DependentUpon>Manager.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Manager.Master.designer.cs">
+    <Compile Include="Controller\Manager.Master.designer.cs">
       <DependentUpon>Manager.Master</DependentUpon>
     </Compile>
     <Compile Include="Models\UserModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Auth.aspx.cs">
+    <Compile Include="Controller\Auth.aspx.cs">
       <DependentUpon>Auth.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Auth.aspx.designer.cs">
+    <Compile Include="Controller\Auth.aspx.designer.cs">
       <DependentUpon>Auth.aspx</DependentUpon>
     </Compile>
     <Compile Include="Service\Service.cs" />
-    <Compile Include="UserWeb.Master.cs">
+    <Compile Include="Controller\UserWeb.Master.cs">
       <DependentUpon>UserWeb.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="UserWeb.Master.designer.cs">
+    <Compile Include="Controller\UserWeb.Master.designer.cs">
       <DependentUpon>UserWeb.Master</DependentUpon>
     </Compile>
-    <Compile Include="Admin.aspx.cs">
+    <Compile Include="Controller\Admin.aspx.cs">
       <DependentUpon>Admin.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Admin.aspx.designer.cs">
+    <Compile Include="Controller\Admin.aspx.designer.cs">
       <DependentUpon>Admin.aspx</DependentUpon>
     </Compile>
-    <Compile Include="UserMaster.aspx.cs">
+    <Compile Include="Controller\UserMaster.aspx.cs">
       <DependentUpon>UserMaster.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="UserMaster.aspx.designer.cs">
+    <Compile Include="Controller\UserMaster.aspx.designer.cs">
       <DependentUpon>UserMaster.aspx</DependentUpon>
     </Compile>
-    <Compile Include="Manager.aspx.cs">
+    <Compile Include="Controller\Manager.aspx.cs">
       <DependentUpon>Manager.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Manager.aspx.designer.cs">
+    <Compile Include="Controller\Manager.aspx.designer.cs">
       <DependentUpon>Manager.aspx</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Admin.Master" />
+    <Content Include="Controller\Admin.Master" />
     <Content Include="assets\css\bootstrap.min.css.map" />
     <Content Include="assets\css\bootstrap.rtl.min.css.map" />
     <Content Include="assets\css\style.css.map" />
@@ -11637,9 +11637,9 @@
     <Content Include="assets\scss\vendors\_datatables.scss" />
     <Content Include="assets\scss\vendors\_rangepicker-plugin.scss" />
     <Content Include="assets\scss\vendors\_select2.scss" />
-    <Content Include="Manager.Master" />
+    <Content Include="Controller\Manager.Master" />
     <None Include="packages.config" />
-    <Content Include="UserWeb.Master" />
+    <Content Include="Controller\UserWeb.Master" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -11736,9 +11736,7 @@
   <ItemGroup>
     <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Admin\" />
-  </ItemGroup>
+  <ItemGroup />
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
