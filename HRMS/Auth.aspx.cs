@@ -29,17 +29,17 @@ namespace HRMS
 
             if (usdata != null)
             {
-                if (usdata.user_role.Equals("Admin"))
+                if (usdata.RoleName.Equals("Admin"))
                 {
                     Session["Usession"] = usdata.Email;
                     Response.Redirect("~/Admin.aspx");
                 }
-                else if (usdata.user_role.Equals("User"))
+                else if (usdata.RoleName.Equals("User"))
                 {
                     Session["Usession"] = usdata.Email;
                     Response.Redirect("~/UserMaster.aspx");
                 }
-                else if (usdata.user_role.Equals("Manager"))
+                else if (usdata.RoleName.Equals("Manager"))
                 {
                     Session["Usession"] = usdata.Email;
                     Response.Redirect("~/Manager.aspx");

@@ -49,7 +49,7 @@ using System.Web;
 
     public string Status { get; set; }
 
-    public string user_role { get; set; }
+    public string RoleName { get; set; }
 
 
 }

@@ -22,25 +22,25 @@ public class Service : IHrmsInterface
         while (r.Read())
         {
             string Email = r["Email"].ToString();
-            string role = r["User_role"].ToString();
+            string role = r["RoleName"].ToString();
 
             var user = new UserModel()
             {
 
                 Email = Email,
-                user_role=role,
+                RoleName=role,
 
             };
-            if (r["Email"].Equals(u.Email) && r["PasswordHash"].Equals(u.PasswordHash) && r["User_role"].Equals("Admin"))
+            if (r["Email"].Equals(u.Email) && r["PasswordHash"].Equals(u.PasswordHash) && r["RoleName"].Equals("Admin"))
             {
 
                 return user;
             }
-            if (r["Email"].Equals(u.Email) && r["PasswordHash"].Equals(u.PasswordHash) && r["User_role"].Equals("User"))
+            if (r["Email"].Equals(u.Email) && r["PasswordHash"].Equals(u.PasswordHash) && r["RoleName"].Equals("User"))
             {
                 return user;
             }
-            if (r["Email"].Equals(u.Email) && r["PasswordHash"].Equals(u.PasswordHash) && r["User_role"].Equals("Manager"))
+            if (r["Email"].Equals(u.Email) && r["PasswordHash"].Equals(u.PasswordHash) && r["RoleName"].Equals("Manager"))
             {
                 return user;
             }
