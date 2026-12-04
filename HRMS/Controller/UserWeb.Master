@@ -1476,7 +1476,7 @@
                             <!-- Tickets -->
                             <li class="submenu">
                                 <a href="#">
-                                    <i class="bi bi-ticket-detailed"></i>
+                                    <i class="fa fa-ticket"></i>
                                     <span>Tickets</span>
                                     <span class="menu-arrow"></span>
                                 </a>

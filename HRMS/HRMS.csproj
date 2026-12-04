@@ -1994,6 +1994,12 @@
     <Content Include="assets\plugins\twitter-bootstrap-wizard\form-wizard.js" />
     <Content Include="assets\plugins\twitter-bootstrap-wizard\jquery.bootstrap.wizard.min.js" />
     <Content Include="assets\plugins\twitter-bootstrap-wizard\prettify.js" />
+    <Content Include="Controller\AdminDepartment.aspx" />
+    <Content Include="Controller\DesignationAdmin.aspx" />
+    <Content Include="Controller\EmployeeDetailsAdmin.aspx" />
+    <Content Include="Controller\EmployeeGrid.aspx" />
+    <Content Include="Controller\EmployeeListAdmin.aspx" />
+    <Content Include="Controller\RoleAdmin.aspx" />
     <Content Include="CSS\Login.css" />
     <Content Include="masstech-logo.png" />
     <Content Include="Web.config" />
@@ -2009,6 +2015,48 @@
     </Compile>
     <Compile Include="Controller\Admin.Master.designer.cs">
       <DependentUpon>Admin.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminDepartment.aspx.cs">
+      <DependentUpon>AdminDepartment.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminDepartment.aspx.designer.cs">
+      <DependentUpon>AdminDepartment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\DesignationAdmin.aspx.cs">
+      <DependentUpon>DesignationAdmin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\DesignationAdmin.aspx.designer.cs">
+      <DependentUpon>DesignationAdmin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\EmployeeDetailsAdmin.aspx.cs">
+      <DependentUpon>EmployeeDetailsAdmin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\EmployeeDetailsAdmin.aspx.designer.cs">
+      <DependentUpon>EmployeeDetailsAdmin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\EmployeeGrid.aspx.cs">
+      <DependentUpon>EmployeeGrid.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\EmployeeGrid.aspx.designer.cs">
+      <DependentUpon>EmployeeGrid.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\EmployeeListAdmin.aspx.cs">
+      <DependentUpon>EmployeeListAdmin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\EmployeeListAdmin.aspx.designer.cs">
+      <DependentUpon>EmployeeListAdmin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\RoleAdmin.aspx.cs">
+      <DependentUpon>RoleAdmin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\RoleAdmin.aspx.designer.cs">
+      <DependentUpon>RoleAdmin.aspx</DependentUpon>
     </Compile>
     <Compile Include="Interface\IHrmsInterface.cs" />
     <Compile Include="Controller\Manager.Master.cs">

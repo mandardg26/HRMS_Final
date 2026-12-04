@@ -30,6 +30,7 @@
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/dataTables.bootstrap5.min.css">
 
     <!-- Feather CSS -->
     <link rel="stylesheet" href="assets/plugins/icons/feather/feather.css">
@@ -511,12 +512,12 @@
                                     <span class="menu-arrow"></span>
                                 </a>
                                 <ul>
-                                    <li><a href="EmployeeList.aspx">Add Departments</a></li>
-                                    <li><a href="AddDepartment.aspx">Add Role</a></li>
-                                    <li><a href="EmployeeList.aspx">Add Designation</a></li>
-                                    <li><a href="AddDepartment.aspx">Employee List</a></li>
-                                    <li><a href="AddDepartment.aspx">Employee Grid</a></li>
-                                    <li><a href="EmployeeList.aspx">Employee Details</a></li>
+                                    <li><a href="AdminDepartment.aspx">Add Departments</a></li>
+                                    <li><a href="RoleAdmin.aspx">Add Role</a></li>
+                                    <li><a href="DesignationAdmin.aspx">Add Designation</a></li>
+                                    <li><a href="EmployeeListAdmin.aspx">Employee List</a></li>
+                                    <li><a href="EmployeeGrid.aspx">Employee Grid</a></li>
+                                    <li><a href="EmployeeDetailsAdmin.aspx">Employee Details</a></li>
 
                                 </ul>
                             </li>
@@ -739,6 +740,8 @@
 
     <!-- jQuery -->
     <script src="assets/js/jquery-3.7.1.min.js"></script>
+   <script src="assets/js/jquery.dataTables.min.js"></script>
+    <script src="assets/js/dataTables.bootstrap5.min.js"></script>
 
     <!-- Bootstrap Core JS -->
     <script src="assets/js/bootstrap.bundle.min.js"></script>
@@ -780,7 +783,6 @@
     <script src="assets/js/todo.js"></script>
     <script src="assets/js/theme-colorpicker.js"></script>
     <script src="assets/js/script.js"></script>
-
 </body>
 
 </html>
