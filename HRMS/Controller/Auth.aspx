@@ -31,7 +31,7 @@
             <div class="login-container">
 
                 <div class="logo">
-                   <img src="../assets/masstech-logo.png" alt="Masstech Business Solutions" />
+                   <img src="../masstech-logo.png" alt="Masstech Business Solutions" />
                 </div>
 
                 <div class="login-heading">

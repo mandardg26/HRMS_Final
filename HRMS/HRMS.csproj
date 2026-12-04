@@ -1995,6 +1995,7 @@
     <Content Include="assets\plugins\twitter-bootstrap-wizard\jquery.bootstrap.wizard.min.js" />
     <Content Include="assets\plugins\twitter-bootstrap-wizard\prettify.js" />
     <Content Include="CSS\Login.css" />
+    <Content Include="masstech-logo.png" />
     <Content Include="Web.config" />
     <Content Include="Controller\Auth.aspx" />
     <Content Include="Controller\Admin.aspx" />

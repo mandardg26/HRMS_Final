@@ -42,8 +42,8 @@ body {
 }
 
     .logo img {
-        width: 220px;
-        height: auto;
+        width: 350px;
+        height: 200px;
         max-height: 85px;
         object-fit: contain;
     }
@@ -222,4 +222,11 @@ body {
     align-items: center;
     justify-content: center;
     padding: 40px;
+}
+.logo img {
+    width: 350px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
 }
