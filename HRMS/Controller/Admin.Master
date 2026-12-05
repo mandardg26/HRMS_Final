@@ -779,6 +779,11 @@
     <!-- Color Picker JS -->
     <script src="assets/plugins/@simonwep/pickr/pickr.es5.min.js"></script>
 
+    <!-- Theia Sticky Sidebar -->
+<script src="assets/plugins/theia-sticky-sidebar/ResizeSensor.min.js"></script>
+<script src="assets/plugins/theia-sticky-sidebar/theia-sticky-sidebar.min.js"></script>
+
+
     <!-- Custom JS -->
     <script src="assets/js/todo.js"></script>
     <script src="assets/js/theme-colorpicker.js"></script>

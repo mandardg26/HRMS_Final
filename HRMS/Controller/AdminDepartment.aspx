@@ -44,7 +44,10 @@
 			</div>
 		</div>
               					<div class="mb-2">
-				<a href="#" data-bs-toggle="modal" data-bs-target="#add_department" class="btn btn-primary d-flex align-items-center"><i class="ti ti-circle-plus me-2"></i>Add Department</a>
+                                      <a href="#" data-bs-toggle="modal" data-bs-target="#add_department"
+                                          class="btn btn-primary d-flex align-items-center">
+                                          <i class="ti ti-circle-plus me-2"></i>Add Department
+                                   </a>
 			</div>
 			<div class="head-icons ms-2">
 				<a href="javascript:void(0);" class="" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Collapse" id="collapse-header">
@@ -399,7 +402,53 @@
 
          </div>
 
-</div>
+		<!-- Add Department -->
+	<div class="modal fade" id="add_department">
+		<div class="modal-dialog modal-dialog-centered modal-md">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title">Add Department</h4>
+					<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+						<i class="ti ti-x"></i>
+					</button>
+				</div>
+				<form action="departments.html">
+					<div class="modal-body pb-0">
+						<div class="row">
+							<div class="col-md-12">
+								<div class="mb-3">
+									<label class="form-label">Department Name</label>
+									<%--<input type="text" class="form-control">--%>
+									<asp:TextBox ID="TextBox1" runat="server"  class="form-control" ></asp:TextBox>
+								</div>	
+							</div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Status</label>
+
+                                    <asp:DropDownList ID="DropDownList1"
+                                        runat="server"
+                                        CssClass="form-select">
+                                        <asp:ListItem Text="Select" Value="" />
+                                        <asp:ListItem Text="Active" Value="Active" />
+                                        <asp:ListItem Text="Inactive" Value="Inactive" />
+                                    </asp:DropDownList>
+
+                                </div>
+                            </div>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+						<%--<button type="submit" class="btn btn-primary">Add Department</button>--%>
+						<asp:Button ID="Button1" runat="server" Text="Add Department" class="btn btn-primary" OnClick="Button1_Click"/>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+	<!-- /Add Department -->
+
 
 
 </asp:Content>

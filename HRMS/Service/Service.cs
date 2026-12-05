@@ -1,7 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Configuration;
 using System.Data.SqlClient;
-
+using System.Net.Configuration;
+using System.Data;
 
 
 public class Service : IHrmsInterface
@@ -47,5 +48,26 @@ public class Service : IHrmsInterface
 
         }
         return null;
+    }
+
+    public string AddDepartment(Department d) {
+
+         string q = "exec AddDepartments @name, @status, @createdBy";
+
+    SqlCommand cmd = new SqlCommand(q, conn);
+
+    cmd.Parameters.AddWithValue("@name", d.DName);
+    cmd.Parameters.AddWithValue("@status", d.Status);
+    cmd.Parameters.AddWithValue("@createdBy", d.CreatedBy);
+
+    string msg = cmd.ExecuteScalar().ToString();
+
+    return msg;
+    
+    }
+
+    public string ShowDepartment(Department d)
+    {
+        throw new System.NotImplementedException();
     }
 }

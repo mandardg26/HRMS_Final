@@ -25,8 +25,7 @@
 			</div>
 		</div>
 		<!-- /Breadcrumb -->
-
-		<div class="row">
+				<div class="row">
 			<div class="col-xl-4 theiaStickySidebar">
 				<div class="card card-bg-1">
 					<div class="card-body p-0">
@@ -644,4 +643,5 @@
 	</div>
 </div>
 <!-- /Page Wrapper -->
+		
 </asp:Content>
