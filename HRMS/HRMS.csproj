@@ -2030,6 +2030,7 @@
     <Content Include="Content\uploads\whatsapp-dp-stylish-killer-attitude-cute-cartoon-girl.jpeg" />
     <Content Include="Controller\AdminDepartment.aspx" />
     <Content Include="Controller\DesignationAdmin.aspx" />
+    <Content Include="Controller\Document.aspx" />
     <Content Include="Controller\EmployeeDetailsAdmin.aspx" />
     <Content Include="Controller\EmployeeGrid.aspx" />
     <Content Include="Controller\EmployeeListAdmin.aspx" />
@@ -2066,6 +2067,13 @@
     </Compile>
     <Compile Include="Controller\DesignationAdmin.aspx.designer.cs">
       <DependentUpon>DesignationAdmin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Document.aspx.cs">
+      <DependentUpon>Document.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Document.aspx.designer.cs">
+      <DependentUpon>Document.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\EmployeeDetailsAdmin.aspx.cs">
       <DependentUpon>EmployeeDetailsAdmin.aspx</DependentUpon>
@@ -2116,6 +2124,7 @@
     <Compile Include="Controller\UserProfile.aspx.designer.cs">
       <DependentUpon>UserProfile.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Interface\IFileUpload.cs" />
     <Compile Include="Interface\IHrmsInterface.cs" />
     <Compile Include="Controller\Manager.Master.cs">
       <DependentUpon>Manager.Master</DependentUpon>
@@ -2133,6 +2142,7 @@
     <Compile Include="Models\Experience.cs" />
     <Compile Include="Models\FamilyDetails.cs" />
     <Compile Include="Models\Roles.cs" />
+    <Compile Include="Models\FileUpload.cs" />
     <Compile Include="Models\UserModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Controller\Auth.aspx.cs">
@@ -2142,6 +2152,7 @@
     <Compile Include="Controller\Auth.aspx.designer.cs">
       <DependentUpon>Auth.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Service\FileUploadService.cs" />
     <Compile Include="Service\Service.cs" />
     <Compile Include="Controller\UserWeb.Master.cs">
       <DependentUpon>UserWeb.Master</DependentUpon>
