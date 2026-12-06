@@ -2029,6 +2029,7 @@
     <Content Include="Content\uploads\WhatsApp Image 2025-02-16 at 3.56.28 PM.jpeg" />
     <Content Include="Content\uploads\whatsapp-dp-stylish-killer-attitude-cute-cartoon-girl.jpeg" />
     <Content Include="Controller\AdminDepartment.aspx" />
+    <Content Include="Controller\CompanyLetters.aspx" />
     <Content Include="Controller\DesignationAdmin.aspx" />
     <Content Include="Controller\Document.aspx" />
     <Content Include="Controller\EmployeeDetailsAdmin.aspx" />
@@ -2045,6 +2046,7 @@
     <Content Include="Controller\Admin.aspx" />
     <Content Include="Controller\UserMaster.aspx" />
     <Content Include="Controller\Manager.aspx" />
+    <Content Include="Controller\MyDocument.aspx" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Controller\Admin.Master.cs">
@@ -2060,6 +2062,13 @@
     </Compile>
     <Compile Include="Controller\AdminDepartment.aspx.designer.cs">
       <DependentUpon>AdminDepartment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\CompanyLetters.aspx.cs">
+      <DependentUpon>CompanyLetters.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\CompanyLetters.aspx.designer.cs">
+      <DependentUpon>CompanyLetters.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\DesignationAdmin.aspx.cs">
       <DependentUpon>DesignationAdmin.aspx</DependentUpon>
@@ -2124,6 +2133,7 @@
     <Compile Include="Controller\UserProfile.aspx.designer.cs">
       <DependentUpon>UserProfile.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Interface\ICompanyLetter.cs" />
     <Compile Include="Interface\IFileUpload.cs" />
     <Compile Include="Interface\IHrmsInterface.cs" />
     <Compile Include="Controller\Manager.Master.cs">
@@ -2135,6 +2145,7 @@
     </Compile>
     <Compile Include="Models\BankDetails.cs" />
     <Compile Include="Models\Organization.cs" />
+    <Compile Include="Models\CompanyLetter.cs" />
     <Compile Include="Models\Department.cs" />
     <Compile Include="Models\Designation.cs" />
     <Compile Include="Models\EducationDetails.cs" />
@@ -2152,6 +2163,7 @@
     <Compile Include="Controller\Auth.aspx.designer.cs">
       <DependentUpon>Auth.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Service\CompanyLetterService.cs" />
     <Compile Include="Service\FileUploadService.cs" />
     <Compile Include="Service\Service.cs" />
     <Compile Include="Controller\UserWeb.Master.cs">
@@ -2181,6 +2193,13 @@
     </Compile>
     <Compile Include="Controller\Manager.aspx.designer.cs">
       <DependentUpon>Manager.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\MyDocument.aspx.cs">
+      <DependentUpon>MyDocument.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\MyDocument.aspx.designer.cs">
+      <DependentUpon>MyDocument.aspx</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
@@ -11863,7 +11882,9 @@
   <ItemGroup>
     <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="App_Data\Uploads\CompanyLetters\" />
+  </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>

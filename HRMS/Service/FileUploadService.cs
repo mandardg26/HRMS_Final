@@ -52,6 +52,81 @@ namespace HRMS
 
             return 0;
         }
+
+        public List<FileUpload> GetFiles(int UserId)
+        {
+            List<FileUpload> list = new List<FileUpload>();
+            string q = $"exec dbo.sp_FileUploads @Action='SELECT', @UserId={UserId}";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            SqlDataReader rdr = cmd.ExecuteReader();
+            while (rdr.Read())
+            {
+                int id = Convert.ToInt32(rdr["id"]);
+                string FileName = rdr["FileName"].ToString();
+                string FilePath = rdr["FilePath"].ToString();
+                int uid = Convert.ToInt32(rdr["UserId"]);
+
+                FileUpload obj = new FileUpload()
+                {
+                    id = id,
+                    FileName = FileName,
+                    FilePath = FilePath,
+                    UserId = uid
+                };
+                list.Add(obj);
+            }
+            return list;
+        }
+
+
+        public FileUpload GetFileById(int id, int UserId)
+        {
+            string q = "exec dbo.sp_FileUploads @Action='VIEW', @id=@Id, @UserId=@Uid";
+
+            SqlCommand cmd = new SqlCommand(q, conn);
+
+            cmd.Parameters.AddWithValue("@Id", id);
+            cmd.Parameters.AddWithValue("@Uid", UserId);
+
+            SqlDataReader rdr = cmd.ExecuteReader();
+
+            FileUpload obj = null;
+
+            if (rdr.Read())
+            {
+                int Id = Convert.ToInt32(rdr["id"]);
+                string FileName = rdr["FileName"].ToString();
+                string FilePath = rdr["FilePath"].ToString();
+                int uid = Convert.ToInt32(rdr["UserId"]);
+
+                obj = new FileUpload()
+                {
+                    id = Id,
+                    FileName = FileName,
+                    FilePath = FilePath,
+                    UserId = uid
+                };
+            }
+
+            rdr.Close();
+
+            return obj;
+        }
+
+
+        public void DeleteFile(int id, int UserId)
+        {
+            string q = "exec dbo.sp_FileUploads @Action='DELETE', @id=@Id, @UserId=@Uid";
+
+            SqlCommand cmd = new SqlCommand(q, conn);
+
+            cmd.Parameters.AddWithValue("@Id", id);
+            cmd.Parameters.AddWithValue("@Uid", UserId);
+
+            cmd.ExecuteNonQuery();
+
+            conn.Close();
+        }
     }
 }
     

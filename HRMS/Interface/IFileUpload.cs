@@ -12,5 +12,11 @@ namespace HRMS.Interface
         void UploadFile(FileUpload f);
 
         int GetUserId(string email);
+
+        List<FileUpload> GetFiles(int UserId);
+
+        FileUpload GetFileById(int id, int UserId);
+
+        void DeleteFile(int id, int UserId);
     }
 }
