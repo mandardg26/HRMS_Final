@@ -1,50 +1,52 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Configuration;
+using System.Data;
 using System.Data.SqlClient;
 
 
 
 public class Service : IHrmsInterface
 {
-    SqlConnection conn;
+    private readonly string _connectionString;
 
     public Service()
     {
-        string sql = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
-        conn = new SqlConnection(sql);
-        conn.Open();
+        _connectionString = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
     }
+
     public UserModel UsLogin(UserModel u)
     {
-        string q = $"exec SP_UserLoginProc '{u.Email}','{u.PasswordHash}' ";
-        SqlCommand cmd = new SqlCommand(q,conn);
-        SqlDataReader r = cmd.ExecuteReader();
-        while (r.Read())
+        using (var conn = new SqlConnection(_connectionString))
+        using (var cmd = new SqlCommand("SP_UserLoginProc", conn))
         {
-            string Email = r["Email"].ToString();
-            string role = r["RoleName"].ToString();
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@acc_email", u.Email ?? string.Empty);
+            cmd.Parameters.AddWithValue("@acc_pass", u.PasswordHash ?? string.Empty);
 
-            var user = new UserModel()
+            conn.Open();
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
+                while (r.Read())
+                {
+                    string email = r["Email"].ToString();
+                    string passwordHash = r["PasswordHash"].ToString();
+                    string role = r["RoleName"].ToString();
 
-                Email = Email,
-                RoleName=role,
-
-            };
-            if (r["Email"].Equals(u.Email) && r["PasswordHash"].Equals(u.PasswordHash) && r["RoleName"].Equals("Admin"))
-            {
-
-                return user;
+                    if (string.Equals(email, u.Email, StringComparison.OrdinalIgnoreCase) &&
+                        string.Equals(passwordHash, u.PasswordHash, StringComparison.Ordinal) &&
+                        (role.Equals("Admin", StringComparison.OrdinalIgnoreCase) ||
+                         role.Equals("Employee", StringComparison.OrdinalIgnoreCase) ||
+                         role.Equals("Manager", StringComparison.OrdinalIgnoreCase)))
+                    {
+                        return new UserModel()
+                        {
+                            Email = email,
+                            RoleName = role,
+                        };
+                    }
+                }
             }
-            if (r["Email"].Equals(u.Email) && r["PasswordHash"].Equals(u.PasswordHash) && r["RoleName"].Equals("Employee"))
-            {
-                return user;
-            }
-            if (r["Email"].Equals(u.Email) && r["PasswordHash"].Equals(u.PasswordHash) && r["RoleName"].Equals("Manager"))
-            {
-                return user;
-            }
-
         }
         return null;
     }

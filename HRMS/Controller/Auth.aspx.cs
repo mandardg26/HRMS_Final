@@ -29,21 +29,26 @@ namespace HRMS
 
             if (usdata != null)
             {
-                if (usdata.RoleName.Equals("Admin"))
+                if (usdata.RoleName.Equals("Admin", StringComparison.OrdinalIgnoreCase))
                 {
                     Session["Admin"] = usdata.Email;
                     Response.Redirect("~/Controller/Admin.aspx");
                 }
-                else if (usdata.RoleName.Equals("Employee"))
+                else if (usdata.RoleName.Equals("Employee", StringComparison.OrdinalIgnoreCase))
                 {
                     Session["Usession"] = usdata.Email;
                     Response.Redirect("~/Controller/UserMaster.aspx");
                 }
-                else if (usdata.RoleName.Equals("Manager"))
+                else if (usdata.RoleName.Equals("Manager", StringComparison.OrdinalIgnoreCase))
                 {
                     Session["Manager"] = usdata.Email;
                     Response.Redirect("~/Controller/Manager.aspx");
                 }
+            }
+            else
+            {
+                lblError.Text = "Invalid email or password.";
+                lblError.Visible = true;
             }
         }
     }

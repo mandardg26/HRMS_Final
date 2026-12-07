@@ -79,10 +79,10 @@
                 <div class="main-header">
 
                     <div class="header-left">
-                        <a href="index.html" class="logo">
+                        <a href="Admin.aspx" class="logo">
                             <img src="assets/img/logo.svg" alt="Logo">
                         </a>
-                        <a href="index.html" class="dark-logo">
+                        <a href="Admin.aspx" class="dark-logo">
                             <img src="assets/img/logo-white.svg" alt="Logo">
                         </a>
                     </div>
@@ -409,13 +409,13 @@
             <div class="sidebar" id="sidebar">
                 <!-- Logo -->
                 <div class="sidebar-logo">
-                    <a href="index.html" class="logo logo-normal">
+                    <a href="Admin.aspx" class="logo logo-normal">
                         <img src="assets/img/logo.svg" alt="Logo">
                     </a>
-                    <a href="index.html" class="logo-small">
+                    <a href="Admin.aspx" class="logo-small">
                         <img src="assets/img/logo-small.svg" alt="Logo">
                     </a>
-                    <a href="index.html" class="dark-logo">
+                    <a href="Admin.aspx" class="dark-logo">
                         <img src="assets/img/logo-white.svg" alt="Logo">
                     </a>
                 </div>
@@ -499,7 +499,7 @@
                                     <span class="menu-arrow" style="margin-left: auto;"></span>
                                 </a>
                                 <ul>
-                                    <li><a href="EmployeeList.aspx">Admin DashBoard</a></li>
+                                    <li><a href="Admin.aspx">Admin DashBoard</a></li>
                                     <li><a href="AddDepartment.aspx">Organization List</a></li>
                                 </ul>
                             </li>
@@ -607,8 +607,8 @@
                                 </a>
                                 <ul>
                                     <li><a href="Projects.aspx">Project </a></li>
-                                    <li><a href="AddDepartment.aspx">Task</a></li>
-                                    <li><a href="EmployeeList.aspx">TaskBoard </a></li>
+                                    <li><a href="tasks.aspx">Task</a></li>
+                                    <li><a href="task-board.aspx">TaskBoard </a></li>
 
                                 </ul>
                             </li>
