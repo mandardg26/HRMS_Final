@@ -12,6 +12,7 @@ namespace HRMS.Controller
     public partial class Document : System.Web.UI.Page
     {
         IFileUpload fileUploadService;
+        IEmployeeDocName eds;
 
 
         protected void Page_Load(object sender, EventArgs e)
@@ -19,11 +20,17 @@ namespace HRMS.Controller
             Page.Form.Enctype = "multipart/form-data";
 
             fileUploadService = new FileUploadService();
+
+            if (!IsPostBack)
+            {
+                BindDocNames();
+            }
         }
+
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(txtDocName.Text)
-                || !fileDocument.HasFile)
+            if (string.IsNullOrWhiteSpace(ddlDocName.SelectedValue)
+    || !fileDocument.HasFile)
             {
                 lblMsg.Text = "Please enter all details";
                 return;
@@ -37,8 +44,8 @@ namespace HRMS.Controller
                 return;
             }
 
-            SaveDocument(txtDocName.Text,
-                fileDocument.PostedFile, userId);
+            SaveDocument(ddlDocName.SelectedValue,
+      fileDocument.PostedFile, userId);
 
             // Save additional document rows
             string[] docNames = Request.Form.GetValues("docName");
@@ -66,7 +73,7 @@ namespace HRMS.Controller
             lblMsg.Text = "File uploaded successfully";
             lblMsg.ForeColor = System.Drawing.Color.Green;
 
-            txtDocName.Text = "";
+            ddlDocName.ClearSelection();
         }
 
         private void SaveDocument(string docName,
@@ -102,6 +109,16 @@ namespace HRMS.Controller
             f.UserId = userId;
 
             fileUploadService.UploadFile(f);
+        }
+
+        public void BindDocNames()
+        {
+            eds = new EmployeeDocNameService();
+
+            ddlDocName.DataSource = eds.GetEmployeeDocNames();
+            ddlDocName.DataTextField = "DocName";
+            ddlDocName.DataValueField = "DocName";
+            ddlDocName.DataBind();
         }
     }
 }

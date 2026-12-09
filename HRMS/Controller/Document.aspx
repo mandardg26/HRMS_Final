@@ -199,10 +199,10 @@ input[type="file"].form-control::file-selector-button {
                                     <!-- Document Name -->
                                     <div class="col-xl-5">
 
-                                        <asp:TextBox ID="txtDocName"
-                                            runat="server"
-                                            CssClass="form-control">
-                                        </asp:TextBox>
+                                       <asp:DropDownList ID="ddlDocName"
+    runat="server"
+    CssClass="form-control">
+</asp:DropDownList>
 
                                     </div>
 
