@@ -4,7 +4,7 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
             <!-- Page Wrapper -->
         <div class="page-wrapper">
-            <div class="content">
+            <div class="content">`
 
                 <!-- Breadcrumb -->
                 <div class="d-md-flex d-block align-items-center justify-content-between page-breadcrumb mb-3">

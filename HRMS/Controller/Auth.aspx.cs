@@ -32,11 +32,15 @@ namespace HRMS
                 if (usdata.RoleName.Equals("Admin"))
                 {
                     Session["Admin"] = usdata.Email;
+                    Session["UserId"] = usdata.UserId;
+
                     Response.Redirect("~/Controller/Admin.aspx");
                 }
                 else if (usdata.RoleName.Equals("Employee"))
                 {
                     Session["Usession"] = usdata.Email;
+                    Session["UserId"] = usdata.UserId;
+
                     Response.Redirect("~/Controller/UserMaster.aspx");
                 }
                 else if (usdata.RoleName.Equals("Manager"))

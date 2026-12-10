@@ -1350,7 +1350,7 @@
                             <li class="submenu">
                                 <a href="#">
                                     <i class="ti ti-clock"></i>
-                                    <span>Attendance</span>
+                                    <span>Leave</span>
                                     <span class="menu-arrow"></span>
                                 </a>
                                 <ul>
@@ -1364,8 +1364,7 @@
                                         </ul>
                                     </li>
                                    
-                                    <li><a href="attendance-employee.html">Attendance (Employee)</a></li>
-                                    <li><a href="timesheets.html">Timesheets</a></li>
+                             
                                  
 
                                 </ul>

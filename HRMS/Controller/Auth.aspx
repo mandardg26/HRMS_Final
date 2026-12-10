@@ -1,5 +1,5 @@
 ﻿
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="HRMS.Login" %>
+<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Auth.aspx.cs" Inherits="HRMS.Login" %>
 
 <!DOCTYPE html>
 <html>
@@ -23,7 +23,7 @@
     <div class="page-container">
 
          <div class="left-section">
-        <img src="../assets/login-image.jpg" alt="Login Image" />
+        <img src="assets/img/bg/authentication-bg-01.png" alt="Login Image" />
     </div>
 
         <div class="right-section">
