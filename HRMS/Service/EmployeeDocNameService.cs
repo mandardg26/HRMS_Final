@@ -59,5 +59,56 @@ namespace HRMS
 
             return list;
         }
+
+        public EmployeeDocName GetEmployeeDocNameById(int Id)
+        {
+            EmployeeDocName d = new EmployeeDocName();
+
+            string q = $"exec sp_EmployeeDocNames @Action='GETBYID', @Id={Id}";
+
+            SqlCommand cmd = new SqlCommand(q, conn);
+
+            SqlDataReader rdr = cmd.ExecuteReader();
+
+            while (rdr.Read())
+            {
+                int id = Convert.ToInt32(rdr["Id"]);
+                string DocName = rdr["DocName"].ToString();
+
+                d = new EmployeeDocName()
+                {
+                    Id = id,
+                    DocName = DocName
+                };
+            }
+
+            rdr.Close();
+            conn.Close();
+
+            return d;
+        }
+
+        public void UpdateEmployeeDocName(EmployeeDocName d)
+        {
+            string q = $"exec sp_EmployeeDocNames @Action='UPDATE', @Id={d.Id}, @DocName=N'{d.DocName.Replace("'", "''")}'";
+
+            SqlCommand cmd = new SqlCommand(q, conn);
+
+            cmd.ExecuteNonQuery();
+
+            conn.Close();
+        }
+
+
+        public void DeleteEmployeeDocName(int Id)
+        {
+            string q = $"exec sp_EmployeeDocNames @Action='DELETE', @Id={Id}";
+
+            SqlCommand cmd = new SqlCommand(q, conn);
+
+            cmd.ExecuteNonQuery();
+
+            conn.Close();
+        }
     }
 }

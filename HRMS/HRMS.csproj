@@ -71,6 +71,7 @@
     <Content Include="Controller\AddAdminDocumentName.aspx" />
     <Content Include="Controller\AddEmployeeDocumentName.aspx" />
     <Content Include="Controller\AdminDocumentList.aspx" />
+    <Content Include="Controller\AdminDocumentNameList.aspx" />
     <Content Include="Controller\AdminFileUpload.aspx" />
     <Content Include="assets\css\animate.css" />
     <Content Include="assets\css\bootstrap-datetimepicker.min.css" />
@@ -2037,6 +2038,7 @@
     <Content Include="Controller\DesignationAdmin.aspx" />
     <Content Include="Controller\Document.aspx" />
     <Content Include="Controller\EmployeeDetailsAdmin.aspx" />
+    <Content Include="Controller\EmployeeDocumentNameList.aspx" />
     <Content Include="Controller\EmployeeGrid.aspx" />
     <Content Include="Controller\EmployeeListAdmin.aspx" />
     <Content Include="Controller\FetchOrg.aspx" />
@@ -2076,6 +2078,13 @@
     </Compile>
     <Compile Include="Controller\AdminDocumentList.aspx.designer.cs">
       <DependentUpon>AdminDocumentList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminDocumentNameList.aspx.cs">
+      <DependentUpon>AdminDocumentNameList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminDocumentNameList.aspx.designer.cs">
+      <DependentUpon>AdminDocumentNameList.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\AdminFileUpload.aspx.cs">
       <DependentUpon>AdminFileUpload.aspx</DependentUpon>
@@ -2125,6 +2134,13 @@
     </Compile>
     <Compile Include="Controller\EmployeeDetailsAdmin.aspx.designer.cs">
       <DependentUpon>EmployeeDetailsAdmin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\EmployeeDocumentNameList.aspx.cs">
+      <DependentUpon>EmployeeDocumentNameList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\EmployeeDocumentNameList.aspx.designer.cs">
+      <DependentUpon>EmployeeDocumentNameList.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\EmployeeGrid.aspx.cs">
       <DependentUpon>EmployeeGrid.aspx</DependentUpon>

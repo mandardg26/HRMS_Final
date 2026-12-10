@@ -9,5 +9,11 @@ namespace HRMS.Interface
         void AddAdminDocName(AdminDocName d);
 
         List<AdminDocName> GetAdminDocNames();
+
+        AdminDocName GetAdminDocNameById(int Id);
+
+        void UpdateAdminDocName(AdminDocName d);
+
+        void DeleteAdminDocName(int Id);
     }
 }

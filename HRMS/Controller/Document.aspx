@@ -181,12 +181,11 @@ input[type="file"].form-control::file-selector-button {
                                 </asp:Label>
 
                                 <asp:TextBox ID="txtEmail"
-                                    runat="server"
-                                    CssClass="form-control"
-                                    TextMode="Email"
-                                    ReadOnly="true"
-                                    Text="ram@gmail.com">
-                                </asp:TextBox>
+    runat="server"
+    CssClass="form-control"
+    TextMode="Email"
+    ReadOnly="true">
+</asp:TextBox>
 
                             </div>
 

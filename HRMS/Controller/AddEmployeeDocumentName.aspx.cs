@@ -1,17 +1,14 @@
 ﻿using System;
 using HRMS.Interface;
 using HRMS.Models;
-using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace HRMS.Controller
 {
     public partial class AddEmployeeDocumentName : System.Web.UI.Page
     {
         IEmployeeDocName eds;
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (Session["Admin"] == null)
@@ -32,6 +29,19 @@ namespace HRMS.Controller
             if (string.IsNullOrWhiteSpace(txtDocName.Text))
             {
                 lblMessage.Text = "Please enter document name";
+                lblMessage.ForeColor = System.Drawing.Color.Red;
+                return;
+            }
+
+            eds = new EmployeeDocNameService();
+
+            var list = eds.GetEmployeeDocNames();
+
+            if (list.Any(x => x.DocName.Trim().Equals(
+                txtDocName.Text.Trim(),
+                StringComparison.OrdinalIgnoreCase)))
+            {
+                lblMessage.Text = "Document Name Already Exists";
                 lblMessage.ForeColor = System.Drawing.Color.Red;
                 return;
             }

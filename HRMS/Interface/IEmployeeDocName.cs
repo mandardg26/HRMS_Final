@@ -9,5 +9,11 @@ namespace HRMS.Interface
         void AddEmployeeDocName(EmployeeDocName d);
 
         List<EmployeeDocName> GetEmployeeDocNames();
+
+        EmployeeDocName GetEmployeeDocNameById(int Id);
+
+        void UpdateEmployeeDocName(EmployeeDocName d);
+
+        void DeleteEmployeeDocName(int Id);
     }
 }

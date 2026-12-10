@@ -17,9 +17,17 @@ namespace HRMS.Controller
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (Session["User"] == null)
+            {
+                Response.Redirect("~/Controller/Auth.aspx");
+                return;
+            }
+
             Page.Form.Enctype = "multipart/form-data";
 
             fileUploadService = new FileUploadService();
+
+            txtEmail.Text = Session["User"].ToString();
 
             if (!IsPostBack)
             {
@@ -29,6 +37,13 @@ namespace HRMS.Controller
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
+
+            if (Session["User"] == null)
+            {
+                Response.Redirect("~/Controller/Auth.aspx");
+                return;
+            }
+
             if (string.IsNullOrWhiteSpace(ddlDocName.SelectedValue)
     || !fileDocument.HasFile)
             {
@@ -36,7 +51,7 @@ namespace HRMS.Controller
                 return;
             }
 
-            int userId = fileUploadService.GetUserId(txtEmail.Text);
+            int userId = fileUploadService.GetUserId(Session["User"].ToString());
 
             if (userId == 0)
             {
