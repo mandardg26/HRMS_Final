@@ -81,10 +81,12 @@
 
                     </div>
 
-                    <asp:Button ID="btnLogin" runat="server"
-                        Text="Sign In"
-                        CssClass="login-button"
-                        OnClick="btnLogin_Click" />
+                <asp:Label ID="lblError" runat="server" CssClass="text-danger d-block mb-2" Visible="false"></asp:Label>
+
+                <asp:Button ID="btnLogin" runat="server"
+                    Text="Sign In"
+                    CssClass="login-button"
+                    OnClick="btnLogin_Click" />
 
                     <div class="or-section">
                         <span>Or</span>

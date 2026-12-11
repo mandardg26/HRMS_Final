@@ -213,6 +213,16 @@ body {
     align-items: center;
     justify-content: center;
     overflow: hidden;
+<<<<<<< HEAD
+}
+
+.left-section img {
+    width: 100%;
+    height: 100%;
+    max-height: 100vh;
+    object-fit: contain;
+=======
+>>>>>>> 782e480f90c336b6299720b1c02697c8ea515d8d
 }
 
     .left-section img {

@@ -5,6 +5,7 @@
 <html>
 <head runat="server">
     <title><asp:ContentPlaceHolder ID="head" runat="server">
+</asp:ContentPlaceHolder><asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server">
 </asp:ContentPlaceHolder></title>
     
 	<!-- Meta Tags -->
@@ -29,6 +30,7 @@
 
 	<!-- Bootstrap CSS -->
 	<link rel="stylesheet" href="assets/css/bootstrap.min.css">
+	<link rel="stylesheet" href="assets/css/dataTables.bootstrap5.min.css">
 
 	<!-- Feather CSS -->
 	<link rel="stylesheet" href="assets/plugins/icons/feather/feather.css">
@@ -65,10 +67,6 @@
 </head>
 <body>
 	<form id="form1" runat="server">
-	<div>
-		<asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
-		</asp:ContentPlaceHolder>
-	</div>
 <%--	<div id="global-loader">
 	<div class="page-loader"></div>
 </div>--%>
@@ -329,9 +327,9 @@
 													<span class="menu-arrow"></span>
 												</a>
 												<ul>
-													<li><a href="projects-grid.html">Projects</a></li>
-													<li><a href="tasks.html">Tasks</a></li>
-													<li><a href="task-board.html">Task Board</a></li>
+													<li><a href="projects-grid.aspx">Projects</a></li>
+													<li><a href="tasks.aspx">Tasks</a></li>
+													<li><a href="task-board.aspx">Task Board</a></li>
 												</ul>
 											</li>		
 											<li class="submenu">
@@ -1333,15 +1331,15 @@
 
                             <!-- Projects -->
                             <li class="submenu">
-                                <a href="Project.aspx">
+                                <a href="Projects.aspx">
                                     <i class="ti ti-briefcase"></i>
                                     <span>Projects</span>
                                      <span class="menu-arrow"></span>
                                 </a>
                                 <ul>
-                                    <li><a href="EmployeeList.aspx">Project </a></li>
-                                    <li><a href="AddDepartment.aspx">Task</a></li>
-                                    <li><a href="EmployeeList.aspx">TaskBoard </a></li>
+                                    <li><a href="Projects.aspx">Project </a></li>
+                                    <li><a href="tasks.aspx">Task</a></li>
+                                    <li><a href="task-board.aspx">TaskBoard </a></li>
 
                                 </ul>
                             </li>
@@ -1394,24 +1392,20 @@
             </div>
 <!-- /Sidebar -->
 
-   	
+			<div>
+				<asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+				</asp:ContentPlaceHolder>
+			</div>
 
-
-   
-   
-
-			
-	
-</div>
-		
 		</div>
 
-	
 		</form>
 	<!-- /Main Wrapper -->
 
 	<!-- jQuery -->
 	<script src="assets/js/jquery-3.7.1.min.js"></script>
+	<script src="assets/js/jquery.dataTables.min.js"></script>
+	<script src="assets/js/dataTables.bootstrap5.min.js"></script>
 
 	<!-- Bootstrap Core JS -->
 	<script src="assets/js/bootstrap.bundle.min.js"></script>

@@ -78,9 +78,35 @@
                     <div class="header">
                         <div class="main-header">
 
+<<<<<<< HEAD
+                    <div class="header-left">
+                        <a href="Admin.aspx" class="logo">
+                            <img src="assets/img/logo.svg" alt="Logo">
+                        </a>
+                        <a href="Admin.aspx" class="dark-logo">
+                            <img src="assets/img/logo-white.svg" alt="Logo">
+                        </a>
+                    </div>
+
+                    <a id="mobile_btn" class="mobile_btn" href="#sidebar">
+                        <span class="bar-icon">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+                    </a>
+
+                    <div class="header-user">
+                        <div class="nav user-menu nav-list">
+
+                            <div class="me-auto d-flex align-items-center" id="header-search">
+                                <a id="toggle_btn" href="javascript:void(0);" class="btn btn-menubar me-1">
+                                    <i class="ti ti-arrow-bar-to-left"></i>
+=======
                             <div class="header-left">
                                 <a href="index.html" class="logo">
                                     <img src="assets/img/logo.svg" alt="Logo">
+>>>>>>> 782e480f90c336b6299720b1c02697c8ea515d8d
                                 </a>
                                 <a href="index.html" class="dark-logo">
                                     <img src="assets/img/logo-white.svg" alt="Logo">
@@ -475,14 +501,256 @@
                         </div>
                         <div class="sidebar-inner slimscroll">
 
+<<<<<<< HEAD
+                    <!-- Mobile Menu -->
+                    <div class="dropdown mobile-user-menu">
+                        <a href="javascript:void(0);" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa fa-ellipsis-v"></i></a>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <asp:Label ID="Label1" runat="server" Text="Label"></asp:Label>
+                            <a class="dropdown-item" href="profile.html">My Profile</a>
+                            <a class="dropdown-item" href="profile-settings.html">Settings</a>
+                            <asp:Button ID="Button1" class="dropdown-item" runat="server" Text="Logout" OnClick="Button1_Click" />
+
+                        </div>
+                    </div>
+                    <!-- /Mobile Menu -->
+
+                </div>
+
+            </div>
+            <!-- /Header -->
+
+            <!-- Sidebar -->
+            <div class="sidebar" id="sidebar">
+                <!-- Logo -->
+                <div class="sidebar-logo">
+                    <a href="Admin.aspx" class="logo logo-normal">
+                        <img src="assets/img/logo.svg" alt="Logo">
+                    </a>
+                    <a href="Admin.aspx" class="logo-small">
+                        <img src="assets/img/logo-small.svg" alt="Logo">
+                    </a>
+                    <a href="Admin.aspx" class="dark-logo">
+                        <img src="assets/img/logo-white.svg" alt="Logo">
+                    </a>
+                </div>
+                <!-- /Logo -->
+                <div class="modern-profile p-3 pb-0">
+                    <div class="text-center rounded bg-light p-3 mb-4 user-profile">
+                        <div class="avatar avatar-lg online mb-3">
+                            <img src="assets/img/profiles/avatar-02.jpg" alt="Img" class="img-fluid rounded-circle">
+                        </div>
+                        <h6 class="fs-12 fw-normal mb-1">Adrian Herman</h6>
+                        <p class="fs-10">System Admin</p>
+                    </div>
+                    <div class="sidebar-nav mb-3">
+                        <ul class="nav nav-tabs nav-tabs-solid nav-tabs-rounded nav-justified bg-transparent" role="tablist">
+                            <li class="nav-item"><a class="nav-link active border-0" href="#">Menu</a></li>
+                            <li class="nav-item"><a class="nav-link border-0" href="chat.html">Chats</a></li>
+                            <li class="nav-item"><a class="nav-link border-0" href="email.html">Inbox</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="sidebar-header p-3 pb-0 pt-2">
+                    <div class="text-center rounded bg-light p-2 mb-4 sidebar-profile d-flex align-items-center">
+                        <div class="avatar avatar-md onlin">
+                            <img src="assets/img/profiles/avatar-02.jpg" alt="Img" class="img-fluid rounded-circle">
+                        </div>
+                        <div class="text-start sidebar-profile-info ms-2">
+                            <h6 class="fs-12 fw-normal mb-1">Adrian Herman</h6>
+                            <p class="fs-10">System Admin</p>
+                        </div>
+                    </div>
+                    <div class="input-group input-group-flat d-inline-flex mb-4">
+                        <span class="input-icon-addon">
+                            <i class="ti ti-search"></i>
+                        </span>
+                        <input type="text" class="form-control" placeholder="Search in HRMS">
+                        <span class="input-group-text">
+                            <kbd>CTRL + / </kbd>
+                        </span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between menu-item mb-3">
+                        <div class="me-3">
+                            <a href="calendar.html" class="btn btn-menubar">
+                                <i class="ti ti-layout-grid-remove"></i>
+                            </a>
+                        </div>
+                        <div class="me-3">
+                            <a href="chat.html" class="btn btn-menubar position-relative">
+                                <i class="ti ti-brand-hipchat"></i>
+                                <span class="badge bg-info rounded-pill d-flex align-items-center justify-content-center header-badge">5</span>
+                            </a>
+                        </div>
+                        <div class="me-3 notification-item">
+                            <a href="activity.html" class="btn btn-menubar position-relative me-1">
+                                <i class="ti ti-bell"></i>
+                                <span class="notification-status-dot"></span>
+                            </a>
+                        </div>
+                        <div class="me-0">
+                            <a href="email.html" class="btn btn-menubar">
+                                <i class="ti ti-message"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar-inner slimscroll">
+
+                    <div id="sidebar-menu" class="sidebar-menu">
+                        <ul>
+
+                            <li class="menu-title">
+                                <span>PULSE 360</span>
+                            </li>
+
+                            <!-- Dashboard -->
+                            <li class="submenu">
+                                <a href="Dashboard.aspx" style="display: flex; align-items: center; padding: 10px 15px; background: #fff7f0; color: #e9a15b; border-radius: 6px;">
+                                    <i class="ti ti-smart-home" style="color: #e9a15b;"></i>
+                                    <span style="color: #e9a15b;">Dashboard</span>
+
+                                    <span style="background: #dc2626; color: white; padding: 3px 6px; border-radius: 5px; font-size: 11px; margin-left: 3px;">Hot</span>
+                                    <span class="menu-arrow" style="margin-left: auto;"></span>
+                                </a>
+                                <ul>
+                                    <li><a href="Admin.aspx">Admin DashBoard</a></li>
+                                    <li><a href="AddDepartment.aspx">Organization List</a></li>
+                                </ul>
+                            </li>
+=======
                             <div id="sidebar-menu" class="sidebar-menu">
                                 <ul>
+>>>>>>> 782e480f90c336b6299720b1c02697c8ea515d8d
 
                                     <li class="menu-title">
                                         <span>PULSE 360</span>
                                     </li>
 
+<<<<<<< HEAD
+                                </ul>
+                            </li>
+
+                            <!-- Events -->
+                            <li class="submenu">
+                                <a href="#">
+                                    <i class="ti ti-calendar-event"></i>
+                                    <span>Events</span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+                                <ul>
+                                    <li><a href="EmployeeList.aspx">Add Event</a></li>
+                                    <li><a href="AddDepartment.aspx">Add Master Event</a></li>
+                                    <li><a href="AddDepartment.aspx">Event List</a></li>
+
+                                </ul>
+                            </li>
+
+                            <!-- Training -->
+                            <li class="submenu">
+                                <a href="#">
+                                    <i class="ti ti-school"></i>
+                                    <span>Training</span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+
+                                <ul>
+                                    <li><a href="EmployeeList.aspx">Training List</a></li>
+                                    <li><a href="AddDepartment.aspx">Trainers</a></li>
+                                    <li><a href="AddDepartment.aspx">Trainers Type</a></li>
+
+                                </ul>
+                            </li>
+
+                            <!-- Performance & Goal -->
+                            <li class="submenu">
+                                <a href="#">
+                                    <i class="ti ti-chart-line"></i>
+                                    <span>Performance &amp; Goal</span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+                                <ul>
+                                    <li><a href="EmployeeList.aspx">Performance </a></li>
+                                    <li><a href="AddDepartment.aspx">Goal</a></li>
+
+
+                                </ul>
+                            </li>
+
+                            <!-- Master Documents -->
+                            <li class="submenu">
+                                <a href="#">
+                                    <i class="ti ti-file-description"></i>
+                                    <span>Master Documents</span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+                                <ul>
+                                    <li><a href="EmployeeList.aspx">Performance </a></li>
+                                    <li><a href="AddDepartment.aspx">Goal</a></li>
+
+
+                                </ul>
+                            </li>
+
+                            <!-- Documents -->
+                            <li class="submenu">
+                                <a href="#">
+                                    <i class="ti ti-folder"></i>
+                                    <span>Documents</span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+                                <ul>
+                                    <li><a href="EmployeeList.aspx">Upload Document </a></li>
+                                    <li><a href="AddDepartment.aspx">Generate Letter</a></li>
+
+
+                                </ul>
+                            </li>
+
+                            <!-- Projects -->
+                            <li class="submenu">
+                                <a href="#">
+                                    <i class="ti ti-briefcase"></i>
+                                    <span>Projects</span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+                                <ul>
+                                    <li><a href="Projects.aspx">Project </a></li>
+                                    <li><a href="tasks.aspx">Task</a></li>
+                                    <li><a href="task-board.aspx">TaskBoard </a></li>
+
+                                </ul>
+                            </li>
+
+                            <!-- Reports -->
+                            <li class="submenu">
+                                <a href="#">
+                                    <i class="ti ti-report-analytics"></i>
+                                    <span>Reports</span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+                                <ul>
+                                    <li><a href="EmployeeList.aspx">Employee Report </a></li>
+                                    <li><a href="AddDepartment.aspx">Attendance Report</a></li>
+                                    <li><a href="EmployeeList.aspx">Leave Report </a></li>
+                                    <li><a href="EmployeeList.aspx">PaySlip Report </a></li>
+                                    <li><a href="AddDepartment.aspx">Project Report</a></li>
+                                    <li><a href="EmployeeList.aspx">Task Report </a></li>
+                                    <li><a href="EmployeeList.aspx">Daily Report</a></li>
+                                </ul>
+                            </li>
+
+                            <!-- Attendance -->
+                            <li class="submenu">
+                                <a href="#">
+                                    <i class="ti ti-clock"></i>
+                                    <span>Attendance</span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+                                <ul>
+=======
                                     <!-- Dashboard -->
+>>>>>>> 782e480f90c336b6299720b1c02697c8ea515d8d
                                     <li class="submenu">
                                         <a href="Dashboard.aspx" style="display: flex; align-items: center; padding: 10px 15px; background: #fff7f0; color: #e9a15b; border-radius: 6px;">
                                             <i class="ti ti-smart-home" style="color: #e9a15b;"></i>

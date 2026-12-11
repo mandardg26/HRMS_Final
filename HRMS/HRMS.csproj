@@ -2048,10 +2048,20 @@
     <Content Include="Controller\EmployeeDetailsManager.aspx" />
     <Content Include="Controller\EmployeeGrid.aspx" />
     <Content Include="Controller\EmployeeListAdmin.aspx" />
+<<<<<<< HEAD
+    <Content Include="Controller\project-details.aspx" />
+    <Content Include="Controller\projects-grid.aspx" />
+    <Content Include="Controller\Projects.aspx" />
+    <Content Include="Controller\RoleAdmin.aspx" />
+    <Content Include="Controller\task-board.aspx" />
+    <Content Include="Controller\task-details.aspx" />
+    <Content Include="Controller\tasks.aspx" />
+=======
     <Content Include="Controller\FetchOrg.aspx" />
     <Content Include="Controller\KnowledgeBase.aspx" />
     <Content Include="Controller\RoleAdmin.aspx" />
     <Content Include="Controller\UserProfile.aspx" />
+>>>>>>> 782e480f90c336b6299720b1c02697c8ea515d8d
     <Content Include="CSS\Login.css" />
     <Content Include="masstech-logo.png" />
     <Content Include="Web.config" />
@@ -2110,6 +2120,31 @@
     <Compile Include="Controller\EmployeeListAdmin.aspx.designer.cs">
       <DependentUpon>EmployeeListAdmin.aspx</DependentUpon>
     </Compile>
+<<<<<<< HEAD
+    <Compile Include="Controller\project-details.aspx.cs">
+      <DependentUpon>project-details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\project-details.aspx.designer.cs">
+      <DependentUpon>project-details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\projects-grid.aspx.cs">
+      <DependentUpon>projects-grid.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\projects-grid.aspx.designer.cs">
+      <DependentUpon>projects-grid.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\ProjectPageBase.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Projects.aspx.cs">
+      <DependentUpon>Projects.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Projects.aspx.designer.cs">
+      <DependentUpon>Projects.aspx</DependentUpon>
+=======
     <Compile Include="Controller\FetchOrg.aspx.cs">
       <DependentUpon>FetchOrg.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2123,6 +2158,7 @@
     </Compile>
     <Compile Include="Controller\KnowledgeBase.aspx.designer.cs">
       <DependentUpon>KnowledgeBase.aspx</DependentUpon>
+>>>>>>> 782e480f90c336b6299720b1c02697c8ea515d8d
     </Compile>
     <Compile Include="Controller\RoleAdmin.aspx.cs">
       <DependentUpon>RoleAdmin.aspx</DependentUpon>
@@ -2131,14 +2167,38 @@
     <Compile Include="Controller\RoleAdmin.aspx.designer.cs">
       <DependentUpon>RoleAdmin.aspx</DependentUpon>
     </Compile>
+<<<<<<< HEAD
+    <Compile Include="Controller\task-board.aspx.cs">
+      <DependentUpon>task-board.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\task-board.aspx.designer.cs">
+      <DependentUpon>task-board.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\task-details.aspx.cs">
+      <DependentUpon>task-details.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\task-details.aspx.designer.cs">
+      <DependentUpon>task-details.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\tasks.aspx.cs">
+      <DependentUpon>tasks.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\tasks.aspx.designer.cs">
+      <DependentUpon>tasks.aspx</DependentUpon>
+=======
     <Compile Include="Controller\UserProfile.aspx.cs">
       <DependentUpon>UserProfile.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Controller\UserProfile.aspx.designer.cs">
       <DependentUpon>UserProfile.aspx</DependentUpon>
+>>>>>>> 782e480f90c336b6299720b1c02697c8ea515d8d
     </Compile>
     <Compile Include="Interface\IHrmsInterface.cs" />
+    <Compile Include="Interface\IProjectModuleInterfaces.cs" />
     <Compile Include="Controller\Manager.Master.cs">
       <DependentUpon>Manager.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2158,6 +2218,7 @@
     <Compile Include="Models\Roles.cs" />
     <Compile Include="Models\Subtopics.cs" />
     <Compile Include="Models\UserModel.cs" />
+    <Compile Include="Models\ProjectModels.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Controller\Auth.aspx.cs">
       <DependentUpon>Auth.aspx</DependentUpon>
@@ -2167,6 +2228,14 @@
       <DependentUpon>Auth.aspx</DependentUpon>
     </Compile>
     <Compile Include="Service\Service.cs" />
+    <Compile Include="Service\ProjectModuleHelper.cs" />
+    <Compile Include="Service\ProjectService.cs" />
+    <Compile Include="Service\TaskService.cs" />
+    <Compile Include="Service\TaskBoardService.cs" />
+    <Compile Include="Repositories\DbHelper.cs" />
+    <Compile Include="Repositories\ProjectRepository.cs" />
+    <Compile Include="Repositories\TaskRepository.cs" />
+    <Compile Include="Repositories\TaskBoardRepository.cs" />
     <Compile Include="Controller\UserWeb.Master.cs">
       <DependentUpon>UserWeb.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
