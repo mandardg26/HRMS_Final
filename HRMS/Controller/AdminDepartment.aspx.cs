@@ -56,6 +56,7 @@ namespace HRMS.Controller
                 Status = DropDownList2.SelectedValue,
             };
             string msg=se.EditDept(em);
+            Response.Write("<script>alert('" + msg + "');</script>");
             getDept();
         }
 
@@ -79,7 +80,28 @@ namespace HRMS.Controller
 
             int id = int.Parse(btn.CommandArgument);
 
-           
+            ViewState["DepartmentId"] = id;
+
+            var vd = se.ShowDepartments();
+
+            for (int i = 0; i < vd.Count; i++)
+            {
+                if (vd[i].DepartmentId == id)
+                {
+                    TextBox2.Text = vd[i].DName;
+                    DropDownList2.SelectedValue = vd[i].Status;
+                    break;
+                }
+            }
+            ClientScript.RegisterStartupScript(
+         this.GetType(),
+         "popup",
+         "window.addEventListener('load', function() { bootstrap.Modal.getOrCreateInstance(document.getElementById('edit_department')).show(); });",
+         true);
+
+
+
+
         }
 
         public void FilterDept()

@@ -95,6 +95,6 @@ using System.Collections.Generic;
 
     List<Employees> FilterEmployeeList(DateTime? StartDate, DateTime? EndDate, int? DesignationtId, string Status, string SortBy);
 
-
+    string AddEmployeeExperience(Experience exp);
 }
 

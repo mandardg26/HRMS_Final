@@ -68,16 +68,18 @@ namespace HRMS.Controller
 
         protected void Button2_Click(object sender, EventArgs e)
         {
-
             var em = new Designation()
             {
                 DesignationId = int.Parse(ViewState["DesignationId"].ToString()),
-                 DepartmentId=int.Parse(DropDownList1.SelectedValue),
-                Status = DropDownList2.SelectedValue,
+                Name = TextBox2.Text,
+                DepartmentId = int.Parse(DropDownList4.SelectedValue),
+                Status = DropDownList3.SelectedValue
             };
-            string msg = se.EditDesgns(em);
-            getDept();
 
+            string msg = se.EditDesgns(em);
+
+            Response.Write("<script>alert('" + msg + "');</script>");
+            getDept();
         }
 
         protected void btnDelete_Click(object sender, EventArgs e)
@@ -94,13 +96,7 @@ namespace HRMS.Controller
 
         }
 
-        protected void btnEdit_Click(object sender, EventArgs e)
-        {
-            LinkButton btn = (LinkButton)sender;
-
-            int id = int.Parse(btn.CommandArgument);
-
-        }
+        
 
 
         public void FilterDesignation()
@@ -129,5 +125,44 @@ namespace HRMS.Controller
             FilterDesignation();
         }
 
+
+        public void GetEditDepartment()
+        {
+            var dv = se.DropDept();
+            DropDownList4.DataSource = dv;
+            DropDownList4.DataTextField = "Dname";
+            DropDownList4.DataValueField = "DepartmentId";
+            DropDownList4.DataBind();
+        }
+
+        protected void btnEdit_Click(object sender, EventArgs e)
+        {
+            LinkButton btn = (LinkButton)sender;
+            int id = int.Parse(btn.CommandArgument);
+
+            ViewState["DesignationId"] = id;
+
+            var vd = se.Showdesignation();
+
+            for (int i = 0; i < vd.Count; i++)
+            {
+                if (vd[i].DesignationId == id)
+                {
+                    TextBox2.Text = vd[i].Name;
+                    DropDownList4.SelectedValue = vd[i].DepartmentId.ToString();
+                    DropDownList3.SelectedValue = vd[i].Status;
+                    break;
+                }
+            }
+
+            ClientScript.RegisterStartupScript(
+                this.GetType(),
+                "OpenDesignationModal",
+                "window.addEventListener('load', function() {" +
+                "bootstrap.Modal.getOrCreateInstance(document.getElementById('edit_designation')).show();" +
+                "});",
+                true
+            );
+        }
     }
 }
