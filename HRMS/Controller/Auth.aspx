@@ -102,21 +102,27 @@
                 </div>
 
             </div>
-        </div>
+   4     </div>
     </div>
 
 </form>
 
 <script>
-    function togglePassword() {
+   function togglePassword() {
     var password = document.getElementById('<%= txtPassword.ClientID %>');
 
-    if (password.type === "password") {
-        password.type = "text";
-    } else {
-        password.type = "password";
+    if (password) {
+        var input = password;
+
+        if (input.getAttribute("type") === "password") {
+            input.setAttribute("type", "text");
+        }
+        else {
+            input.setAttribute("type", "password");
+        }
     }
-}
+   }
+
 </script>
 
 </body>

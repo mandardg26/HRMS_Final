@@ -63,8 +63,9 @@ Template Name: Smarthr - Bootstrap Admin Template
 	// Datatable
 	if($('.datatable').length > 0) {
 		$('.datatable').DataTable({
-			"bFilter": true, 
-			"ordering": true,
+			"bFilter": true,
+			"ordering": false,
+			"order": [],
 			"info": true,
 			"language": {
 				search: ' ',
