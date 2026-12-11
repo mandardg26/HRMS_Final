@@ -1193,7 +1193,51 @@ public class Service : IHrmsInterface
       
         return list;
     }
+    public UserModel GoogleLogin(string email)
+    {
+        string q = @"
+        SELECT
+            u.UserId,
+            u.Email,
+            u.Status,
+            r.RoleName
+        FROM [User] u
+        INNER JOIN [Role] r
+            ON u.RoleId = r.RoleId
+        WHERE u.Email = @Email";
 
+        SqlCommand cmd = new SqlCommand(q, conn);
+
+        cmd.Parameters.AddWithValue("@Email", email);
+
+        SqlDataReader r = cmd.ExecuteReader();
+
+        if (r.Read())
+        {
+            UserModel user = new UserModel()
+            {
+                UserId = Convert.ToInt32(r["UserId"]),
+                Email = r["Email"].ToString(),
+                RoleName = r["RoleName"].ToString()
+            };
+
+            string status = r["Status"].ToString();
+
+            r.Close();
+
+            if (status.Equals("Active",
+                StringComparison.OrdinalIgnoreCase))
+            {
+                return user;
+            }
+        }
+        else
+        {
+            r.Close();
+        }
+
+        return null;
+    }
 
 }
 
