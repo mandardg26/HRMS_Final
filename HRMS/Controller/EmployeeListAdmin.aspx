@@ -245,6 +245,9 @@
                                     <th>Designation</th>
                                     <th>Joining Date</th>
                                     <th>Status</th>
+                                    <th>Reporting Manager</th>
+                                    <th>Created By</th>
+                                    <th>Modified By</th>
                                     <th></th>
                                 </tr>
                             </thead>
@@ -277,16 +280,22 @@
                                                 <span class="badge badge-success d-inline-flex align-items-center badge-xs">
                                                     <i class="ti ti-point-filled me-1"></i>
                                                     <%# Eval("Status") %>
-                        </span>
-                                            </td>
-                                            <td>
+                                                         </span>
+                                                             </td>
+
+                                                    
+                                                    <td><%# Eval("ReportingManagerName") %></td>
+                                                    <td><%# Eval("CreatedBy") %></td>
+                                                    <td><%# Eval("ModifiedBy") %></td>
+
+                                                    <td>
                                                 <div class="action-icon d-inline-flex">
                                                     <asp:LinkButton ID="btnEdit" runat="server"
-                                                        CommandName="EditEmployee"
                                                         CommandArgument='<%# Eval("UserId") %>'
+                                                        OnClick="btnEdit_Click"
                                                         CssClass="me-2">
-                                <i class="ti ti-edit"></i>
-                            </asp:LinkButton>
+                                            <i class="ti ti-edit"></i>
+                                                            </asp:LinkButton>
                                                     <asp:LinkButton ID="btnDelete" runat="server"
                                                         CommandArgument='<%# Eval("UserId") %>'
                                                         OnClick="btnDelete_Click"
@@ -1039,7 +1048,6 @@
                         <i class="ti ti-x"></i>
                     </button>
                 </div>
-                <form action="employees.html">
                     <div class="contact-grids-tab">
                         <ul class="nav nav-underline" id="myTab2" role="tablist">
                             <li class="nav-item" role="presentation">
@@ -1717,7 +1725,7 @@
                                 </div>
                             </div>
                         </div>
-                </form>
+                
             </div>
         </div>
     </div>

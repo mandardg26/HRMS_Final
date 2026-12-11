@@ -148,17 +148,21 @@ public class Service : IHrmsInterface
     }
 
 
-  
+
 
 
     public string EditDept(Department d)
     {
-        string edit = $"exec SP_EditDept '{d.DName}','{d.Status}'";
-        SqlCommand cmd = new SqlCommand(edit, conn);
-        string msg = cmd.ExecuteScalar().ToString();
-        return msg;
-    }
 
+        string edit = $"exec SP_EditDept {d.DepartmentId}, '{d.DName}', '{d.Status}'";
+
+        SqlCommand cmd = new SqlCommand(edit, conn);
+
+        string msg = cmd.ExecuteScalar().ToString();
+
+        return msg;
+
+    }
     public string AddRoles(Roles r)
     {
         string q = $"exec SP_AddRoles '{r.RoleName}','{r.Status}','{r.CreatedBy}'";
@@ -180,9 +184,12 @@ public class Service : IHrmsInterface
 
     public string EditRoles(Roles R)
     {
-        string edit = $"exec SP_EditRole '{R.RoleName}','{R.Status}'";
+        string edit = $"exec SP_EditRole {R.RoleId}, '{R.RoleName}', '{R.Status}'";
+
         SqlCommand cmd = new SqlCommand(edit, conn);
+
         string msg = cmd.ExecuteScalar().ToString();
+
         return msg;
     }
 
@@ -239,7 +246,7 @@ public class Service : IHrmsInterface
 
     public string EditDesgns(Designation d)
     {
-        string q = $"exec SP_EditDes '{d.DepartmentId}', '{d.Name}', '{d.Status}'";
+        string q = $"exec SP_EditDes {d.DesignationId}, {d.DepartmentId}, '{d.Name}', '{d.Status}'";
 
         SqlCommand cmd = new SqlCommand(q, conn);
         string msg = cmd.ExecuteScalar().ToString();
@@ -356,6 +363,14 @@ public class Service : IHrmsInterface
             }
 
             emp.DesignationName = r["DesignationName"].ToString();
+            if (r["ReportingManagerName"] == DBNull.Value)
+            {
+                emp.ReportingManagerName = null;
+            }
+            else
+            {
+                emp.ReportingManagerName = r["ReportingManagerName"].ToString();
+            }
 
             emp.RoleId = int.Parse(r["RoleId"].ToString());
             emp.RoleName = r["RoleName"].ToString();
@@ -437,6 +452,7 @@ public class Service : IHrmsInterface
 
     }
 
+
     public string EditEmployee(Employees emp)
     {
         string deptId;
@@ -460,7 +476,7 @@ public class Service : IHrmsInterface
         }
 
         string reportingManager;
-        if (emp.ReportingManager == null)
+        if (string.IsNullOrEmpty(emp.ReportingManager))
         {
             reportingManager = "NULL";
         }
@@ -479,9 +495,12 @@ public class Service : IHrmsInterface
             modifiedBy = $"'{emp.ModifiedBy}'";
         }
 
-        string edit = $"EXEC SP_EditEmployee {emp.UserId}, '{emp.FirstName}', '{emp.LastName}', '{emp.Email}', '{emp.PhoneNumber}', {emp.RoleId}, '{emp.DateOfJoining:yyyy-MM-dd}', '{emp.DateOfBirth:yyyy-MM-dd}', '{emp.Gender}', '{emp.Address}', '{emp.AboutEmployee}', '{emp.ProfilePicture}', {deptId}, {desigId}, {reportingManager}, {modifiedBy}";
+        string edit = $"EXEC SP_EditEmployee {emp.UserId}, '{emp.FirstName}', '{emp.LastName}', '{emp.Email}', '{emp.PhoneNumber}', {emp.RoleId}, '{emp.DateOfJoining:yyyy-MM-dd}', '{emp.DateOfBirth:yyyy-MM-dd}', '{emp.Gender}', '{emp.Address}', '{emp.AboutEmployee}', '{emp.ProfilePicture}', {deptId}, {desigId}, {reportingManager}, {modifiedBy}, '{emp.Status}'";
+
         SqlCommand cmd = new SqlCommand(edit, conn);
+
         string msg = cmd.ExecuteScalar().ToString();
+
         return msg;
     }
 
@@ -497,58 +516,53 @@ public class Service : IHrmsInterface
     }
 
 
+
+
     public Employees GetEmployeeById(int id)
     {
         Employees emp = null;
 
-        string get = $"EXEC SP_GetEmployeeById {id}";
-        SqlCommand cmd = new SqlCommand(get, conn);
+        string q = $"exec SP_GetEmployeeById {id}";
+        SqlCommand cmd = new SqlCommand(q, conn);
         SqlDataReader r = cmd.ExecuteReader();
 
-        if (r.Read() && r.FieldCount > 1)
+        if (r.Read())
         {
             emp = new Employees();
 
-            emp.UserId = int.Parse(r["UserId"].ToString());
+            emp.UserId = Convert.ToInt32(r["UserId"]);
             emp.FirstName = r["FirstName"].ToString();
             emp.LastName = r["LastName"].ToString();
             emp.Email = r["Email"].ToString();
             emp.PhoneNumber = r["PhoneNumber"].ToString();
             emp.ProfilePicture = r["ProfilePicture"].ToString();
 
-            if (r["DepartmentId"] == DBNull.Value)
-            {
-                emp.DepartmentId = null;
-            }
-            else
-            {
-                emp.DepartmentId = int.Parse(r["DepartmentId"].ToString());
-            }
+            emp.DepartmentId = r["DepartmentId"] == DBNull.Value
+                ? (int?)null : Convert.ToInt32(r["DepartmentId"]);
 
             emp.DepartmentName = r["DepartmentName"].ToString();
 
-            if (r["DesignationtId"] == DBNull.Value)
-            {
-                emp.DesignationtId = null;
-            }
-            else
-            {
-                emp.DesignationtId = int.Parse(r["DesignationtId"].ToString());
-            }
+            emp.DesignationtId = r["DesignationtId"] == DBNull.Value
+                ? (int?)null : Convert.ToInt32(r["DesignationtId"]);
 
             emp.DesignationName = r["DesignationName"].ToString();
-            emp.RoleId = int.Parse(r["RoleId"].ToString());
+
+            emp.RoleId = Convert.ToInt32(r["RoleId"]);
             emp.RoleName = r["RoleName"].ToString();
-            emp.DateOfJoining = DateTime.Parse(r["DateOfJoining"].ToString());
-            emp.DateOfBirth = DateTime.Parse(r["DateOfBirth"].ToString());
+
+            emp.ReportingManager = r["ReportingManager"] == DBNull.Value
+                ? null : r["ReportingManager"].ToString();
+
+            emp.DateOfJoining = Convert.ToDateTime(r["DateOfJoining"]);
+            emp.DateOfBirth = Convert.ToDateTime(r["DateOfBirth"]);
             emp.Gender = r["Gender"].ToString();
             emp.Address = r["Address"].ToString();
             emp.AboutEmployee = r["AboutEmployee"].ToString();
             emp.Status = r["Status"].ToString();
         }
+
         return emp;
     }
-
     public Employees GetEmployeesCount()
     {
         Employees emp = new Employees();
@@ -810,6 +824,16 @@ public class Service : IHrmsInterface
         return lst;
     }
 
+    public string AddEmployeeExperience(Experience exp)
+    {
+        string q = $"EXEC SP_AddEmployeeExperience '{exp.CompanyName}', '{exp.DesignationName}', '{exp.FromDate}', '{exp.ToDate}', {exp.UserId}";
+
+        SqlCommand cmd = new SqlCommand(q, conn);
+
+        string msg = cmd.ExecuteScalar().ToString();
+
+        return msg;
+    }
 
 
     public List<BankDetails> GetEmployeeBankDetails(int UserId)
@@ -1142,6 +1166,17 @@ public class Service : IHrmsInterface
             emp.RoleName = r["RoleName"].ToString();
             emp.DateOfJoining = DateTime.Parse(r["DateOfJoining"].ToString());
             emp.Status = r["Status"].ToString();
+            emp.CreatedBy = r["CreatedBy"].ToString();
+            emp.ModifiedBy = r["ModifiedBy"].ToString();
+
+            if (r["ReportingManagerName"] == DBNull.Value)
+            {
+                emp.ReportingManagerName = null;
+            }
+            else
+            {
+                emp.ReportingManagerName = r["ReportingManagerName"].ToString();
+            }
 
             el.Add(emp);
         }
@@ -1194,7 +1229,51 @@ public class Service : IHrmsInterface
       
         return list;
     }
+    public UserModel GoogleLogin(string email)
+    {
+        string q = @"
+        SELECT
+            u.UserId,
+            u.Email,
+            u.Status,
+            r.RoleName
+        FROM [User] u
+        INNER JOIN [Role] r
+            ON u.RoleId = r.RoleId
+        WHERE u.Email = @Email";
 
+        SqlCommand cmd = new SqlCommand(q, conn);
+
+        cmd.Parameters.AddWithValue("@Email", email);
+
+        SqlDataReader r = cmd.ExecuteReader();
+
+        if (r.Read())
+        {
+            UserModel user = new UserModel()
+            {
+                UserId = Convert.ToInt32(r["UserId"]),
+                Email = r["Email"].ToString(),
+                RoleName = r["RoleName"].ToString()
+            };
+
+            string status = r["Status"].ToString();
+
+            r.Close();
+
+            if (status.Equals("Active",
+                StringComparison.OrdinalIgnoreCase))
+            {
+                return user;
+            }
+        }
+        else
+        {
+            r.Close();
+        }
+
+        return null;
+    }
 
 }
 

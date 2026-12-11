@@ -174,33 +174,27 @@
                     <div class="d-flex align-items-center justify-content-between flex-wrap row-gap-3">
                         <h5>Employees Grid</h5>
                         <div class="d-flex align-items-center flex-wrap row-gap-3">
-                            <div class="dropdown me-3">
-                                <a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">Designation
-                                </a>
-                                <ul class="dropdown-menu  dropdown-menu-end p-3">
-                                    <li>
-                                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Finance</a>
-                                    </li>
-                                    <li>
-                                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Developer</a>
-                                    </li>
-                                    <li>
-                                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Executive</a>
-                                    </li>
-                                </ul>
+                            <div class="me-3">
+                                <asp:DropDownList ID="ddlGridDesignation" runat="server"
+                                    CssClass="form-select"
+                                    AutoPostBack="true"
+                                    OnSelectedIndexChanged="ddlGridDesignation_SelectedIndexChanged">
+                                    <asp:ListItem Text="Designation" Value="" />
+                                </asp:DropDownList>
                             </div>
-                            <div class="dropdown">
-                                <a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">Sort By : Last 7 Days
-                                </a>
-                                <ul class="dropdown-menu  dropdown-menu-end p-3">
-                                    <li>
-                                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Last 7 Days</a>
-                                    </li>
-                                    <li>
-                                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Ascending</a>
-                                    </li>
-                                </ul>
+                            <div>
+                                <asp:DropDownList ID="ddlGridSortBy" runat="server"
+                                    CssClass="form-select"
+                                    AutoPostBack="true"
+                                    OnSelectedIndexChanged="ddlGridSortBy_SelectedIndexChanged">
+                                    <asp:ListItem Text="Sort By : Last 7 Days" Value="Last7Days" />
+                                    <asp:ListItem Text="Ascending" Value="NameAsc" />
+                                    <asp:ListItem Text="Descending" Value="NameDesc" />
+                                    <asp:ListItem Text="Highest Productivity" Value="ProductivityDesc" />
+                                    <asp:ListItem Text="Lowest Productivity" Value="ProductivityAsc" />
+                                </asp:DropDownList>
                             </div>
+
                         </div>
                     </div>
                 </div>
@@ -331,7 +325,7 @@
         </div>
     </div>
     <!-- /Page Wrapper -->
-        <div class="modal fade" id="add_employee">
+    <div class="modal fade" id="add_employee">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -1044,9 +1038,9 @@
             </div>
         </div>
     </div>
-</div>
+    </div>
 
-<!-- /Add Employee -->
+    <!-- /Add Employee -->
 
 
 

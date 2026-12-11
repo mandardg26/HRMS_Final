@@ -95,6 +95,27 @@ namespace HRMS.Controller
 
             int id = int.Parse(btn.CommandArgument);
 
+            ViewState["RoleId"] = id;
+
+            var vd = se.ShowRoles();
+
+            for (int i = 0; i < vd.Count; i++)
+            {
+                if (vd[i].RoleId == id)
+                {
+                    TextBox2.Text = vd[i].RoleName;
+                    DropDownList2.SelectedValue = vd[i].Status;
+                    break;
+                }
+            }
+            ClientScript.RegisterStartupScript(
+    this.GetType(),
+    "OpenRoleModal",
+    "window.addEventListener('load', function() {" +
+    "bootstrap.Modal.getOrCreateInstance(document.getElementById('edit_department')).show();" +
+    "});",
+    true
+);
         }
 
         protected void ddlStatus_SelectedIndexChanged(object sender, EventArgs e)
