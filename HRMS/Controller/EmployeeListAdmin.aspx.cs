@@ -4,6 +4,11 @@ using System.Linq;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using System.IO;
+using ClosedXML.Excel;
+using iTextSharp.text;
+using iTextSharp.text.pdf;
+
 
 namespace HRMS.Controller
 {
@@ -193,14 +198,14 @@ namespace HRMS.Controller
             ddlDesignation.DataSource = v2;
             ddlDesignation.DataTextField = "Name";
             ddlDesignation.DataValueField = "DesignationId";
-           
+
 
             ddlFilterDesignation.DataSource = v2;
             ddlFilterDesignation.DataTextField = "Name";
             ddlFilterDesignation.DataValueField = "DesignationId";
             ddlFilterDesignation.DataBind();
 
-            ddlFilterDesignation.Items.Insert(0, new ListItem("All Designations", ""));
+            ddlFilterDesignation.Items.Insert(0, new System.Web.UI.WebControls.ListItem("All Designations", ""));
             ddlDesignation.DataBind();
 
             ddlEditDesignation.DataSource = v2;
@@ -286,7 +291,7 @@ namespace HRMS.Controller
                 true
             );
         }
-        
+
         protected void btnDelete_Click(object sender, EventArgs e)
         {
             Response.Write("<script>alert('Delete event called');</script>");
@@ -365,6 +370,184 @@ namespace HRMS.Controller
             FilterEmployeeList();
         }
 
+        private List<Employees> GetEmployeeDataForExport()
+        {
+            DateTime? startDate = null;
+            DateTime? endDate = null;
+            int? designationId = null;
 
+            if (!string.IsNullOrEmpty(txtStartDate.Text))
+                startDate = DateTime.Parse(txtStartDate.Text);
+
+            if (!string.IsNullOrEmpty(txtEndDate.Text))
+                endDate = DateTime.Parse(txtEndDate.Text);
+
+            if (!string.IsNullOrEmpty(ddlFilterDesignation.SelectedValue))
+                designationId = int.Parse(ddlFilterDesignation.SelectedValue);
+
+            string status = ddlFilterStatus.SelectedValue;
+            string sort = ddlSortBy.SelectedValue;
+
+            return s.FilterEmployeeList(
+                startDate, endDate, designationId, status, sort);
+        }
+
+        protected void btnExportExcel_Click(object sender, EventArgs e)
+        {
+            var employees = GetEmployeeDataForExport();
+
+            using (XLWorkbook wb = new XLWorkbook())
+            {
+                var ws = wb.Worksheets.Add("Employee List");
+
+                string[] headers =
+                {
+            "Employee ID", "Employee Name", "Department",
+            "Email", "Phone Number", "Designation",
+            "Date of Joining", "Status", "Reporting Manager",
+            "Created By", "Modified By"
+        };
+
+                for (int i = 0; i < headers.Length; i++)
+                {
+                    ws.Cell(1, i + 1).Value = headers[i];
+                    ws.Cell(1, i + 1).Style.Font.Bold = true;
+                }
+
+                int row = 2;
+
+                foreach (var emp in employees)
+                {
+                    ws.Cell(row, 1).Value = emp.UserId;
+                    ws.Cell(row, 2).Value = emp.EmployeeName;
+                    ws.Cell(row, 3).Value = emp.DepartmentName;
+                    ws.Cell(row, 4).Value = emp.Email;
+                    ws.Cell(row, 5).Value = emp.PhoneNumber;
+                    ws.Cell(row, 6).Value = emp.DesignationName;
+                    ws.Cell(row, 7).Value = emp.DateOfJoining.ToString("dd-MM-yyyy");
+                    ws.Cell(row, 8).Value = emp.Status;
+                    ws.Cell(row, 9).Value = emp.ReportingManagerName;
+                    ws.Cell(row, 10).Value = emp.CreatedBy;
+                    ws.Cell(row, 11).Value = emp.ModifiedBy;
+
+                    row++;
+                }
+
+                ws.Columns().AdjustToContents();
+
+                using (MemoryStream ms = new MemoryStream())
+                {
+                    wb.SaveAs(ms);
+
+                    Response.Clear();
+                    Response.ContentType =
+                        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
+                    Response.AddHeader("content-disposition",
+                        "attachment;filename=EmployeeList.xlsx");
+
+                    Response.BinaryWrite(ms.ToArray());
+                    Response.Flush();
+                    HttpContext.Current.ApplicationInstance.CompleteRequest();
+                }
+            }
+        }
+
+
+
+        protected void btnExportPDF_Click(object sender, EventArgs e)
+        {
+            var employees = GetEmployeeDataForExport();
+
+            using (MemoryStream ms = new MemoryStream())
+            {
+                iTextSharp.text.Document doc =
+                    new iTextSharp.text.Document(
+                        iTextSharp.text.PageSize.A3.Rotate(), 15, 15, 20, 20);
+
+                PdfWriter.GetInstance(doc, ms);
+                doc.Open();
+
+                doc.Add(new iTextSharp.text.Paragraph(
+                    "Employee List",
+                    iTextSharp.text.FontFactory.GetFont(
+                        iTextSharp.text.FontFactory.HELVETICA_BOLD, 16)));
+
+                doc.Add(new iTextSharp.text.Paragraph(" "));
+
+                PdfPTable table = new PdfPTable(12);
+                table.WidthPercentage = 100;
+
+                string[] headers =
+                {
+            "Photo", "Employee ID", "Employee Name", "Department",
+            "Email", "Phone", "Designation", "Joining Date",
+            "Status", "Reporting Manager", "Created By", "Modified By"
+        };
+
+                foreach (string header in headers)
+                {
+                    PdfPCell cell = new PdfPCell(new iTextSharp.text.Phrase(
+                        header,
+                        iTextSharp.text.FontFactory.GetFont(
+                            iTextSharp.text.FontFactory.HELVETICA_BOLD, 7)));
+
+                    cell.BackgroundColor = iTextSharp.text.BaseColor.LIGHT_GRAY;
+                    table.AddCell(cell);
+                }
+
+                foreach (var emp in employees)
+                {
+                    string imagePath = Server.MapPath(
+                        "~/" + (emp.ProfilePicture ?? ""));
+
+                    if (!string.IsNullOrEmpty(emp.ProfilePicture)
+                        && File.Exists(imagePath))
+                    {
+                        iTextSharp.text.Image photo =
+                            iTextSharp.text.Image.GetInstance(imagePath);
+
+                        photo.ScaleToFit(35f, 35f);
+
+                        PdfPCell photoCell = new PdfPCell(photo);
+                        photoCell.FixedHeight = 40f;
+                        photoCell.HorizontalAlignment =
+                            iTextSharp.text.Element.ALIGN_CENTER;
+
+                        table.AddCell(photoCell);
+                    }
+                    else
+                    {
+                        table.AddCell("No Image");
+                    }
+
+                    table.AddCell(emp.UserId.ToString());
+                    table.AddCell(emp.EmployeeName ?? "");
+                    table.AddCell(emp.DepartmentName ?? "");
+                    table.AddCell(emp.Email ?? "");
+                    table.AddCell(emp.PhoneNumber ?? "");
+                    table.AddCell(emp.DesignationName ?? "");
+                    table.AddCell(emp.DateOfJoining.ToString("dd-MM-yyyy"));
+                    table.AddCell(emp.Status ?? "");
+                    table.AddCell(emp.ReportingManagerName ?? "");
+                    table.AddCell(emp.CreatedBy ?? "");
+                    table.AddCell(emp.ModifiedBy ?? "");
+                }
+
+                doc.Add(table);
+                doc.Close();
+
+                Response.Clear();
+                Response.ContentType = "application/pdf";
+
+                Response.AddHeader("content-disposition",
+                    "attachment;filename=EmployeeList.pdf");
+
+                Response.BinaryWrite(ms.ToArray());
+                Response.Flush();
+
+                HttpContext.Current.ApplicationInstance.CompleteRequest();
+            }
+        }
     }
 }

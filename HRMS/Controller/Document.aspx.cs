@@ -17,7 +17,7 @@ namespace HRMS.Controller
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["User"] == null)
+            if (Session["Usession"] == null)
             {
                 Response.Redirect("~/Controller/Auth.aspx");
                 return;
@@ -27,7 +27,7 @@ namespace HRMS.Controller
 
             fileUploadService = new FileUploadService();
 
-            txtEmail.Text = Session["User"].ToString();
+            txtEmail.Text = Session["Usession"].ToString();
 
             if (!IsPostBack)
             {
@@ -38,7 +38,7 @@ namespace HRMS.Controller
         protected void btnSave_Click(object sender, EventArgs e)
         {
 
-            if (Session["User"] == null)
+            if (Session["Usession"] == null)
             {
                 Response.Redirect("~/Controller/Auth.aspx");
                 return;
@@ -51,7 +51,7 @@ namespace HRMS.Controller
                 return;
             }
 
-            int userId = fileUploadService.GetUserId(Session["User"].ToString());
+            int userId = fileUploadService.GetUserId(Session["Usession"].ToString());
 
             if (userId == 0)
             {

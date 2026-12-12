@@ -36,10 +36,18 @@
                             </a>
                             <ul class="dropdown-menu  dropdown-menu-end p-3">
                                 <li>
-                                    <a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-pdf me-1"></i>Export as PDF</a>
+                                    <asp:LinkButton ID="btnExportPDF" runat="server"
+                                        CssClass="dropdown-item rounded-1"
+                                        OnClick="btnExportPDF_Click">
+        <i class="ti ti-file-type-pdf me-1"></i>Export as PDF
+    </asp:LinkButton>
                                 </li>
                                 <li>
-                                    <a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-xls me-1"></i>Export as Excel </a>
+                                    <asp:LinkButton ID="btnExportExcel" runat="server"
+                                        CssClass="dropdown-item rounded-1"
+                                        OnClick="btnExportExcel_Click">
+        <i class="ti ti-file-type-xls me-1"></i>Export as Excel
+    </asp:LinkButton>
                                 </li>
                             </ul>
                         </div>
@@ -51,7 +59,7 @@
                             data-bs-toggle="modal"
                             data-bs-target="#add_employee">
                       <i class="ti ti-circle-plus me-2"></i>Add Employee
-                         </asp:LinkButton>
+                        </asp:LinkButton>
                     </div>
                     <div class="head-icons ms-2">
                         <a href="javascript:void(0);" class="" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Collapse" id="collapse-header">
@@ -233,11 +241,11 @@
 
                                         <h5 class="mb-1">
                                             <%# Eval("EmployeeName") %>
-                            </h5>
+                                        </h5>
 
                                         <span class="badge bg-light text-primary">
                                             <%# Eval("DesignationName") %>
-                            </span>
+                                        </span>
 
                                         <p class="text-muted mt-2 mb-2">
                                             <%# Eval("DepartmentName") %>
@@ -264,21 +272,21 @@
                                             <p class="text-muted mb-1">Projects</p>
                                             <h5>
                                                 <%# Eval("TotalProjects") %>
-                                </h5>
+                                            </h5>
                                         </div>
 
                                         <div class="col-4">
                                             <p class="text-muted mb-1">Done</p>
                                             <h5>
                                                 <%# Eval("DoneTasks") %>
-                                </h5>
+                                            </h5>
                                         </div>
 
                                         <div class="col-4">
                                             <p class="text-muted mb-1">Progress</p>
                                             <h5>
                                                 <%# Eval("ProgressTasks") %>
-                                </h5>
+                                            </h5>
                                         </div>
 
                                     </div>
@@ -293,7 +301,7 @@
 
                                             <span style="color: #A34DB5; font-weight: 600;">
                                                 <%# Eval("Productivity") %>%
-                                </span>
+                                            </span>
                                         </p>
 
                                         <div class="progress" style="height: 6px;">
@@ -1041,9 +1049,5 @@
     </div>
 
     <!-- /Add Employee -->
-
-
-
-
 
 </asp:Content>

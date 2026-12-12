@@ -1438,21 +1438,7 @@
                                 </ul>
                             </li>
 
-                            <!-- Documents -->
-                            <li class="submenu">
-                                <a href="UploadDocument.aspx">
-                                    <i class="ti ti-folder"></i>
-                                    <span>Documents</span>
-                                    <span class="menu-arrow"></span>
-                                </a>
-                                <ul>
-                                    <li><a href="EmployeeList.aspx">Upload Document </a></li>
-                                    <li><a href="AddDepartment.aspx">Generate Letter</a></li>
-
-
-                                </ul>
-                            </li>
-
+                           
 
 
 

@@ -26,20 +26,34 @@
                 </div>
 
                 <div class="d-flex my-xl-auto right-content align-items-center flex-wrap ">
-                    <div class="me-2 mb-2">
-                        <div class="dropdown">
-                            <a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
-                                <i class="ti ti-file-export me-1"></i>Export
-                            </a>
-                            <ul class="dropdown-menu  dropdown-menu-end p-3">
-                                <li>
-                                    <a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-pdf me-1"></i>Export as PDF</a>
-                                </li>
-                                <li>
-                                    <a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-xls me-1"></i>Export as Excel </a>
-                                </li>
-                            </ul>
-                        </div>
+
+                    <div class="dropdown me-2 mb-2">
+                        <asp:LinkButton ID="btnExport" runat="server"
+                            CssClass="dropdown-toggle btn btn-white d-inline-flex align-items-center"
+                            OnClientClick="return false;"
+                            data-bs-toggle="dropdown">
+        <i class="ti ti-file-export me-1"></i>Export
+    </asp:LinkButton>
+
+                        <ul class="dropdown-menu dropdown-menu-end p-3">
+                            <li>
+                                <asp:LinkButton ID="btnExportPDF" runat="server"
+                                    CssClass="dropdown-item rounded-1"
+                                    OnClick="btnExportPDF_Click">
+                <i class="ti ti-file-type-pdf me-1"></i>
+                Export as PDF
+            </asp:LinkButton>
+                            </li>
+
+                            <li>
+                                <asp:LinkButton ID="btnExportExcel" runat="server"
+                                    CssClass="dropdown-item rounded-1"
+                                    OnClick="btnExportExcel_Click">
+                <i class="ti ti-file-type-xls me-1"></i>
+                Export as Excel
+            </asp:LinkButton>
+                            </li>
+                        </ul>
                     </div>
                     <div class="mb-2">
                         <a href="#" data-bs-toggle="modal" data-bs-target="#add_department" class="btn btn-primary d-flex align-items-center"><i class="ti ti-circle-plus me-2"></i>Add Role</a>

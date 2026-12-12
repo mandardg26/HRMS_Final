@@ -379,9 +379,9 @@ namespace HRMS.Controller
             public DropDownList Status { get; set; }
             public TextBox Description { get; set; }
             public ListBox Members { get; set; }
-            public FileUpload LogoUpload { get; set; }
+            public System.Web.UI.WebControls.FileUpload LogoUpload { get; set; }
             public Label CurrentLogoLabel { get; set; }
-            public FileUpload AttachmentUpload { get; set; }
+            public System.Web.UI.WebControls.FileUpload AttachmentUpload { get; set; }
             public Label CurrentFileLabel { get; set; }
         }
 
@@ -488,7 +488,7 @@ namespace HRMS.Controller
             public TextBox Percentage { get; set; }
             public TextBox Description { get; set; }
             public ListBox Members { get; set; }
-            public FileUpload AttachmentUpload { get; set; }
+            public System.Web.UI.WebControls.FileUpload AttachmentUpload { get; set; }
             public Label CurrentFileLabel { get; set; }
         }
 
