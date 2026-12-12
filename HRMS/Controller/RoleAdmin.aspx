@@ -119,8 +119,8 @@
                                                         CommandArgument='<%# Eval("RoleId") %>'
                                                         OnClick="btnEdit_Click"
                                                         CssClass="me-2">
-                                                   <i class="ti ti-edit"></i>
-                                                  </asp:LinkButton>
+                                                <i class="ti ti-edit"></i>
+                                                    </asp:LinkButton>
 
                                                     <asp:LinkButton ID="btnDelete" runat="server"
                                                         CommandArgument='<%# Eval("RoleId") %>'
@@ -204,39 +204,39 @@
                             <i class="ti ti-x"></i>
                         </button>
                     </div>
-                    <form action="departments.html">
-                        <div class="modal-body pb-0">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="mb-3">
-                                        <label class="form-label">Department Name</label>
-                                        <%--  <input type="text" class="form-control" value="Finance">--%>
-                                        <asp:TextBox ID="TextBox2" runat="server" class="form-control"></asp:TextBox>
 
-                                    </div>
+                    <div class="modal-body pb-0">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Department Name</label>
+                                    <%--  <input type="text" class="form-control" value="Finance">--%>
+                                    <asp:TextBox ID="TextBox2" runat="server" class="form-control"></asp:TextBox>
+
                                 </div>
-                                <div class="col-md-12">
-                                    <div class="mb-3">
-                                        <label class="form-label">Status</label>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Status</label>
 
-                                        <asp:DropDownList ID="DropDownList2"
-                                            runat="server"
-                                            CssClass="form-select">
-                                            <asp:ListItem Text="Select" Value="" />
-                                            <asp:ListItem Text="Active" Value="Active" />
-                                            <asp:ListItem Text="Inactive" Value="Inactive" />
-                                        </asp:DropDownList>
-                                    </div>
+                                    <asp:DropDownList ID="DropDownList2"
+                                        runat="server"
+                                        CssClass="form-select">
+                                        <asp:ListItem Text="Select" Value="" />
+                                        <asp:ListItem Text="Active" Value="Active" />
+                                        <asp:ListItem Text="Inactive" Value="Inactive" />
+                                    </asp:DropDownList>
                                 </div>
                             </div>
                         </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
-                            <%-- <button type="submit" class="btn btn-primary">Save Department</button>--%>
-                            <asp:Button ID="Button2" runat="server" Text="Save Department" class="btn btn-primary" OnClick="Button2_Click" />
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+                        <%-- <button type="submit" class="btn btn-primary">Save Department</button>--%>
+                        <asp:Button ID="Button2" runat="server" Text="Save Department" class="btn btn-primary" OnClick="Button2_Click" />
 
-                        </div>
-                    </form>
+                    </div>
+
                 </div>
             </div>
         </div>

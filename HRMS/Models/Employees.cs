@@ -58,6 +58,9 @@ using System.Web;
     public string ProfilePicture { get; set; }
 
     public string ReportingManager { get; set; }
+
+
+    public string ReportingManagerName { get; set; }
     public DateTime? CreatedAt { get; set; }/* = DateTime.UtcNow;*/
     public string CreatedBy { get; set; }
     public string ModifiedBy { get; set; }
@@ -89,6 +92,8 @@ using System.Web;
     public string UniversityName { get; set; }
     public DateTime? StartDate { get; set; }
     public DateTime? EndDate { get; set; }
+
+
 
 
 }

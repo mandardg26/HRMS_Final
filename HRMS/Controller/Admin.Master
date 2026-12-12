@@ -600,8 +600,8 @@
                                         </a>
                                         <ul>
                                             <li><a href="Projects.aspx">Project </a></li>
-                                            <li><a href="AddDepartment.aspx">Task</a></li>
-                                            <li><a href="EmployeeList.aspx">TaskBoard </a></li>
+                                            <li><a href="tasks.aspx">Task</a></li>
+                                            <li><a href="task-board.aspx">TaskBoard </a></li>
 
                                         </ul>
                                     </li>

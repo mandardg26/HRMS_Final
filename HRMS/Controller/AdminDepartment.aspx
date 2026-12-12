@@ -88,10 +88,10 @@
                                 OnSelectedIndexChanged="ddlSort_SelectedIndexChanged">
 
                                 <asp:ListItem Text="Sort By" Value="" />
-                                
+
                                 <asp:ListItem Text="Ascending" Value="ASC" />
                                 <asp:ListItem Text="Descending" Value="DESC" />
-                                
+
 
                             </asp:DropDownList>
                         </div>
@@ -142,9 +142,10 @@
                                                 <asp:LinkButton ID="btnEdit" runat="server"
                                                     CommandArgument='<%# Eval("DepartmentId") %>'
                                                     OnClick="btnEdit_Click"
-                                                    CssClass="me-2">
-                                                   <i class="ti ti-edit"></i>
-                                                 </asp:LinkButton>
+                                                    CssClass="me-2"
+                                                   >
+                                                    <i class="ti ti-edit"></i>
+                                                                </asp:LinkButton>
 
                                                 <asp:LinkButton ID="btnDelete" runat="server"
                                                     CommandArgument='<%# Eval("DepartmentId") %>'
@@ -238,7 +239,7 @@
                         <i class="ti ti-x"></i>
                     </button>
                 </div>
-                <form action="departments.html">
+                
                     <div class="modal-body pb-0">
                         <div class="row">
                             <div class="col-md-12">
@@ -268,7 +269,7 @@
                         <%--<button type="submit" class="btn btn-primary">Save Department</button>--%>
                         <asp:Button ID="Button2" runat="server" Text="Save Department" class="btn btn-primary" OnClick="Button2_Click" />
                     </div>
-                </form>
+                
             </div>
         </div>
     </div>

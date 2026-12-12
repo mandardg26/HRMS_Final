@@ -60,6 +60,24 @@ namespace HRMS.Controller
         protected global::System.Web.UI.WebControls.Label lblNewJoiners;
 
         /// <summary>
+        /// ddlGridDesignation control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlGridDesignation;
+
+        /// <summary>
+        /// ddlGridSortBy control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlGridSortBy;
+
+        /// <summary>
         /// rptEmployeeGrid control.
         /// </summary>
         /// <remarks>

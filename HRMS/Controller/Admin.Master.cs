@@ -11,14 +11,14 @@ namespace HRMS
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["Admin"]!=null)
+            if (Session["Admin"] != null)
             {
                 Label1.Text = Session["Admin"].ToString();
             }
             else
             {
                 Response.Write("<script>alert('You need To Login Again!!');window.location='Login.aspx';</script>");
-               
+
             }
         }
 
