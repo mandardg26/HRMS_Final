@@ -1,9 +1,5 @@
-<<<<<<< HEAD
-﻿using System;
-=======
-﻿using HRMS.Models;
+using HRMS.Models;
 using System;
->>>>>>> 782e480f90c336b6299720b1c02697c8ea515d8d
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data;
@@ -15,23 +11,16 @@ using System.Runtime.Remoting.Messaging;
 
 public class Service : IHrmsInterface
 {
-    private readonly string _connectionString;
+    SqlConnection conn;
 
     public Service()
     {
-        _connectionString = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+        string sql = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+        conn = new SqlConnection(sql);
+        conn.Open();
     }
-
     public UserModel UsLogin(UserModel u)
     {
-<<<<<<< HEAD
-        using (var conn = new SqlConnection(_connectionString))
-        using (var cmd = new SqlCommand("SP_UserLoginProc", conn))
-        {
-            cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.AddWithValue("@acc_email", u.Email ?? string.Empty);
-            cmd.Parameters.AddWithValue("@acc_pass", u.PasswordHash ?? string.Empty);
-=======
         string q = $"exec SP_UserLoginProc '{u.Email}','{u.PasswordHash}' ";
         SqlCommand cmd = new SqlCommand(q, conn);
         SqlDataReader r = cmd.ExecuteReader();
@@ -41,33 +30,9 @@ public class Service : IHrmsInterface
             int id = int.Parse(r["UserId"].ToString());
             string Email = r["Email"].ToString();
             string role = r["RoleName"].ToString();
->>>>>>> 782e480f90c336b6299720b1c02697c8ea515d8d
 
-            conn.Open();
-            using (SqlDataReader r = cmd.ExecuteReader())
+            var user = new UserModel()
             {
-<<<<<<< HEAD
-                while (r.Read())
-                {
-                    string email = r["Email"].ToString();
-                    string passwordHash = r["PasswordHash"].ToString();
-                    string role = r["RoleName"].ToString();
-
-                    if (string.Equals(email, u.Email, StringComparison.OrdinalIgnoreCase) &&
-                        string.Equals(passwordHash, u.PasswordHash, StringComparison.Ordinal) &&
-                        (role.Equals("Admin", StringComparison.OrdinalIgnoreCase) ||
-                         role.Equals("Employee", StringComparison.OrdinalIgnoreCase) ||
-                         role.Equals("Manager", StringComparison.OrdinalIgnoreCase)))
-                    {
-                        return new UserModel()
-                        {
-                            Email = email,
-                            RoleName = role,
-                        };
-                    }
-                }
-            }
-=======
                 UserId = id,
                 Email = Email,
                 RoleName = role,
@@ -87,7 +52,6 @@ public class Service : IHrmsInterface
             {
                 return user;
             }
->>>>>>> 782e480f90c336b6299720b1c02697c8ea515d8d
         }
 
         return null;
@@ -820,7 +784,7 @@ public class Service : IHrmsInterface
             lst.Add(emp);
         }
 
-        
+
         return lst;
     }
 
@@ -859,7 +823,7 @@ public class Service : IHrmsInterface
             lst.Add(bank);
         }
 
-       
+
         return lst;
     }
 
@@ -928,7 +892,7 @@ public class Service : IHrmsInterface
 
         return msg;
 
-       
+
     }
 
     public string AddEmployeeFamilyDetails(FamilyDetails family)
@@ -1226,7 +1190,7 @@ public class Service : IHrmsInterface
             list.Add(topic);
         }
 
-      
+
         return list;
     }
     public UserModel GoogleLogin(string email)

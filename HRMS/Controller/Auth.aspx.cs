@@ -33,14 +33,14 @@ namespace HRMS
 
             if (usdata != null)
             {
-                if (usdata.RoleName.Equals("Admin", StringComparison.OrdinalIgnoreCase))
+                if (usdata.RoleName.Equals("Admin"))
                 {
                     Session["Admin"] = usdata.Email;
                     Session["UserId"] = usdata.UserId;
 
                     Response.Redirect("~/Controller/Admin.aspx");
                 }
-                else if (usdata.RoleName.Equals("Employee", StringComparison.OrdinalIgnoreCase))
+                else if (usdata.RoleName.Equals("Employee"))
                 {
                     Session["Usession"] = usdata.Email;
                     Session["UserId"] = usdata.UserId;
@@ -56,11 +56,6 @@ namespace HRMS
                     Session["UserId"] = usdata.UserId;
                     Response.Redirect("~/Controller/Manager.aspx");
                 }
-            }
-            else
-            {
-                lblError.Text = "Invalid email or password.";
-                lblError.Visible = true;
             }
         }
 
