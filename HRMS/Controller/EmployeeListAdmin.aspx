@@ -36,10 +36,18 @@
                             </a>
                             <ul class="dropdown-menu  dropdown-menu-end p-3">
                                 <li>
-                                    <a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-pdf me-1"></i>Export as PDF</a>
+                                    <asp:LinkButton ID="btnExportPDF" runat="server"
+                                        CssClass="dropdown-item rounded-1"
+                                        OnClick="btnExportPDF_Click">
+        <i class="ti ti-file-type-pdf me-1"></i>Export as PDF
+    </asp:LinkButton>
                                 </li>
                                 <li>
-                                    <a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-xls me-1"></i>Export as Excel </a>
+                                    <asp:LinkButton ID="btnExportExcel" runat="server"
+                                        CssClass="dropdown-item rounded-1"
+                                        OnClick="btnExportExcel_Click">
+        <i class="ti ti-file-type-xls me-1"></i>Export as Excel
+    </asp:LinkButton>
                                 </li>
                             </ul>
                         </div>
@@ -245,6 +253,9 @@
                                     <th>Designation</th>
                                     <th>Joining Date</th>
                                     <th>Status</th>
+                                    <th>Reporting Manager</th>
+                                    <th>Created By</th>
+                                    <th>Modified By</th>
                                     <th></th>
                                 </tr>
                             </thead>
@@ -277,16 +288,22 @@
                                                 <span class="badge badge-success d-inline-flex align-items-center badge-xs">
                                                     <i class="ti ti-point-filled me-1"></i>
                                                     <%# Eval("Status") %>
-                        </span>
+                                                         </span>
                                             </td>
+
+
+                                            <td><%# Eval("ReportingManagerName") %></td>
+                                            <td><%# Eval("CreatedBy") %></td>
+                                            <td><%# Eval("ModifiedBy") %></td>
+
                                             <td>
                                                 <div class="action-icon d-inline-flex">
                                                     <asp:LinkButton ID="btnEdit" runat="server"
-                                                        CommandName="EditEmployee"
                                                         CommandArgument='<%# Eval("UserId") %>'
+                                                        OnClick="btnEdit_Click"
                                                         CssClass="me-2">
-                                <i class="ti ti-edit"></i>
-                            </asp:LinkButton>
+                                            <i class="ti ti-edit"></i>
+                                                            </asp:LinkButton>
                                                     <asp:LinkButton ID="btnDelete" runat="server"
                                                         CommandArgument='<%# Eval("UserId") %>'
                                                         OnClick="btnDelete_Click"
@@ -1039,708 +1056,708 @@
                         <i class="ti ti-x"></i>
                     </button>
                 </div>
-                <form action="employees.html">
-                    <div class="contact-grids-tab">
-                        <ul class="nav nav-underline" id="myTab2" role="tablist">
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link active" id="info-tab2" data-bs-toggle="tab" data-bs-target="#basic-info2" type="button" role="tab" aria-selected="true">Basic Information</button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="address-tab2" data-bs-toggle="tab" data-bs-target="#address2" type="button" role="tab" aria-selected="false">Permissions</button>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="tab-content" id="myTabContent2">
+                <div class="contact-grids-tab">
+                    <ul class="nav nav-underline" id="myTab2" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="info-tab2" data-bs-toggle="tab" data-bs-target="#basic-info2" type="button" role="tab" aria-selected="true">Basic Information</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="address-tab2" data-bs-toggle="tab" data-bs-target="#address2" type="button" role="tab" aria-selected="false">Permissions</button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="tab-content" id="myTabContent2">
+                    <div class="tab-pane fade show active" id="basic-info2" role="tabpanel" aria-labelledby="info-tab2" tabindex="0">
+
                         <div class="tab-pane fade show active" id="basic-info2" role="tabpanel" aria-labelledby="info-tab2" tabindex="0">
+                            <div class="modal-body pb-0">
+                                <div class="row">
 
-                            <div class="tab-pane fade show active" id="basic-info2" role="tabpanel" aria-labelledby="info-tab2" tabindex="0">
-                                <div class="modal-body pb-0">
-                                    <div class="row">
-
-                                        <!-- Profile Image -->
-                                        <div class="col-md-12">
-                                            <div class="d-flex align-items-center flex-wrap row-gap-3 bg-light w-100 rounded p-3 mb-4">
-                                                <div class="avatar avatar-xxl rounded-circle border border-dashed me-2">
-                                                    <i class="ti ti-photo text-gray-2 fs-16"></i>
-                                                </div>
-                                                <div class="profile-upload">
-                                                    <h6 class="mb-1">Upload Profile Image</h6>
-                                                    <p class="fs-12">Image should be below 4 mb</p>
-                                                    <asp:FileUpload ID="fuEditProfileImage" runat="server" CssClass="form-control image-sign" />
-                                                </div>
+                                    <!-- Profile Image -->
+                                    <div class="col-md-12">
+                                        <div class="d-flex align-items-center flex-wrap row-gap-3 bg-light w-100 rounded p-3 mb-4">
+                                            <div class="avatar avatar-xxl rounded-circle border border-dashed me-2">
+                                                <i class="ti ti-photo text-gray-2 fs-16"></i>
+                                            </div>
+                                            <div class="profile-upload">
+                                                <h6 class="mb-1">Upload Profile Image</h6>
+                                                <p class="fs-12">Image should be below 4 mb</p>
+                                                <asp:FileUpload ID="fuEditProfileImage" runat="server" CssClass="form-control image-sign" />
                                             </div>
                                         </div>
-
-                                        <!-- First Name -->
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">First Name <span class="text-danger">*</span></label>
-                                                <asp:TextBox ID="txtEditFirstName" runat="server" CssClass="form-control" />
-                                            </div>
-                                        </div>
-
-                                        <!-- Last Name -->
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Last Name</label>
-                                                <asp:TextBox ID="txtEditLastName" runat="server" CssClass="form-control" />
-                                            </div>
-                                        </div>
-
-                                        <!-- Email -->
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Email <span class="text-danger">*</span></label>
-                                                <asp:TextBox ID="txtEditEmail" runat="server" CssClass="form-control" TextMode="Email" />
-                                            </div>
-                                        </div>
-
-                                        <!-- Password -->
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Password</label>
-                                                <asp:TextBox ID="txtEditPassword" runat="server" CssClass="form-control" TextMode="Password" />
-                                                <small class="text-muted">Leave blank to keep the existing password.</small>
-                                            </div>
-                                        </div>
-
-                                        <!-- Joining Date -->
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Joining Date <span class="text-danger">*</span></label>
-                                                <asp:TextBox ID="txtEditDateOfJoining" runat="server" CssClass="form-control" TextMode="Date" />
-                                            </div>
-                                        </div>
-
-                                        <!-- Birth Date -->
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Birth Date <span class="text-danger">*</span></label>
-                                                <asp:TextBox ID="txtEditDateOfBirth" runat="server" CssClass="form-control" TextMode="Date" />
-                                            </div>
-                                        </div>
-
-                                        <!-- Role -->
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Role</label>
-                                                <asp:DropDownList ID="ddlEditRole" runat="server" CssClass="form-select">
-                                                    <asp:ListItem Text="-- Select Role --" Value="0" />
-                                                </asp:DropDownList>
-                                            </div>
-                                        </div>
-
-                                        <!-- Department -->
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Department</label>
-                                                <asp:DropDownList ID="ddlEditDepartment" runat="server" CssClass="form-select">
-                                                    <asp:ListItem Text="-- Select Department --" Value="0" />
-                                                </asp:DropDownList>
-                                            </div>
-                                        </div>
-
-                                        <!-- Manager -->
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Manager</label>
-                                                <asp:DropDownList ID="ddlEditManager" runat="server" CssClass="form-select">
-                                                    <asp:ListItem Text="-- Select Manager --" Value="0" />
-                                                </asp:DropDownList>
-                                            </div>
-                                        </div>
-
-                                        <!-- Designation -->
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Designation</label>
-                                                <asp:DropDownList ID="ddlEditDesignation" runat="server" CssClass="form-select">
-                                                    <asp:ListItem Text="-- Select Designation --" Value="0" />
-                                                </asp:DropDownList>
-                                            </div>
-                                        </div>
-
-                                        <!-- Phone Number -->
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Phone Number <span class="text-danger">*</span></label>
-                                                <asp:TextBox ID="txtEditPhoneNumber" runat="server" CssClass="form-control" TextMode="Phone" />
-                                            </div>
-                                        </div>
-
-                                        <!-- Address -->
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Address <span class="text-danger">*</span></label>
-                                                <asp:TextBox ID="txtEditAddress" runat="server" CssClass="form-control" />
-                                            </div>
-                                        </div>
-
-                                        <!-- Gender -->
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Gender</label>
-                                                <asp:DropDownList ID="ddlEditGender" runat="server" CssClass="form-select">
-                                                    <asp:ListItem Text="Select" Value="" />
-                                                    <asp:ListItem Text="Male" Value="Male" />
-                                                    <asp:ListItem Text="Female" Value="Female" />
-                                                    <asp:ListItem Text="Other" Value="Other" />
-                                                </asp:DropDownList>
-                                            </div>
-                                        </div>
-
-                                        <!-- Status -->
-                                        <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label class="form-label">Status</label>
-                                                <asp:DropDownList ID="ddlEditStatus" runat="server" CssClass="form-select">
-                                                    <asp:ListItem Text="Select" Value="" />
-                                                    <asp:ListItem Text="Active" Value="Active" />
-                                                    <asp:ListItem Text="Inactive" Value="Inactive" />
-                                                </asp:DropDownList>
-                                            </div>
-                                        </div>
-
-                                        <!-- About -->
-                                        <div class="col-md-12">
-                                            <div class="mb-3">
-                                                <label class="form-label">About <span class="text-danger">*</span></label>
-                                                <asp:TextBox ID="txtEditAbout" runat="server" CssClass="form-control" TextMode="MultiLine" Rows="3" />
-                                            </div>
-                                        </div>
-
                                     </div>
-                                </div>
 
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-outline-light border me-2" data-bs-dismiss="modal">Cancel</button>
-                                    <asp:Button ID="btnUpdateEmployee" runat="server" Text="Save" CssClass="btn btn-primary" OnClick="btnUpdateEmployee_Click" />
+                                    <!-- First Name -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">First Name <span class="text-danger">*</span></label>
+                                            <asp:TextBox ID="txtEditFirstName" runat="server" CssClass="form-control" />
+                                        </div>
+                                    </div>
+
+                                    <!-- Last Name -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Last Name</label>
+                                            <asp:TextBox ID="txtEditLastName" runat="server" CssClass="form-control" />
+                                        </div>
+                                    </div>
+
+                                    <!-- Email -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Email <span class="text-danger">*</span></label>
+                                            <asp:TextBox ID="txtEditEmail" runat="server" CssClass="form-control" TextMode="Email" />
+                                        </div>
+                                    </div>
+
+                                    <!-- Password -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Password</label>
+                                            <asp:TextBox ID="txtEditPassword" runat="server" CssClass="form-control" TextMode="Password" />
+                                            <small class="text-muted">Leave blank to keep the existing password.</small>
+                                        </div>
+                                    </div>
+
+                                    <!-- Joining Date -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Joining Date <span class="text-danger">*</span></label>
+                                            <asp:TextBox ID="txtEditDateOfJoining" runat="server" CssClass="form-control" TextMode="Date" />
+                                        </div>
+                                    </div>
+
+                                    <!-- Birth Date -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Birth Date <span class="text-danger">*</span></label>
+                                            <asp:TextBox ID="txtEditDateOfBirth" runat="server" CssClass="form-control" TextMode="Date" />
+                                        </div>
+                                    </div>
+
+                                    <!-- Role -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Role</label>
+                                            <asp:DropDownList ID="ddlEditRole" runat="server" CssClass="form-select">
+                                                <asp:ListItem Text="-- Select Role --" Value="0" />
+                                            </asp:DropDownList>
+                                        </div>
+                                    </div>
+
+                                    <!-- Department -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Department</label>
+                                            <asp:DropDownList ID="ddlEditDepartment" runat="server" CssClass="form-select">
+                                                <asp:ListItem Text="-- Select Department --" Value="0" />
+                                            </asp:DropDownList>
+                                        </div>
+                                    </div>
+
+                                    <!-- Manager -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Manager</label>
+                                            <asp:DropDownList ID="ddlEditManager" runat="server" CssClass="form-select">
+                                                <asp:ListItem Text="-- Select Manager --" Value="0" />
+                                            </asp:DropDownList>
+                                        </div>
+                                    </div>
+
+                                    <!-- Designation -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Designation</label>
+                                            <asp:DropDownList ID="ddlEditDesignation" runat="server" CssClass="form-select">
+                                                <asp:ListItem Text="-- Select Designation --" Value="0" />
+                                            </asp:DropDownList>
+                                        </div>
+                                    </div>
+
+                                    <!-- Phone Number -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Phone Number <span class="text-danger">*</span></label>
+                                            <asp:TextBox ID="txtEditPhoneNumber" runat="server" CssClass="form-control" TextMode="Phone" />
+                                        </div>
+                                    </div>
+
+                                    <!-- Address -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Address <span class="text-danger">*</span></label>
+                                            <asp:TextBox ID="txtEditAddress" runat="server" CssClass="form-control" />
+                                        </div>
+                                    </div>
+
+                                    <!-- Gender -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Gender</label>
+                                            <asp:DropDownList ID="ddlEditGender" runat="server" CssClass="form-select">
+                                                <asp:ListItem Text="Select" Value="" />
+                                                <asp:ListItem Text="Male" Value="Male" />
+                                                <asp:ListItem Text="Female" Value="Female" />
+                                                <asp:ListItem Text="Other" Value="Other" />
+                                            </asp:DropDownList>
+                                        </div>
+                                    </div>
+
+                                    <!-- Status -->
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Status</label>
+                                            <asp:DropDownList ID="ddlEditStatus" runat="server" CssClass="form-select">
+                                                <asp:ListItem Text="Select" Value="" />
+                                                <asp:ListItem Text="Active" Value="Active" />
+                                                <asp:ListItem Text="Inactive" Value="Inactive" />
+                                            </asp:DropDownList>
+                                        </div>
+                                    </div>
+
+                                    <!-- About -->
+                                    <div class="col-md-12">
+                                        <div class="mb-3">
+                                            <label class="form-label">About <span class="text-danger">*</span></label>
+                                            <asp:TextBox ID="txtEditAbout" runat="server" CssClass="form-control" TextMode="MultiLine" Rows="3" />
+                                        </div>
+                                    </div>
+
                                 </div>
                             </div>
 
-
-                            <div class="tab-pane fade" id="address2" role="tabpanel" aria-labelledby="address-tab2" tabindex="0">
-                                <div class="modal-body">
-                                    <div class="card bg-light-500 shadow-none">
-                                        <div class="card-body d-flex align-items-center justify-content-between flex-wrap row-gap-3">
-                                            <h6>Enable Options</h6>
-                                            <div class="d-flex align-items-center justify-content-end">
-                                                <div class="form-check form-switch me-2">
-                                                    <label class="form-check-label mt-0">
-                                                        <input class="form-check-input me-2" type="checkbox" role="switch">
-                                                        Enable all Module
-                                                    </label>
-                                                </div>
-                                                <div class="form-check d-flex align-items-center">
-                                                    <label class="form-check-label mt-0">
-                                                        <input class="form-check-input" type="checkbox" checked="">
-                                                        Select All
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="table-responsive border rounded">
-                                        <table class="table">
-                                            <tbody>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check form-switch me-2">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input me-2" type="checkbox" role="switch" checked>
-                                                                Holidays
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox" checked="">
-                                                                Read
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Write
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Create
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox" checked="">
-                                                                Delete
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Import
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Export
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check form-switch me-2">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input me-2" type="checkbox" role="switch">
-                                                                Leaves
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Read
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Write
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Create
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Delete
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Import
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Export
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check form-switch me-2">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input me-2" type="checkbox" role="switch">
-                                                                Clients
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Read
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Write
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Create
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Delete
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Import
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Export
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check form-switch me-2">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input me-2" type="checkbox" role="switch">
-                                                                Projects
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Read
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Write
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Create
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Delete
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Import
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Export
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check form-switch me-2">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input me-2" type="checkbox" role="switch">
-                                                                Tasks
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Read
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Write
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Create
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Delete
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Import
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Export
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check form-switch me-2">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input me-2" type="checkbox" role="switch">
-                                                                Chats
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Read
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Write
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Create
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Delete
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Import
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Export
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check form-switch me-2">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input me-2" type="checkbox" role="switch" checked>
-                                                                Assets
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Read
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Write
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox" checked="">
-                                                                Create
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Delete
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox" checked="">
-                                                                Import
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Export
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="form-check form-switch me-2">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input me-2" type="checkbox" role="switch">
-                                                                Timing Sheets
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Read
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Write
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Create
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Delete
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Import
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                    <td>
-                                                        <div class="form-check d-flex align-items-center">
-                                                            <label class="form-check-label mt-0">
-                                                                <input class="form-check-input" type="checkbox">
-                                                                Export
-                                                            </label>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-outline-light border me-2" data-bs-dismiss="modal">Cancel</button>
-                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#success_modal">Save </button>
-                                </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-light border me-2" data-bs-dismiss="modal">Cancel</button>
+                                <asp:Button ID="btnUpdateEmployee" runat="server" Text="Save" CssClass="btn btn-primary" OnClick="btnUpdateEmployee_Click" />
                             </div>
                         </div>
-                </form>
+
+
+                        <div class="tab-pane fade" id="address2" role="tabpanel" aria-labelledby="address-tab2" tabindex="0">
+                            <div class="modal-body">
+                                <div class="card bg-light-500 shadow-none">
+                                    <div class="card-body d-flex align-items-center justify-content-between flex-wrap row-gap-3">
+                                        <h6>Enable Options</h6>
+                                        <div class="d-flex align-items-center justify-content-end">
+                                            <div class="form-check form-switch me-2">
+                                                <label class="form-check-label mt-0">
+                                                    <input class="form-check-input me-2" type="checkbox" role="switch">
+                                                    Enable all Module
+                                                </label>
+                                            </div>
+                                            <div class="form-check d-flex align-items-center">
+                                                <label class="form-check-label mt-0">
+                                                    <input class="form-check-input" type="checkbox" checked="">
+                                                    Select All
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="table-responsive border rounded">
+                                    <table class="table">
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    <div class="form-check form-switch me-2">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input me-2" type="checkbox" role="switch" checked>
+                                                            Holidays
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox" checked="">
+                                                            Read
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Write
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Create
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox" checked="">
+                                                            Delete
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Import
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Export
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="form-check form-switch me-2">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input me-2" type="checkbox" role="switch">
+                                                            Leaves
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Read
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Write
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Create
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Delete
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Import
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Export
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="form-check form-switch me-2">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input me-2" type="checkbox" role="switch">
+                                                            Clients
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Read
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Write
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Create
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Delete
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Import
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Export
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="form-check form-switch me-2">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input me-2" type="checkbox" role="switch">
+                                                            Projects
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Read
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Write
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Create
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Delete
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Import
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Export
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="form-check form-switch me-2">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input me-2" type="checkbox" role="switch">
+                                                            Tasks
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Read
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Write
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Create
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Delete
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Import
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Export
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="form-check form-switch me-2">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input me-2" type="checkbox" role="switch">
+                                                            Chats
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Read
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Write
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Create
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Delete
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Import
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Export
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="form-check form-switch me-2">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input me-2" type="checkbox" role="switch" checked>
+                                                            Assets
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Read
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Write
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox" checked="">
+                                                            Create
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Delete
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox" checked="">
+                                                            Import
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Export
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="form-check form-switch me-2">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input me-2" type="checkbox" role="switch">
+                                                            Timing Sheets
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Read
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Write
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Create
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Delete
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Import
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check d-flex align-items-center">
+                                                        <label class="form-check-label mt-0">
+                                                            <input class="form-check-input" type="checkbox">
+                                                            Export
+                                                        </label>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-light border me-2" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#success_modal">Save </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
             </div>
         </div>
-    </div>
-    <!-- /Edit Employee -->
+        <!-- /Edit Employee -->
 
-    <!-- Add Employee Success -->
-    <div class="modal fade" id="success_modal" role="dialog">
-        <div class="modal-dialog modal-dialog-centered modal-sm">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <div class="text-center p-3">
-                        <span class="avatar avatar-lg avatar-rounded bg-success mb-3"><i class="ti ti-check fs-24"></i></span>
-                        <h5 class="mb-2">Employee Added Successfully</h5>
-                        <p class="mb-3">
-                            Stephan Peralt has been added with Client ID : <span class="text-primary">#EMP - 0001</span>
-                        </p>
-                        <div>
-                            <div class="row g-2">
-                                <div class="col-6">
-                                    <a href="employees.html" class="btn btn-dark w-100">Back to List</a>
-                                </div>
-                                <div class="col-6">
-                                    <a href="employee-details.html" class="btn btn-primary w-100">Detail Page</a>
+        <!-- Add Employee Success -->
+        <div class="modal fade" id="success_modal" role="dialog">
+            <div class="modal-dialog modal-dialog-centered modal-sm">
+                <div class="modal-content">
+                    <div class="modal-body">
+                        <div class="text-center p-3">
+                            <span class="avatar avatar-lg avatar-rounded bg-success mb-3"><i class="ti ti-check fs-24"></i></span>
+                            <h5 class="mb-2">Employee Added Successfully</h5>
+                            <p class="mb-3">
+                                Stephan Peralt has been added with Client ID : <span class="text-primary">#EMP - 0001</span>
+                            </p>
+                            <div>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <a href="employees.html" class="btn btn-dark w-100">Back to List</a>
+                                    </div>
+                                    <div class="col-6">
+                                        <a href="employee-details.html" class="btn btn-primary w-100">Detail Page</a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1748,26 +1765,25 @@
                 </div>
             </div>
         </div>
-    </div>
-    <!-- /Add Client Success -->
+        <!-- /Add Client Success -->
 
-    <!-- Delete Modal -->
-    <div class="modal fade" id="delete_modal">
-        <div class="modal-dialog modal-dialog-centered modal-sm">
-            <div class="modal-content">
-                <div class="modal-body text-center">
-                    <span class="avatar avatar-xl bg-transparent-danger text-danger mb-3">
-                        <i class="ti ti-trash-x fs-36"></i>
-                    </span>
-                    <h4 class="mb-1">Confirm Delete</h4>
-                    <p class="mb-3">You want to delete all the marked items, this cant be undone once you delete.</p>
-                    <div class="d-flex justify-content-center">
-                        <a href="javascript:void(0);" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</a>
-                        <a href="employees.html" class="btn btn-danger">Yes, Delete</a>
+        <!-- Delete Modal -->
+        <div class="modal fade" id="delete_modal">
+            <div class="modal-dialog modal-dialog-centered modal-sm">
+                <div class="modal-content">
+                    <div class="modal-body text-center">
+                        <span class="avatar avatar-xl bg-transparent-danger text-danger mb-3">
+                            <i class="ti ti-trash-x fs-36"></i>
+                        </span>
+                        <h4 class="mb-1">Confirm Delete</h4>
+                        <p class="mb-3">You want to delete all the marked items, this cant be undone once you delete.</p>
+                        <div class="d-flex justify-content-center">
+                            <a href="javascript:void(0);" class="btn btn-light me-3" data-bs-dismiss="modal">Cancel</a>
+                            <a href="employees.html" class="btn btn-danger">Yes, Delete</a>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    <!-- /Delete Modal -->
+        <!-- /Delete Modal -->
 </asp:Content>

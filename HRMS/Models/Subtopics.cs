@@ -7,5 +7,8 @@ namespace HRMS.Models
 {
     public class Subtopics
     {
+        public int Id { get; set; }
+        public string Title { get; set; }
+        public int KnowledgeBaseTopicId { get; set; }
     }
 }

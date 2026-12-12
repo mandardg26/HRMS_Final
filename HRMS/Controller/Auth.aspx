@@ -1,5 +1,4 @@
-﻿
-<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Auth.aspx.cs" Inherits="HRMS.Login" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Auth.aspx.cs" Inherits="HRMS.Login" %>
 
 <!DOCTYPE html>
 <html>
@@ -8,105 +7,129 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" />
+        href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" />
 
     <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
-  <link href="../CSS/Login.css" rel="stylesheet" />
+    <link href="../CSS/Login.css" rel="stylesheet" />
 </head>
 
 <body>
 
-<form id="form1" runat="server">
+    <form id="form1" runat="server">
 
-    <div class="page-container">
+        <div class="page-container">
 
-         <div class="left-section">
-        <img src="assets/img/bg/authentication-bg-01.png" alt="Login Image" />
-    </div>
+            <div class="left-section">
+                <img src="assets/img/bg/authentication-bg-01.png" alt="Login Image" />
+            </div>
 
-        <div class="right-section">
+            <div class="right-section">
 
-            <div class="login-container">
+                <div class="login-container">
 
-                <div class="logo">
-                   <img src="../masstech-logo.png" alt="Masstech Business Solutions" />
-                </div>
+                    <div class="logo">
+                        <img src="../masstech-logo.png" alt="Masstech Business Solutions" />
+                    </div>
 
-                <div class="login-heading">
-                    <h1>Sign In</h1>
-                    <p>Please enter your details to sign in</p>
-                </div>
+                    <div class="login-heading">
+                        <h1>Sign In</h1>
+                        <p>Please enter your details to sign in</p>
+                    </div>
 
-                <div class="form-group">
-                    <label>Email Address</label>
+                    <div class="form-group">
+                        <label>Email Address</label>
 
-                    <div class="input-group">
-                        <asp:TextBox ID="txtEmail" runat="server"
-                            CssClass="form-control"
-                            placeholder="Enter Email ID"
-                            TextMode="Email">
+                        <div class="input-group">
+                            <asp:TextBox ID="txtEmail" runat="server"
+                                CssClass="form-control"
+                                placeholder="Enter Email ID"
+                                TextMode="Email">
                         </asp:TextBox>
 
-                        <div class="input-group-append">
-                            <span class="input-group-text">
-                                <i class="bi bi-envelope"></i>
-                            </span>
+                            <div class="input-group-append">
+                                <span class="input-group-text">
+                                    <i class="bi bi-envelope"></i>
+                                </span>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="form-group password-group">
-                    <label>Password</label>
+                    <div class="form-group password-group">
+                        <label>Password</label>
 
-                    <asp:TextBox ID="txtPassword" runat="server"
-                        CssClass="form-control"
-                        TextMode="Password"
-                        placeholder="Enter Password">
+                        <asp:TextBox ID="txtPassword" runat="server"
+                            CssClass="form-control"
+                            TextMode="Password"
+                            placeholder="Enter Password">
                     </asp:TextBox>
 
-                    <i class="bi bi-eye-slash password-toggle"
-                       onclick="togglePassword()"></i>
-                </div>
+                        <i class="bi bi-eye-slash password-toggle"
+                            onclick="togglePassword()"></i>
+                    </div>
 
-                <div class="remember-forgot">
+                    <div class="remember-forgot">
 
-                    <label class="remember">
-                        <asp:CheckBox ID="chkRemember" runat="server" />
-                        Remember Me
-                    </label>
+                        <label class="remember">
+                            <asp:CheckBox ID="chkRemember" runat="server" />
+                            Remember Me
+                   
+                        </label>
 
-                    <a href="ForgotPassword.aspx">Forgot Password?</a>
+                        <a href="ForgotPassword.aspx">Forgot Password?</a>
 
-                </div>
+                    </div>
+
+                <asp:Label ID="lblError" runat="server" CssClass="text-danger d-block mb-2" Visible="false"></asp:Label>
 
                 <asp:Button ID="btnLogin" runat="server"
                     Text="Sign In"
                     CssClass="login-button"
                     OnClick="btnLogin_Click" />
 
-                <div class="or-section">
-                    <span>Or</span>
-                </div>
+                    <div class="or-section">
+                        <span>Or</span>
+                    </div>
 
-                <button type="button" class="google-button">
-                    <span class="google-icon">G</span>
-                    Sign in with Google
-                </button>
+                    <div id="g_id_onload"
+                        data-client_id="1079445026905-f5ec1dhvb5jdiaikpnj1pb60l2elndjv.apps.googleusercontent.com"
+                        data-callback="handleGoogleLogin"
+                        data-auto_prompt="false">
+                    </div>
 
-                <div class="login-footer">
-                    Copyright © 2025 - Pal Software
+                    <div class="google-signin-container">
+                        <div class="g_id_signin"
+                            data-type="standard"
+                            data-size="large"
+                            data-theme="outline"
+                            data-text="signin_with"
+                            data-shape="rectangular"
+                            data-logo_alignment="left">
+                        </div>
+                    </div>
+
+                    <asp:HiddenField ID="hfGoogleToken" runat="server" />
+
+                    <asp:Button ID="btnGoogleLogin"
+                        runat="server"
+                        OnClick="btnGoogleLogin_Click"
+                        Style="display: none;" />
+
+                    <div class="login-footer">
+                        Copyright © 2025 - Pal Software
+               
+                    </div>
+
                 </div>
 
             </div>
-   4     </div>
-    </div>
+        </div>
 
-</form>
+    </form>
 
-<script>
-   function togglePassword() {
+    <script>
+function togglePassword() {
     var password = document.getElementById('<%= txtPassword.ClientID %>');
 
     if (password) {
@@ -119,8 +142,25 @@
             input.setAttribute("type", "password");
         }
     }
-   }
+}
 
+</script>
+
+    <!-- Google Authentication -->
+    <script src="https://accounts.google.com/gsi/client"
+        async defer></script>
+
+    <script>
+function handleGoogleLogin(response) {
+
+    document.getElementById(
+            '<%= hfGoogleToken.ClientID %>'
+        ).value = response.credential;
+
+        document.getElementById(
+            '<%= btnGoogleLogin.ClientID %>'
+        ).click();
+}
 </script>
 
 </body>

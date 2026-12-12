@@ -13,6 +13,12 @@ namespace HRMS.Controller
         Service se=new Service();
         protected void Page_Load(object sender, EventArgs e)
         {
+
+            if (Session["UserId"] == null)
+            {
+                Response.Redirect("Login.aspx");
+                return;
+            }
             if (!IsPostBack)
             {
                 GetEducation();
@@ -169,6 +175,29 @@ namespace HRMS.Controller
             txtEndDate.Text = "";
         }
 
+
+        protected void btnSaveExperience_Click(object sender, EventArgs e)
+        {
+            Experience exp = new Experience()
+            {
+                CompanyName = txtCompanyName.Text,
+                DesignationName = txtExperienceDesignation.Text,
+                FromDate = DateTime.Parse(txtExperienceFromDate.Text),
+                ToDate = DateTime.Parse(txtExperienceToDate.Text),
+                UserId = int.Parse(Session["UserId"].ToString())
+            };
+
+            string msg = se.AddEmployeeExperience(exp);
+
+            GetExperience();
+
+            txtCompanyName.Text = "";
+            txtExperienceDesignation.Text = "";
+            txtExperienceFromDate.Text = "";
+            txtExperienceToDate.Text = "";
+
+            Response.Write("<script>alert('" + msg + "');</script>");
+        }
     }
 
 

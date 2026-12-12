@@ -36,10 +36,18 @@
                             </a>
                             <ul class="dropdown-menu  dropdown-menu-end p-3">
                                 <li>
-                                    <a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-pdf me-1"></i>Export as PDF</a>
+                                    <asp:LinkButton ID="btnExportPDF" runat="server"
+                                        CssClass="dropdown-item rounded-1"
+                                        OnClick="btnExportPDF_Click">
+        <i class="ti ti-file-type-pdf me-1"></i>Export as PDF
+    </asp:LinkButton>
                                 </li>
                                 <li>
-                                    <a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-xls me-1"></i>Export as Excel </a>
+                                    <asp:LinkButton ID="btnExportExcel" runat="server"
+                                        CssClass="dropdown-item rounded-1"
+                                        OnClick="btnExportExcel_Click">
+        <i class="ti ti-file-type-xls me-1"></i>Export as Excel
+    </asp:LinkButton>
                                 </li>
                             </ul>
                         </div>
@@ -51,7 +59,7 @@
                             data-bs-toggle="modal"
                             data-bs-target="#add_employee">
                       <i class="ti ti-circle-plus me-2"></i>Add Employee
-                         </asp:LinkButton>
+                        </asp:LinkButton>
                     </div>
                     <div class="head-icons ms-2">
                         <a href="javascript:void(0);" class="" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Collapse" id="collapse-header">
@@ -174,33 +182,27 @@
                     <div class="d-flex align-items-center justify-content-between flex-wrap row-gap-3">
                         <h5>Employees Grid</h5>
                         <div class="d-flex align-items-center flex-wrap row-gap-3">
-                            <div class="dropdown me-3">
-                                <a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">Designation
-                                </a>
-                                <ul class="dropdown-menu  dropdown-menu-end p-3">
-                                    <li>
-                                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Finance</a>
-                                    </li>
-                                    <li>
-                                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Developer</a>
-                                    </li>
-                                    <li>
-                                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Executive</a>
-                                    </li>
-                                </ul>
+                            <div class="me-3">
+                                <asp:DropDownList ID="ddlGridDesignation" runat="server"
+                                    CssClass="form-select"
+                                    AutoPostBack="true"
+                                    OnSelectedIndexChanged="ddlGridDesignation_SelectedIndexChanged">
+                                    <asp:ListItem Text="Designation" Value="" />
+                                </asp:DropDownList>
                             </div>
-                            <div class="dropdown">
-                                <a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">Sort By : Last 7 Days
-                                </a>
-                                <ul class="dropdown-menu  dropdown-menu-end p-3">
-                                    <li>
-                                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Last 7 Days</a>
-                                    </li>
-                                    <li>
-                                        <a href="javascript:void(0);" class="dropdown-item rounded-1">Ascending</a>
-                                    </li>
-                                </ul>
+                            <div>
+                                <asp:DropDownList ID="ddlGridSortBy" runat="server"
+                                    CssClass="form-select"
+                                    AutoPostBack="true"
+                                    OnSelectedIndexChanged="ddlGridSortBy_SelectedIndexChanged">
+                                    <asp:ListItem Text="Sort By : Last 7 Days" Value="Last7Days" />
+                                    <asp:ListItem Text="Ascending" Value="NameAsc" />
+                                    <asp:ListItem Text="Descending" Value="NameDesc" />
+                                    <asp:ListItem Text="Highest Productivity" Value="ProductivityDesc" />
+                                    <asp:ListItem Text="Lowest Productivity" Value="ProductivityAsc" />
+                                </asp:DropDownList>
                             </div>
+
                         </div>
                     </div>
                 </div>
@@ -239,11 +241,11 @@
 
                                         <h5 class="mb-1">
                                             <%# Eval("EmployeeName") %>
-                            </h5>
+                                        </h5>
 
                                         <span class="badge bg-light text-primary">
                                             <%# Eval("DesignationName") %>
-                            </span>
+                                        </span>
 
                                         <p class="text-muted mt-2 mb-2">
                                             <%# Eval("DepartmentName") %>
@@ -270,21 +272,21 @@
                                             <p class="text-muted mb-1">Projects</p>
                                             <h5>
                                                 <%# Eval("TotalProjects") %>
-                                </h5>
+                                            </h5>
                                         </div>
 
                                         <div class="col-4">
                                             <p class="text-muted mb-1">Done</p>
                                             <h5>
                                                 <%# Eval("DoneTasks") %>
-                                </h5>
+                                            </h5>
                                         </div>
 
                                         <div class="col-4">
                                             <p class="text-muted mb-1">Progress</p>
                                             <h5>
                                                 <%# Eval("ProgressTasks") %>
-                                </h5>
+                                            </h5>
                                         </div>
 
                                     </div>
@@ -299,7 +301,7 @@
 
                                             <span style="color: #A34DB5; font-weight: 600;">
                                                 <%# Eval("Productivity") %>%
-                                </span>
+                                            </span>
                                         </p>
 
                                         <div class="progress" style="height: 6px;">
@@ -331,7 +333,7 @@
         </div>
     </div>
     <!-- /Page Wrapper -->
-        <div class="modal fade" id="add_employee">
+    <div class="modal fade" id="add_employee">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -1044,12 +1046,8 @@
             </div>
         </div>
     </div>
-</div>
+    </div>
 
-<!-- /Add Employee -->
-
-
-
-
+    <!-- /Add Employee -->
 
 </asp:Content>
