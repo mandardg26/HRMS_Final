@@ -18,8 +18,8 @@ namespace HRMS
             }
             else
             {
-                Response.Write("<script>alert('You need To Login Again!!');window.location='Login.aspx';</script>");
-
+                Response.Write("<html><head><script>alert('You need To Login Again!!');window.location='" + ResolveUrl("~/Controller/Auth.aspx") + "';</script></head><body></body></html>");
+                Response.End();
             }
         }
 

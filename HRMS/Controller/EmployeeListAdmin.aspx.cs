@@ -83,6 +83,64 @@ namespace HRMS.Controller
             getEmp();
             GetEmployeeCount();
         }
+
+
+
+        protected void btnEdit_Click(object sender, EventArgs e)
+        {
+            LinkButton btn = (LinkButton)sender;
+
+            int id = int.Parse(btn.CommandArgument);
+
+            ViewState["EditUserId"] = id;
+
+            Employees emp = s.GetEmployeeById(id);
+
+            if (emp == null)
+            {
+                Response.Write("<script>alert('Employee not found');</script>");
+                return;
+            }
+
+            txtEditFirstName.Text = emp.FirstName;
+            txtEditLastName.Text = emp.LastName;
+            txtEditEmail.Text = emp.Email;
+
+            txtEditPhoneNumber.Text = emp.PhoneNumber;
+            txtEditAddress.Text = emp.Address;
+            txtEditAbout.Text = emp.AboutEmployee;
+
+            txtEditDateOfJoining.Text = emp.DateOfJoining.ToString("yyyy-MM-dd");
+            txtEditDateOfBirth.Text = emp.DateOfBirth.ToString("yyyy-MM-dd");
+
+            txtEditPassword.Text = "";
+
+            ViewState["EditProfileImage"] = emp.ProfilePicture;
+
+            ddlEditRole.SelectedValue = emp.RoleId.ToString();
+
+            ddlEditDepartment.SelectedValue =
+                emp.DepartmentId.HasValue ? emp.DepartmentId.Value.ToString() : "0";
+
+            ddlEditDesignation.SelectedValue =
+                emp.DesignationtId.HasValue ? emp.DesignationtId.Value.ToString() : "0";
+
+            ddlEditManager.SelectedValue =
+                string.IsNullOrEmpty(emp.ReportingManager) ? "0" : emp.ReportingManager;
+
+            ddlEditGender.SelectedValue = emp.Gender;
+            ddlEditStatus.SelectedValue = emp.Status;
+
+            ClientScript.RegisterStartupScript(
+                this.GetType(),
+                "OpenEditEmployeeModal",
+                "window.addEventListener('load', function() {" +
+                "bootstrap.Modal.getOrCreateInstance(document.getElementById('edit_employee')).show();" +
+                "});",
+                true
+            );
+        }
+
         protected void btnUpdateEmployee_Click(object sender, EventArgs e)
         {
 
@@ -100,24 +158,33 @@ namespace HRMS.Controller
 
         public void GetDepartment()
         {
-
             var v = s.DropDept();
+
             ddlDepartment.DataSource = v;
             ddlDepartment.DataTextField = "Dname";
             ddlDepartment.DataValueField = "DepartmentId";
             ddlDepartment.DataBind();
+
+            ddlEditDepartment.DataSource = v;
+            ddlEditDepartment.DataTextField = "Dname";
+            ddlEditDepartment.DataValueField = "DepartmentId";
+            ddlEditDepartment.DataBind();
         }
 
 
         public void GetRole()
         {
             var v1 = s.ShowRoleEmp();
+
             ddlRole.DataSource = v1;
             ddlRole.DataTextField = "RoleName";
             ddlRole.DataValueField = "RoleId";
             ddlRole.DataBind();
 
-
+            ddlEditRole.DataSource = v1;
+            ddlEditRole.DataTextField = "RoleName";
+            ddlEditRole.DataValueField = "RoleId";
+            ddlEditRole.DataBind();
         }
 
         public void Getdesign()
@@ -136,7 +203,10 @@ namespace HRMS.Controller
             ddlFilterDesignation.Items.Insert(0, new ListItem("All Designations", ""));
             ddlDesignation.DataBind();
 
-
+            ddlEditDesignation.DataSource = v2;
+            ddlEditDesignation.DataTextField = "Name";
+            ddlEditDesignation.DataValueField = "DesignationId";
+            ddlEditDesignation.DataBind();
         }
 
         public void GetManager()

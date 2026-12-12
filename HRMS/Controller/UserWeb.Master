@@ -1205,7 +1205,7 @@
                                                 </div>
                                             </div>
                                             <div class="card-body">
-                                                <a class="dropdown-item d-inline-flex align-items-center p-0 py-2" href="profile.html">
+                                                <a class="dropdown-item d-inline-flex align-items-center p-0 py-2" href="UserProfile.aspx">
                                                     <i class="ti ti-user-circle me-1"></i>My Profile
                                                 </a>
 
