@@ -82,6 +82,11 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Controller\AddAdminDocumentName.aspx" />
+    <Content Include="Controller\AddEmployeeDocumentName.aspx" />
+    <Content Include="Controller\AdminDocumentList.aspx" />
+    <Content Include="Controller\AdminDocumentNameList.aspx" />
+    <Content Include="Controller\AdminFileUpload.aspx" />
     <Content Include="assets\css\animate.css" />
     <Content Include="assets\css\bootstrap-datetimepicker.min.css" />
     <Content Include="assets\css\bootstrap.min.css" />
@@ -2043,10 +2048,13 @@
     <Content Include="Content\uploads\WhatsApp Image 2025-02-16 at 3.56.28 PM.jpeg" />
     <Content Include="Content\uploads\whatsapp-dp-stylish-killer-attitude-cute-cartoon-girl.jpeg" />
     <Content Include="Controller\AdminDepartment.aspx" />
+    <Content Include="Controller\CompanyLetters.aspx" />
     <Content Include="Controller\AttendanceReport.aspx" />
     <Content Include="Controller\DailyReport.aspx" />
     <Content Include="Controller\DesignationAdmin.aspx" />
+    <Content Include="Controller\Document.aspx" />
     <Content Include="Controller\EmployeeDetailsAdmin.aspx" />
+    <Content Include="Controller\EmployeeDocumentNameList.aspx" />
     <Content Include="Controller\EmployeeDetailsManager.aspx" />
     <Content Include="Controller\EmployeeGrid.aspx" />
     <Content Include="Controller\EmployeeListAdmin.aspx" />
@@ -2065,15 +2073,54 @@
     <Content Include="Controller\TaskReport.aspx" />
     <Content Include="Controller\tasks.aspx" />
     <Content Include="Controller\UserProfile.aspx" />
+    <Content Include="Controller\Termination.aspx" />
+    <Content Include="Controller\Resignation.aspx" />
     <Content Include="CSS\Login.css" />
     <Content Include="masstech-logo.png" />
+    <Content Include="Controller\Promotion.aspx" />
     <Content Include="Web.config" />
     <Content Include="Controller\Auth.aspx" />
     <Content Include="Controller\Admin.aspx" />
     <Content Include="Controller\UserMaster.aspx" />
     <Content Include="Controller\Manager.aspx" />
+    <Content Include="Controller\MyDocument.aspx" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controller\AddAdminDocumentName.aspx.cs">
+      <DependentUpon>AddAdminDocumentName.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AddAdminDocumentName.aspx.designer.cs">
+      <DependentUpon>AddAdminDocumentName.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AddEmployeeDocumentName.aspx.cs">
+      <DependentUpon>AddEmployeeDocumentName.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AddEmployeeDocumentName.aspx.designer.cs">
+      <DependentUpon>AddEmployeeDocumentName.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminDocumentList.aspx.cs">
+      <DependentUpon>AdminDocumentList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminDocumentList.aspx.designer.cs">
+      <DependentUpon>AdminDocumentList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminDocumentNameList.aspx.cs">
+      <DependentUpon>AdminDocumentNameList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminDocumentNameList.aspx.designer.cs">
+      <DependentUpon>AdminDocumentNameList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminFileUpload.aspx.cs">
+      <DependentUpon>AdminFileUpload.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminFileUpload.aspx.designer.cs">
+      <DependentUpon>AdminFileUpload.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\Admin.Master.cs">
       <DependentUpon>Admin.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2088,6 +2135,12 @@
     <Compile Include="Controller\AdminDepartment.aspx.designer.cs">
       <DependentUpon>AdminDepartment.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\CompanyLetters.aspx.cs">
+      <DependentUpon>CompanyLetters.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\CompanyLetters.aspx.designer.cs">
+      <DependentUpon>CompanyLetters.aspx</DependentUpon>
     <Compile Include="Controller\AttendanceReport.aspx.cs">
       <DependentUpon>AttendanceReport.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2109,6 +2162,13 @@
     <Compile Include="Controller\DesignationAdmin.aspx.designer.cs">
       <DependentUpon>DesignationAdmin.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\Document.aspx.cs">
+      <DependentUpon>Document.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Document.aspx.designer.cs">
+      <DependentUpon>Document.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\EmployeeDetailsAdmin.aspx.cs">
       <DependentUpon>EmployeeDetailsAdmin.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2116,6 +2176,12 @@
     <Compile Include="Controller\EmployeeDetailsAdmin.aspx.designer.cs">
       <DependentUpon>EmployeeDetailsAdmin.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\EmployeeDocumentNameList.aspx.cs">
+      <DependentUpon>EmployeeDocumentNameList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\EmployeeDocumentNameList.aspx.designer.cs">
+      <DependentUpon>EmployeeDocumentNameList.aspx</DependentUpon>
     <Compile Include="Controller\EmployeeDetailsManager.aspx.cs">
       <DependentUpon>EmployeeDetailsManager.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2245,6 +2311,25 @@
     <Compile Include="Controller\UserProfile.aspx.designer.cs">
       <DependentUpon>UserProfile.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\Termination.aspx.cs">
+      <DependentUpon>Termination.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Termination.aspx.designer.cs">
+      <DependentUpon>Termination.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\Resignation.aspx.cs">
+      <DependentUpon>Resignation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Resignation.aspx.designer.cs">
+      <DependentUpon>Resignation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Interface\IAdminDocName.cs" />
+    <Compile Include="Interface\IAdminDocument.cs" />
+    <Compile Include="Interface\ICompanyLetter.cs" />
+    <Compile Include="Interface\IEmployeeDocName.cs" />
+    <Compile Include="Interface\IFileUpload.cs" />
     <Compile Include="Interface\IHrmsInterface.cs" />
     <Compile Include="Interface\IProjectModuleInterfaces.cs" />
     <Compile Include="Controller\Manager.Master.cs">
@@ -2258,7 +2343,6 @@
     <Compile Include="Models\BankDetails.cs" />
     <Compile Include="Models\KnowledgeBaseTopics.cs" />
     <Compile Include="Models\Organization.cs" />
-    <Compile Include="Models\Department.cs" />
     <Compile Include="Models\Designation.cs" />
     <Compile Include="Models\EducationDetails.cs" />
     <Compile Include="Models\Employees.cs" />
@@ -2266,6 +2350,26 @@
     <Compile Include="Models\FamilyDetails.cs" />
     <Compile Include="Models\ReportModel.cs" />
     <Compile Include="Models\Roles.cs" />
+    <Compile Include="Interface\IPromotion.cs" />
+    <Compile Include="Interface\IResignation.cs" />
+    <Compile Include="Interface\ITermination.cs" />
+    <Compile Include="Models\AdminDocName.cs" />
+    <Compile Include="Models\AdminDocument.cs" />
+    <Compile Include="Models\CompanyLetter.cs" />
+    <Compile Include="Models\Department.cs" />
+    <Compile Include="Models\EmployeeDocName.cs" />
+    <Compile Include="Models\FileUpload.cs" />
+    <Compile Include="Models\Promotion.cs" />
+    <Compile Include="Models\Resignation.cs" />
+    <Compile Include="Models\Termination.cs" />
+    <Compile Include="Models\UserModel.cs" />
+    <Compile Include="Controller\Promotion.aspx.cs">
+      <DependentUpon>Promotion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\Promotion.aspx.designer.cs">
+      <DependentUpon>Promotion.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Models\Subtopics.cs" />
     <Compile Include="Models\UserModel.cs" />
     <Compile Include="Models\ProjectModels.cs" />
@@ -2277,6 +2381,13 @@
     <Compile Include="Controller\Auth.aspx.designer.cs">
       <DependentUpon>Auth.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Service\AdminDocNameService.cs" />
+    <Compile Include="Service\AdminDocumentService.cs" />
+    <Compile Include="Service\CompanyLetterService.cs" />
+    <Compile Include="Service\EmployeeDocNameService.cs" />
+    <Compile Include="Service\FileUploadService.cs" />
+    <Compile Include="Service\PromotionService.cs" />
+    <Compile Include="Service\ResignationService.cs" />
     <Compile Include="Service\ReportHelper.cs" />
     <Compile Include="Service\ReportService.cs" />
     <Compile Include="Service\Service.cs" />
@@ -2316,6 +2427,14 @@
     <Compile Include="Controller\Manager.aspx.designer.cs">
       <DependentUpon>Manager.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\MyDocument.aspx.cs">
+      <DependentUpon>MyDocument.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\MyDocument.aspx.designer.cs">
+      <DependentUpon>MyDocument.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Service\TerminationService.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Controller\Admin.Master" />
@@ -11997,7 +12116,9 @@
   <ItemGroup>
     <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="App_Data\Uploads\CompanyLetters\" />
+  </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>

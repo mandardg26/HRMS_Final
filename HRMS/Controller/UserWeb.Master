@@ -1431,9 +1431,9 @@
                                     <span class="menu-arrow"></span>
                                 </a>
                                 <ul>
-                                    <li><a href="EmployeeList.aspx">Company Letter </a></li>
-                                    <li><a href="AddDepartment.aspx">My Document</a></li>
-                                    <li><a href="AddDepartment.aspx">Upload Documet</a></li>
+                                    <li><a href="CompanyLetters.aspx">Company Letter </a></li>
+                                    <li><a href="MyDocument.aspx">My Document</a></li>
+                                    <li><a href="Document.aspx">Upload Documet</a></li>
 
                                 </ul>
                             </li>

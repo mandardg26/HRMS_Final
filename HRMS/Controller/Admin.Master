@@ -603,6 +603,74 @@
                                     <li><a href="tasks.aspx">Task</a></li>
                                     <li><a href="task-board.aspx">TaskBoard </a></li>
 
+                                  <!-- Master Documents -->
+<li class="submenu">
+    <a href="#">
+        <i class="ti ti-file-description"></i>
+        <span>Master Documents</span>
+        <span class="menu-arrow"></span>
+    </a>
+    <ul>
+        <li class="submenu">
+            <a href="#">
+                <span>Add Master Documents</span>
+                <span class="menu-arrow"></span>
+            </a>
+            <ul>
+                <li><a href="AddAdminDocumentName.aspx">Add Document Name(Admin)</a></li>
+                <li><a href="AddEmployeeDocumentName.aspx">Add Document Name(Employee)</a></li>
+            </ul>
+        </li>
+
+        <li class="submenu">
+            <a href="#">
+                <span>Master Document List</span>
+                <span class="menu-arrow"></span>
+            </a>
+            <ul>
+                <li><a href="AdminDocumentNameList.aspx">Admin Document List</a></li>
+                <li><a href="EmployeeDocumentNameList.aspx">Employee Document List</a></li>
+            </ul>
+        </li>
+    </ul>
+</li>
+
+<!-- Documents -->
+<li class="submenu">
+    <a href="#">
+        <i class="ti ti-folder"></i>
+        <span>Documents</span>
+        <span class="menu-arrow"></span>
+    </a>
+    <ul>
+        <li class="submenu">
+            <a href="#">
+                <span>Upload Documents</span>
+                <span class="menu-arrow"></span>
+            </a>
+            <ul>
+                <li><a href="AdminFileUpload.aspx">Upload Document</a></li>
+                <li><a href="AdminDocumentList.aspx">Document List</a></li>
+            </ul>
+        </li>
+        <li><a href="AddDepartment.aspx">Generate Letter</a></li>
+    </ul>
+</li>
+
+<!-- Projects -->
+<li class="submenu">
+    <a href="#">
+        <i class="ti ti-briefcase"></i>
+        <span>Projects</span>
+        <span class="menu-arrow"></span>
+    </a>
+    <ul>
+        <li><a href="Projects.aspx">Project </a></li>
+        <li><a href="AddDepartment.aspx">Task</a></li>
+        <li><a href="EmployeeList.aspx">TaskBoard </a></li>
+    </ul>
+</li>
+
                                 </ul>
                             </li>
 
