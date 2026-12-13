@@ -1403,7 +1403,7 @@
                                     <span class="menu-arrow"></span>
                                 </a>
                                 <ul>
-                                    <li><a href="EmployeeList.aspx">Event</a></li>
+                                    <li><a href="UserEvent.aspx">Event</a></li>
 
                                 </ul>
                             </li>
@@ -1467,7 +1467,7 @@
                                     <span class="menu-arrow"></span>
                                 </a>
                                 <ul>
-                                    <li><a href="EmployeeList.aspx">Ticket</a></li>
+                                    <li><a href="UserTicketList.aspx">Ticket</a></li>
                                     <li><a href="AddDepartment.aspx">Ticket Details</a></li>
                                 </ul>
                             </li>
