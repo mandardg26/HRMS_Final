@@ -130,8 +130,16 @@
     <Content Include="Controller\AddEmployeeDocumentName.aspx" />
     <Content Include="Controller\AddMasterEvent.aspx" />
     <Content Include="Controller\AddTraining.aspx" />
+    <Content Include="Controller\AdminAddEmployeeSalary.aspx" />
+    <Content Include="Controller\AdminAddLeavesDeptwise.aspx" />
+    <Content Include="Controller\AdminAddLeaveType.aspx" />
+    <Content Include="Controller\AdminAttendance.aspx" />
+    <Content Include="Controller\AdminAttendanceReport.aspx" />
+    <Content Include="Controller\AdminDepartmentLeaveDetails.aspx" />
     <Content Include="Controller\AdminDocumentList.aspx" />
     <Content Include="Controller\AdminDocumentNameList.aspx" />
+    <Content Include="Controller\AdminEditAttendance.aspx" />
+    <Content Include="Controller\AdminEmployeeSalaryList.aspx" />
     <Content Include="Controller\AdminFileUpload.aspx" />
     <Content Include="assets\css\animate.css" />
     <Content Include="assets\css\bootstrap-datetimepicker.min.css" />
@@ -2094,21 +2102,43 @@
     <Content Include="Content\uploads\WhatsApp Image 2025-02-16 at 3.56.28 PM.jpeg" />
     <Content Include="Content\uploads\whatsapp-dp-stylish-killer-attitude-cute-cartoon-girl.jpeg" />
     <Content Include="Controller\AdminDepartment.aspx" />
+    <Content Include="Controller\AdminGeneratePayslips.aspx" />
+    <Content Include="Controller\AdminLeaveReport.aspx" />
+    <Content Include="Controller\AdminManageLeaveSettings.aspx" />
+    <Content Include="Controller\AdminMasterPayroll.aspx" />
+    <Content Include="Controller\AdminPayslipReport.aspx" />
+    <Content Include="Controller\AdminPayslipView.aspx" />
+    <Content Include="Controller\AdminPersonalAttendance.aspx" />
+    <Content Include="Controller\AdminTimesheet.aspx" />
+    <Content Include="Controller\AdminTransactionHistory.aspx" />
+    <Content Include="Controller\AttendanceEmployee.aspx" />
     <Content Include="Controller\CompanyLetters.aspx" />
     <Content Include="Controller\AttendanceReport.aspx" />
     <Content Include="Controller\DailyReport.aspx" />
     <Content Include="Controller\DesignationAdmin.aspx" />
     <Content Include="Controller\Document.aspx" />
+    <Content Include="Controller\EmployeeApplyLeave.aspx" />
     <Content Include="Controller\EmployeeDetailsAdmin.aspx" />
     <Content Include="Controller\EmployeeDocumentNameList.aspx" />
     <Content Include="Controller\EmployeeDetailsManager.aspx" />
     <Content Include="Controller\EmployeeGrid.aspx" />
     <Content Include="Controller\EmployeeListAdmin.aspx" />
+    <Content Include="Controller\EmployeePayslip.aspx" />
+    <Content Include="Controller\EmployeePayslipView.aspx" />
     <Content Include="Controller\EmployeeReport.aspx" />
+    <Content Include="Controller\EmployeeTimeSheet.aspx" />
+    <Content Include="Controller\EmployeeViewMyLeaveRequests.aspx" />
     <Content Include="Controller\EventAdd.aspx" />
     <Content Include="Controller\Eventview.aspx" />
+    <Content Include="Controller\LeaveAllocation.aspx" />
+    <Content Include="Controller\LeaveDetails.aspx" />
     <Content Include="Controller\LeaveReport.aspx" />
+    <Content Include="Controller\ManagerAttendance.aspx" />
+    <Content Include="Controller\ManagerLeaveApproval.aspx" />
+    <Content Include="Controller\ManagerPersonalTimesheet.aspx" />
     <Content Include="Controller\ManagerTicketList.aspx" />
+    <Content Include="Controller\ManagerTimesheet.aspx" />
+    <Content Include="Controller\ManagerViewLeaveRequests.aspx" />
     <Content Include="Controller\PayslipReport.aspx" />
     <Content Include="Controller\project-details.aspx" />
     <Content Include="Controller\ProjectReport.aspx" />
@@ -2170,6 +2200,48 @@
     <Compile Include="Controller\AddTraining.aspx.designer.cs">
       <DependentUpon>AddTraining.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\AdminAddEmployeeSalary.aspx.cs">
+      <DependentUpon>AdminAddEmployeeSalary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminAddEmployeeSalary.aspx.designer.cs">
+      <DependentUpon>AdminAddEmployeeSalary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminAddLeavesDeptwise.aspx.cs">
+      <DependentUpon>AdminAddLeavesDeptwise.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminAddLeavesDeptwise.aspx.designer.cs">
+      <DependentUpon>AdminAddLeavesDeptwise.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminAddLeaveType.aspx.cs">
+      <DependentUpon>AdminAddLeaveType.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminAddLeaveType.aspx.designer.cs">
+      <DependentUpon>AdminAddLeaveType.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminAttendance.aspx.cs">
+      <DependentUpon>AdminAttendance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminAttendance.aspx.designer.cs">
+      <DependentUpon>AdminAttendance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminAttendanceReport.aspx.cs">
+      <DependentUpon>AdminAttendanceReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminAttendanceReport.aspx.designer.cs">
+      <DependentUpon>AdminAttendanceReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminDepartmentLeaveDetails.aspx.cs">
+      <DependentUpon>AdminDepartmentLeaveDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminDepartmentLeaveDetails.aspx.designer.cs">
+      <DependentUpon>AdminDepartmentLeaveDetails.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\AdminDocumentList.aspx.cs">
       <DependentUpon>AdminDocumentList.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2183,6 +2255,20 @@
     </Compile>
     <Compile Include="Controller\AdminDocumentNameList.aspx.designer.cs">
       <DependentUpon>AdminDocumentNameList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminEditAttendance.aspx.cs">
+      <DependentUpon>AdminEditAttendance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminEditAttendance.aspx.designer.cs">
+      <DependentUpon>AdminEditAttendance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminEmployeeSalaryList.aspx.cs">
+      <DependentUpon>AdminEmployeeSalaryList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminEmployeeSalaryList.aspx.designer.cs">
+      <DependentUpon>AdminEmployeeSalaryList.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\AdminFileUpload.aspx.cs">
       <DependentUpon>AdminFileUpload.aspx</DependentUpon>
@@ -2204,6 +2290,76 @@
     </Compile>
     <Compile Include="Controller\AdminDepartment.aspx.designer.cs">
       <DependentUpon>AdminDepartment.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminGeneratePayslips.aspx.cs">
+      <DependentUpon>AdminGeneratePayslips.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminGeneratePayslips.aspx.designer.cs">
+      <DependentUpon>AdminGeneratePayslips.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminLeaveReport.aspx.cs">
+      <DependentUpon>AdminLeaveReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminLeaveReport.aspx.designer.cs">
+      <DependentUpon>AdminLeaveReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminManageLeaveSettings.aspx.cs">
+      <DependentUpon>AdminManageLeaveSettings.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminManageLeaveSettings.aspx.designer.cs">
+      <DependentUpon>AdminManageLeaveSettings.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminMasterPayroll.aspx.cs">
+      <DependentUpon>AdminMasterPayroll.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminMasterPayroll.aspx.designer.cs">
+      <DependentUpon>AdminMasterPayroll.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminPayslipReport.aspx.cs">
+      <DependentUpon>AdminPayslipReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminPayslipReport.aspx.designer.cs">
+      <DependentUpon>AdminPayslipReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminPayslipView.aspx.cs">
+      <DependentUpon>AdminPayslipView.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminPayslipView.aspx.designer.cs">
+      <DependentUpon>AdminPayslipView.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminPersonalAttendance.aspx.cs">
+      <DependentUpon>AdminPersonalAttendance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminPersonalAttendance.aspx.designer.cs">
+      <DependentUpon>AdminPersonalAttendance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminTimesheet.aspx.cs">
+      <DependentUpon>AdminTimesheet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminTimesheet.aspx.designer.cs">
+      <DependentUpon>AdminTimesheet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AdminTransactionHistory.aspx.cs">
+      <DependentUpon>AdminTransactionHistory.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AdminTransactionHistory.aspx.designer.cs">
+      <DependentUpon>AdminTransactionHistory.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AttendanceEmployee.aspx.cs">
+      <DependentUpon>AttendanceEmployee.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AttendanceEmployee.aspx.designer.cs">
+      <DependentUpon>AttendanceEmployee.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\CompanyLetters.aspx.cs">
       <DependentUpon>CompanyLetters.aspx</DependentUpon>
@@ -2240,6 +2396,13 @@
     <Compile Include="Controller\Document.aspx.designer.cs">
       <DependentUpon>Document.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\EmployeeApplyLeave.aspx.cs">
+      <DependentUpon>EmployeeApplyLeave.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\EmployeeApplyLeave.aspx.designer.cs">
+      <DependentUpon>EmployeeApplyLeave.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\EmployeeDetailsAdmin.aspx.cs">
       <DependentUpon>EmployeeDetailsAdmin.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2275,12 +2438,40 @@
     <Compile Include="Controller\EmployeeListAdmin.aspx.designer.cs">
       <DependentUpon>EmployeeListAdmin.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\EmployeePayslip.aspx.cs">
+      <DependentUpon>EmployeePayslip.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\EmployeePayslip.aspx.designer.cs">
+      <DependentUpon>EmployeePayslip.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\EmployeePayslipView.aspx.cs">
+      <DependentUpon>EmployeePayslipView.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\EmployeePayslipView.aspx.designer.cs">
+      <DependentUpon>EmployeePayslipView.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\EmployeeReport.aspx.cs">
       <DependentUpon>EmployeeReport.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Controller\EmployeeReport.aspx.designer.cs">
       <DependentUpon>EmployeeReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\EmployeeTimeSheet.aspx.cs">
+      <DependentUpon>EmployeeTimeSheet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\EmployeeTimeSheet.aspx.designer.cs">
+      <DependentUpon>EmployeeTimeSheet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\EmployeeViewMyLeaveRequests.aspx.cs">
+      <DependentUpon>EmployeeViewMyLeaveRequests.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\EmployeeViewMyLeaveRequests.aspx.designer.cs">
+      <DependentUpon>EmployeeViewMyLeaveRequests.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\EventAdd.aspx.cs">
       <DependentUpon>EventAdd.aspx</DependentUpon>
@@ -2296,6 +2487,20 @@
     <Compile Include="Controller\Eventview.aspx.designer.cs">
       <DependentUpon>Eventview.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\LeaveAllocation.aspx.cs">
+      <DependentUpon>LeaveAllocation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\LeaveAllocation.aspx.designer.cs">
+      <DependentUpon>LeaveAllocation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\LeaveDetails.aspx.cs">
+      <DependentUpon>LeaveDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\LeaveDetails.aspx.designer.cs">
+      <DependentUpon>LeaveDetails.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\LeaveReport.aspx.cs">
       <DependentUpon>LeaveReport.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2303,12 +2508,47 @@
     <Compile Include="Controller\LeaveReport.aspx.designer.cs">
       <DependentUpon>LeaveReport.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\ManagerAttendance.aspx.cs">
+      <DependentUpon>ManagerAttendance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\ManagerAttendance.aspx.designer.cs">
+      <DependentUpon>ManagerAttendance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\ManagerLeaveApproval.aspx.cs">
+      <DependentUpon>ManagerLeaveApproval.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\ManagerLeaveApproval.aspx.designer.cs">
+      <DependentUpon>ManagerLeaveApproval.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\ManagerPersonalTimesheet.aspx.cs">
+      <DependentUpon>ManagerPersonalTimesheet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\ManagerPersonalTimesheet.aspx.designer.cs">
+      <DependentUpon>ManagerPersonalTimesheet.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\ManagerTicketList.aspx.cs">
       <DependentUpon>ManagerTicketList.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Controller\ManagerTicketList.aspx.designer.cs">
       <DependentUpon>ManagerTicketList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\ManagerTimesheet.aspx.cs">
+      <DependentUpon>ManagerTimesheet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\ManagerTimesheet.aspx.designer.cs">
+      <DependentUpon>ManagerTimesheet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\ManagerViewLeaveRequests.aspx.cs">
+      <DependentUpon>ManagerViewLeaveRequests.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\ManagerViewLeaveRequests.aspx.designer.cs">
+      <DependentUpon>ManagerViewLeaveRequests.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\PayslipReport.aspx.cs">
       <DependentUpon>PayslipReport.aspx</DependentUpon>
@@ -2545,6 +2785,7 @@
     </Compile>
     <Compile Include="Service\EventTypeService.cs" />
     <Compile Include="Service\FileUploadService.cs" />
+    <Compile Include="Service\ModuleTools.cs" />
     <Compile Include="Service\PromotionService.cs" />
     <Compile Include="Service\ResignationService.cs" />
     <Compile Include="Service\ReportHelper.cs" />

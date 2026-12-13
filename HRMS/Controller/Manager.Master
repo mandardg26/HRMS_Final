@@ -1358,9 +1358,9 @@
                                     <li class="submenu">
                                         <a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
                                         <ul>
-                                            <li><a href="leaves.html">Leave Approval</a></li>
-                                            <li><a href="leaves-employee.html">Timesheet Approval</a></li>
-                                            <li><a href="leave-settings.html">Leave Allocation</a></li>
+                                            <li><a href="ManagerLeaveApproval.aspx">Leave Approval</a></li>
+                                            <li><a href="ManagerTimesheet.aspx">Timesheet Approval</a></li>
+                                            <li><a href="LeaveAllocation.aspx">Leave Allocation</a></li>
 
                                         </ul>
                                     </li>

@@ -150,18 +150,31 @@ function togglePassword() {
     <script src="https://accounts.google.com/gsi/client"
         async defer></script>
 
-    <script>
-function handleGoogleLogin(response) {
+   
 
-    document.getElementById(
+
+
+
+<script type="text/javascript">
+function handleGoogleLogin() {
+
+    var response = arguments[0];
+
+    var tokenField = document.getElementById(
             '<%= hfGoogleToken.ClientID %>'
-        ).value = response.credential;
+        );
 
-        document.getElementById(
+        var loginButton = document.getElementById(
             '<%= btnGoogleLogin.ClientID %>'
-        ).click();
-}
+        );
+
+        if (tokenField && loginButton) {
+            tokenField.setAttribute("value", response.credential);
+            loginButton.click();
+        }
+    }
 </script>
+
 
 </body>
 </html>
