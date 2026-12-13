@@ -1994,6 +1994,23 @@
     <Content Include="assets\plugins\twitter-bootstrap-wizard\form-wizard.js" />
     <Content Include="assets\plugins\twitter-bootstrap-wizard\jquery.bootstrap.wizard.min.js" />
     <Content Include="assets\plugins\twitter-bootstrap-wizard\prettify.js" />
+    <Content Include="Controller\AddMasterEvent.aspx" />
+    <Content Include="Controller\AddTraining.aspx" />
+    <Content Include="Controller\AdminDepartment.aspx" />
+    <Content Include="Controller\DesignationAdmin.aspx" />
+    <Content Include="Controller\EmployeeDetailsAdmin.aspx" />
+    <Content Include="Controller\EmployeeGrid.aspx" />
+    <Content Include="Controller\EmployeeListAdmin.aspx" />
+    <Content Include="Controller\EventAdd.aspx" />
+    <Content Include="Controller\Eventview.aspx" />
+    <Content Include="Controller\ManagerTicketList.aspx" />
+    <Content Include="Controller\RoleAdmin.aspx" />
+    <Content Include="Controller\TicketList.aspx" />
+    <Content Include="Controller\Trainers.aspx" />
+    <Content Include="Controller\TrainingList.aspx" />
+    <Content Include="Controller\TrainingType.aspx" />
+    <Content Include="Controller\UserEvent.aspx" />
+    <Content Include="Controller\UserTicketList.aspx" />
     <Content Include="Content\Uploads\banner.jpg" />
     <Content Include="Content\Uploads\banner.svg" />
     <Content Include="Content\Uploads\favicon.png" />
@@ -2035,6 +2052,20 @@
     <Content Include="Controller\Manager.aspx" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Controller\AddMasterEvent.aspx.cs">
+      <DependentUpon>AddMasterEvent.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AddMasterEvent.aspx.designer.cs">
+      <DependentUpon>AddMasterEvent.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\AddTraining.aspx.cs">
+      <DependentUpon>AddTraining.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\AddTraining.aspx.designer.cs">
+      <DependentUpon>AddTraining.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\Admin.Master.cs">
       <DependentUpon>Admin.Master</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2099,6 +2130,22 @@
     <Compile Include="Controller\Manager.Master.designer.cs">
       <DependentUpon>Manager.Master</DependentUpon>
     </Compile>
+    <Compile Include="Interface\ITicketService.cs" />
+    <Compile Include="Interface\ITrainerService.cs" />
+    <Compile Include="Interface\ITrainingService.cs" />
+    <Compile Include="Interface\ITrainingTypeService.cs" />
+    <Compile Include="Models\Department.cs" />
+    <Compile Include="Models\Employee.cs" />
+    <Compile Include="Models\EventItem.cs" />
+    <Compile Include="Models\Ticket.cs" />
+    <Compile Include="Models\TicketAttachment.cs" />
+    <Compile Include="Models\TicketComment.cs" />
+    <Compile Include="Models\TicketConstants.cs" />
+    <Compile Include="Models\TicketHistory.cs" />
+    <Compile Include="Models\TicketResolution.cs" />
+    <Compile Include="Models\TrainerModel.cs" />
+    <Compile Include="Models\TrainingModel.cs" />
+    <Compile Include="Models\TrainingTypeModel.cs" />
     <Compile Include="Interface\IReportInterface.cs" />
     <Compile Include="Models\ReportModel.cs" />
     <Compile Include="Models\UserModel.cs" />
@@ -2110,6 +2157,8 @@
     <Compile Include="Controller\Auth.aspx.designer.cs">
       <DependentUpon>Auth.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Service\EventService.cs" />
+    <Compile Include="Service\EventTypeService.cs" />
     <Compile Include="Service\ReportHelper.cs" />
     <Compile Include="Service\ReportService.cs" />
     <Compile Include="Service\Service.cs" />
@@ -2141,6 +2190,10 @@
     <Compile Include="Controller\Manager.aspx.designer.cs">
       <DependentUpon>Manager.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Service\TicketService.cs" />
+    <Compile Include="Service\TrainerService.cs" />
+    <Compile Include="Service\TrainingService.cs" />
+    <Compile Include="Service\TrainingTypeService.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Controller\Admin.Master" />

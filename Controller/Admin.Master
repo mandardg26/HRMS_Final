@@ -8,7 +8,7 @@
         <asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server">
         </asp:ContentPlaceHolder>
     </title>
-    <!-- Meta Tags -->  
+    <!-- Meta Tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -30,6 +30,7 @@
 
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/dataTables.bootstrap5.min.css">
 
     <!-- Feather CSS -->
     <link rel="stylesheet" href="assets/plugins/icons/feather/feather.css">
@@ -65,16 +66,11 @@
 </head>
 <body>
     <form id="form1" runat="server">
-        <div>
-            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
-            </asp:ContentPlaceHolder>
-        </div>
+   
 
-
-
-        <div id="global-loader">
+<%--        <div id="global-loader">
             <div class="page-loader"></div>
-        </div>
+        </div>--%>
 
         <div class="main-wrapper">
 
@@ -528,38 +524,39 @@
 
                             <!-- Events -->
                             <li class="submenu">
-                                <a href="AddEvent.aspx">
+                                <a href="#">
                                     <i class="ti ti-calendar-event"></i>
                                     <span>Events</span>
                                     <span class="menu-arrow"></span>
                                 </a>
                                 <ul>
-                                    <li><a href="EmployeeList.aspx">Add Event</a></li>
-                                    <li><a href="AddDepartment.aspx">Add Master Event</a></li>
-                                    <li><a href="AddDepartment.aspx">Event List</a></li>
+                                   <li><a href="EventAdd.aspx">Add Event</a></li>
+                                 <li><a href="AddMasterEvent.aspx">Add Master Event</a></li>
+                                  <li><a href="EventAdd.aspx">Event List</a></li>
 
                                 </ul>
                             </li>
 
                             <!-- Training -->
                             <li class="submenu">
-                                <a href="TrainingList.aspx">
+                                <a href="#">
                                     <i class="ti ti-school"></i>
                                     <span>Training</span>
                                     <span class="menu-arrow"></span>
                                 </a>
 
                                 <ul>
-                                    <li><a href="EmployeeList.aspx">Training List</a></li>
-                                    <li><a href="AddDepartment.aspx">Trainers</a></li>
-                                    <li><a href="AddDepartment.aspx">Trainers Type</a></li>
+                                   <li><a href="TrainingList.aspx">Training List</a></li>
+                                  <li><a href="Trainers.aspx">Trainers</a></li>
+                                 <li><a href="TrainingType.aspx">Training Type</a></li>
+                               </ul>
 
-                                </ul>
+                          
                             </li>
 
                             <!-- Performance & Goal -->
                             <li class="submenu">
-                                <a href="PerformanceIndicators.aspx">
+                                <a href="#">
                                     <i class="ti ti-chart-line"></i>
                                     <span>Performance &amp; Goal</span>
                                     <span class="menu-arrow"></span>
@@ -714,9 +711,12 @@
                                     <span>Tickets</span>
                                     <span class="menu-arrow"></span>
                                 </a>
-                                <ul>
-                                    <li><a href="EmployeeList.aspx">Ticket</a></li>
-                                    <li><a href="AddDepartment.aspx">Ticket Details</a></li>
+                                  <ul>
+                                    <li class="submenu">
+                                        <a href="javascript:void(0);">Tickets<span class="menu-arrow"></span></a>
+                                  <ul>
+                                   <li><a href="~/Controller/TicketList.aspx" runat="server">Ticket</a></li>
+                                      <li><a href="~/Controller/TicketList.aspx" runat="server">Ticket Details</a></li>
                                 </ul>
                             </li>
 

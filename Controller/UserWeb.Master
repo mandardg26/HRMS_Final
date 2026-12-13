@@ -1355,25 +1355,32 @@
                                 </ul>
                             </li>
 
-							   <!-- Attendance -->
-                            <li class="submenu">
-                                <a href="AttendanceAdmin.aspx">
-                                    <i class="ti ti-clock"></i>
-                                    <span>Attendance</span>
-                                    <span class="menu-arrow"></span>
-                                </a>
+                            <!-- Attendance -->
+                           <li class="submenu">
+     <a href="#">
+         <i class="ti ti-clock"></i>
+         <span>Attendance</span>
+         <span class="menu-arrow"></span>
+     </a>
+     <ul>
+         <li class="submenu">
+             <a href="javascript:void(0);">Leaves<span class="menu-arrow"></span></a>
+             <ul>
+                 <li><a href="leaves.html">Apply Leaves</a></li>
+                 <li><a href="leaves-employee.html">Leave Details</a></li>
+             
+             </ul>
+         </li>
+       
+         <li><a href="attendance-employee.html">Attendance (Employee)</a></li>
+         <li><a href="timesheets.html">Timesheets</a></li>
+       
+         
+     </ul>
+ </li>
 
-                                <ul>
-                                    <li><a href="EmployeeList.aspx">Leaves </a></li>
-                                    <li><a href="AddDepartment.aspx">Attendance(Employee)</a></li>
-                                    <li><a href="EmployeeList.aspx">Timesheet</a></li>
 
-                                </ul>
-
-                            </li>
-                   
-
-							     <!-- Payroll -->
+                            <!-- Payroll -->
                             <li class="submenu">
                                 <a href="AddEmployeeSalary.aspx">
                                     <i class="ti ti-cash"></i>
@@ -1382,23 +1389,27 @@
                                 </a>
                                 <ul>
                                     <li><a href="EmployeeList.aspx">Payslip</a></li>
-                                  
+
                                 </ul>
                             </li>
 
-							 <!-- Calendar -->
-							  <li class="submenu">
-                                  <a href="AddEvent.aspx">
-                                      <i class="ti ti-calendar-event"></i>
-                                      <span>Calendar</span>
-                                      <span class="menu-arrow"></span>
-                                  </a>
-                                  <ul>
-                                      <li><a href="EmployeeList.aspx"> Event</a></li>
+                            <!-- Calendar -->
+                            <li class="submenu">
+                                <a href="AddEvent.aspx">
+                                    <i class="ti ti-calendar-event"></i>
+                                    <span>Calendar</span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+                                <ul>
+                                   <li>
+                               <a href="<%= ResolveUrl("~/Controller/UserEvent.aspx") %>">
+                               Event
+                                </a>
+                                </li>
 
-                                  </ul>
-                              </li>
-                     
+                                </ul>
+                            </li>
+
                             <!-- Performance & Goal -->
                             <li class="submenu">
                                 <a href="PerformanceIndicators.aspx">
@@ -1464,23 +1475,26 @@
                                 </ul>
                             </li>
 
-                               <!-- Tickets -->
-                              <li class="submenu">
-                                  <a href="#">
-                                      <i class="bi bi-ticket-detailed"></i>
-                                      <span>Tickets</span>
-                                       <span class="menu-arrow"></span>
-                                  </a>
-                                  <ul>
-                                      <li><a href="EmployeeList.aspx">Ticket</a></li>
-                                      <li><a href="AddDepartment.aspx">Ticket Details</a></li>
-                                  </ul>
-                              </li>
+                            <!-- Tickets -->
+                            <li class="submenu">
+                                <a href="#">
+                                    <i class="fa fa-ticket"></i>
+                                    <span>Tickets</span>
+                                    <span class="menu-arrow"></span>
+                                </a>
+                                <ul>
+                                    <li>
+                              <a href="<%= ResolveUrl("~/Controller/UserTicketList.aspx") %>">
+                             Ticket
+                            </a>
+                           </li>
+                                </ul>
+                            </li>
 
-                              <!-- Logout Button -->
-                      
+                            <!-- Logout Button -->
 
-							<asp:Button ID="Button1" runat="server" Text="⏻ Logout" OnClick="Button1_Click" style="color:#dc3545; background:transparent; border:none; padding:10px 15px; font-size:16px; font-weight:500; text-align:left; width:100%; cursor:pointer;" />
+
+                            <asp:Button ID="Button1" runat="server" Text="⏻ Logout" OnClick="Button1_Click" Style="color: #dc3545; background: transparent; border: none; padding: 10px 15px; font-size: 16px; font-weight: 500; text-align: left; width: 100%; cursor: pointer;" />
                         </ul>
                     </div>
                 </div>
