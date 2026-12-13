@@ -25,7 +25,7 @@ namespace HRMS.Controller
                 GetManager();
                 GetDepartment();
                 GetEmployeeCount();
-
+                Getdesign();
                 ApplyRoleVisibility();
             }
         }

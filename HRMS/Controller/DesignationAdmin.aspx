@@ -165,7 +165,7 @@
                                 <i class="ti ti-x"></i>
                             </button>
                         </div>
-                        <form action="designations.html">
+                       
                             <div class="modal-body pb-0">
                                 <div class="row">
                                     <div class="col-md-12">
@@ -201,7 +201,7 @@
                                 <%--<button type="submit" class="btn btn-primary">Add Designation</button>--%>
                                 <asp:Button ID="Button1" runat="server" Text="Add Designation" class="btn btn-primary" OnClick="Button1_Click" />
                             </div>
-                        </form>
+                        
                     </div>
                 </div>
             </div>

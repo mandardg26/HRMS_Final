@@ -1336,7 +1336,7 @@
                                     <span class="menu-arrow" style="margin-left: auto;"></span>
                                 </a>
                                 <ul>
-                                    <li><a href="EmployeeList.aspx">Employee DashBoard</a></li>
+                                    <li><a href="UserProfile.aspx">Employee DashBoard</a></li>
                                 </ul>
                             </li>
 

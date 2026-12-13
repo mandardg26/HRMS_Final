@@ -21,6 +21,7 @@ namespace HRMS.Controller
             {
                 getDept();
                 GetDepartment();
+                GetEditDepartment();
             }
 
         }

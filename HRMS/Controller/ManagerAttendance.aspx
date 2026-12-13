@@ -285,6 +285,7 @@
 </div>
 </div>
 <script>
+// @ts-ignore
 function hrmsSelectAll(source) {
     var boxes = source.closest('table').querySelectorAll('tbody input[type="checkbox"]');
     for (var i = 0; i < boxes.length; i++) boxes[i].checked = source.checked;
