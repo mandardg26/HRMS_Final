@@ -16,7 +16,6 @@
                 </div>
                 <div class="d-flex my-xl-auto right-content align-items-center flex-wrap ">
                     <div class="mb-2">
-                        <a href="#" data-bs-toggle="modal" data-bs-target="#add_bank_satutory" class="btn btn-primary d-flex align-items-center"><i class="ti ti-circle-plus me-2"></i>Bank & Statutory</a>
                     </div>
                     <div class="head-icons ms-2">
                         <a href="javascript:void(0);" class="" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-original-title="Collapse" id="collapse-header">
@@ -78,16 +77,11 @@
                                     </div>
 
                                     <div class="row gx-2 mt-3">
-                                        <div class="col-6">
+                                        <div class="col-12">
                                             <a href="#" class="btn btn-dark w-100"
                                                 data-bs-toggle="modal" data-bs-target="#edit_employee">
                                                 <i class="ti ti-edit me-1"></i>Edit Info
-                                            </a>
-                                        </div>
-                                        <div class="col-6">
-                                            <a href="chat.html" class="btn btn-primary w-100">
-                                                <i class="ti ti-message-heart me-1"></i>Message
-                                            </a>
+                                               </a>
                                         </div>
                                     </div>
                                 </div>
@@ -233,155 +227,170 @@
                                 </div>
 
                                 <!-- Family Information -->
-                                <div class="accordion-item">
-                                    <div class="accordion-header">
-                                        <div class="d-flex align-items-center">
-                                            <button class="accordion-button collapsed flex-grow-1" type="button"
-                                                data-bs-toggle="collapse" data-bs-target="#familyInformation"
-                                                aria-expanded="false" aria-controls="familyInformation">
-                                                <h5 class="mb-0">Family Information</h5>
-                                            </button>
+                                <div class="accordion-item mb-6">
+                                    <div class="d-flex align-items-center">
+                                        <button class="accordion-button collapsed flex-grow-1" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#familyInformation"
+                                            aria-expanded="false" aria-controls="familyInformation">
+                                            <h5 class="mb-0">Family Information</h5>
+                                        </button>
 
-                                            <a href="#" class="btn btn-sm btn-icon mx-3"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#add_family_details">
-                                                <i class="ti ti-plus"></i>
-                                            </a>
-                                        </div>
+                                        <a href="#" class="btn btn-sm btn-icon mx-2"
+                                            data-bs-toggle="modal" data-bs-target="#edit_familyinformation">
+                                            <i class="ti ti-edit"></i>
+                                        </a>
+
+                                        <a href="#" class="btn btn-icon btn-sm"
+                                            data-bs-toggle="modal" data-bs-target="#add_family_details">
+                                            <i class="ti ti-plus"></i>
+                                        </a>
                                     </div>
-
-                                    <div id="familyInformation" class="accordion-collapse collapse"
-                                        data-bs-parent="#accordionExample">
-                                        <div class="accordion-body border-top">
-                                            <asp:Repeater ID="rptFamily" runat="server">
-                                                <ItemTemplate>
-                                                    <div class="row mb-3">
-                                                        <div class="col-md-3">
-                                                            <span>Name</span>
-                                                            <h6 class="mt-1"><%# Eval("Name") %></h6>
-                                                        </div>
-
-                                                        <div class="col-md-3">
-                                                            <span>Relationship</span>
-                                                            <h6 class="mt-1"><%# Eval("Relation") %></h6>
-                                                        </div>
-
-                                                        <div class="col-md-3">
-                                                            <span>Date of Birth</span>
-                                                            <h6 class="mt-1">
-                                                                <%# Eval("DateOfBirth", "{0:dd-MM-yyyy}") %>
-                                                            </h6>
-                                                        </div>
-
-                                                        <div class="col-md-3">
-                                                            <span>Phone</span>
-                                                            <h6 class="mt-1"><%# Eval("phone") %></h6>
-                                                        </div>
+                                </div>
+                                <div id="familyInformation" class="accordion-collapse collapse"
+                                    data-bs-parent="#accordionExample">
+                                    <div class="accordion-body border-top">
+                                        <asp:Repeater ID="rptFamily" runat="server">
+                                            <ItemTemplate>
+                                                <div class="row mb-3">
+                                                    <div class="col-md-3">
+                                                        <span>Name</span>
+                                                        <h6 class="mt-1"><%# Eval("Name") %></h6>
                                                     </div>
-                                                </ItemTemplate>
-                                            </asp:Repeater>
-                                        </div>
+
+                                                    <div class="col-md-3">
+                                                        <span>Relationship</span>
+                                                        <h6 class="mt-1"><%# Eval("Relation") %></h6>
+                                                    </div>
+
+                                                    <div class="col-md-3">
+                                                        <span>Date of Birth</span>
+                                                        <h6 class="mt-1">
+                                                            <%# Eval("DateOfBirth", "{0:dd-MM-yyyy}") %>
+                                                        </h6>
+                                                    </div>
+
+                                                    <div class="col-md-3">
+                                                        <span>Phone</span>
+                                                        <h6 class="mt-1"><%# Eval("phone") %></h6>
+                                                    </div>
+                                                </div>
+                                            </ItemTemplate>
+                                        </asp:Repeater>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Education Details -->
+                            <div class="accordion-item mb-6">
+                                <div class="accordion-header">
+                                    <div class="d-flex align-items-center">
+                                        <button class="accordion-button collapsed flex-grow-1" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#educationDetails"
+                                            aria-expanded="false" aria-controls="educationDetails">
+                                            <h5 class="mb-0">Education Details</h5>
+                                        </button>
+
+                                        <a href="#" class="btn btn-sm btn-icon mx-3"
+                                            data-bs-toggle="modal" data-bs-target="#edit_education">
+                                            <i class="ti ti-edit"></i>
+                                        </a>
+
+                                        <a href="#" class="btn btn-icon btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#add_education_details">
+                                            <i class="ti ti-plus"></i>
+                                        </a>
                                     </div>
                                 </div>
 
-                                <!-- Education Details -->
-                                <div class="accordion-item">
-                                    <div class="accordion-header">
-                                        <div class="d-flex align-items-center">
-                                            <button class="accordion-button collapsed flex-grow-1" type="button"
-                                                data-bs-toggle="collapse" data-bs-target="#educationDetails"
-                                                aria-expanded="false" aria-controls="educationDetails">
-                                                <h5 class="mb-0">Education Details</h5>
-                                            </button>
+                                <div id="educationDetails" class="accordion-collapse collapse"
+                                    data-bs-parent="#accordionExample">
+                                    <div class="accordion-body border-top">
+                                        <asp:Repeater ID="rptEducation" runat="server">
+                                            <ItemTemplate>
+                                                <div class="mb-3">
+                                                    <div class="d-flex align-items-center justify-content-between">
+                                                        <div>
+                                                            <span><%# Eval("UniversityName") %></span>
+                                                            <h6 class="mt-1"><%# Eval("EducationType") %></h6>
+                                                        </div>
 
-                                            <a href="#" class="btn btn-sm btn-icon mx-3"
-                                                data-bs-toggle="modal" data-bs-target="#edit_education">
-                                                <i class="ti ti-edit"></i>
-                                            </a>
-
-                                            <a href="#" class="btn btn-icon btn-sm"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#add_education_details">
-                                                <i class="ti ti-plus"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-
-                                    <div id="educationDetails" class="accordion-collapse collapse"
-                                        data-bs-parent="#accordionExample">
-                                        <div class="accordion-body border-top">
-                                            <asp:Repeater ID="rptEducation" runat="server">
-                                                <ItemTemplate>
-                                                    <div class="mb-3">
-                                                        <div class="d-flex align-items-center justify-content-between">
-                                                            <div>
-                                                                <span><%# Eval("UniversityName") %></span>
-                                                                <h6 class="mt-1"><%# Eval("EducationType") %></h6>
-                                                            </div>
-
-                                                            <p class="text-dark">
-                                                                <%# Eval("StartDate", "{0:yyyy}") %> -
+                                                        <p class="text-dark">
+                                                            <%# Eval("StartDate", "{0:yyyy}") %> -
                                    
                                                                 <%# Eval("EndDate", "{0:yyyy}") %>
-                                                            </p>
-                                                        </div>
+                                                        </p>
                                                     </div>
-                                                </ItemTemplate>
-                                            </asp:Repeater>
-                                        </div>
+                                                </div>
+                                            </ItemTemplate>
+                                        </asp:Repeater>
                                     </div>
                                 </div>
+                            </div>
 
-                                <!-- Experience -->
-                                <div class="accordion-item">
-                                    <div class="accordion-header">
-                                        <button class="accordion-button collapsed" type="button"
+                            <!-- Experience -->
+                            <!-- Experience -->
+                            <div class="accordion-item mb-3">
+                                <div class="accordion-header">
+                                    <div class="d-flex align-items-center">
+                                        <button class="accordion-button collapsed flex-grow-1" type="button"
                                             data-bs-toggle="collapse" data-bs-target="#experienceDetails"
                                             aria-expanded="false" aria-controls="experienceDetails">
                                             <h5 class="mb-0">Experience</h5>
                                         </button>
+
+                                        <a href="#" class="btn btn-sm btn-icon mx-2"
+                                            data-bs-toggle="modal" data-bs-target="#edit_experience">
+                                            <i class="ti ti-edit"></i>
+                                        </a>
+
+                                        <a href="#" class="btn btn-icon btn-sm"
+                                            data-bs-toggle="modal" data-bs-target="#edit_experience">
+                                            <i class="ti ti-plus"></i>
+                                        </a>
                                     </div>
+                                </div>
 
-                                    <div id="experienceDetails" class="accordion-collapse collapse"
-                                        data-bs-parent="#accordionExample">
+                                <div id="experienceDetails" class="accordion-collapse collapse"
+                                    data-bs-parent="#accordionExample">
 
-                                        <div class="accordion-body border-top">
-                                            <asp:Repeater ID="rptExperience" runat="server">
-                                                <ItemTemplate>
-                                                    <div class="mb-3">
-                                                        <div class="d-flex align-items-center justify-content-between">
-                                                            <div>
-                                                                <span><%# Eval("CompanyName") %></span>
-                                                                <h6 class="mt-1">
-                                                                    <%# Eval("DesignationName") %>
-                                                                </h6>
-                                                            </div>
+                                    <div class="accordion-body border-top">
+                                        <asp:Repeater ID="rptExperience" runat="server">
+                                            <ItemTemplate>
+                                                <div class="mb-3">
+                                                    <div class="d-flex align-items-center justify-content-between">
+                                                        <div>
+                                                            <span><%# Eval("CompanyName") %></span>
+                                                            <h6 class="mt-1">
+                                                                <%# Eval("DesignationName") %>
+                                                            </h6>
+                                                        </div>
 
-                                                            <p class="text-dark">
-                                                                <%# Eval("FromDate", "{0:yyyy}") %> -
+                                                        <p class="text-dark">
+                                                            <%# Eval("FromDate", "{0:yyyy}") %> -
                                
                                                                 <%# Eval("ToDate", "{0:yyyy}") %>
-                                                            </p>
-                                                        </div>
+                                                        </p>
                                                     </div>
-                                                </ItemTemplate>
-                                            </asp:Repeater>
-                                        </div>
-
+                                                </div>
+                                            </ItemTemplate>
+                                        </asp:Repeater>
                                     </div>
+
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-
             </div>
-        </div>
-        <div class="footer d-sm-flex align-items-center justify-content-between border-top bg-white p-3">
-            <p class="mb-0">2014 - 2025 &copy; SmartHR.</p>
-            <p>Designed &amp; Developed By <a href="#" class="text-primary">Dreams</a></p>
+
         </div>
     </div>
+    <div class="footer d-sm-flex align-items-center justify-content-between border-top bg-white p-3">
+        <p class="mb-0">2014 - 2025 &copy; SmartHR.</p>
+        <p>Designed &amp; Developed By <a href="#" class="text-primary">Dreams</a></p>
+    </div>
+  
     <!-- /Page Wrapper -->
 
     <!-- Edit Employee -->
@@ -441,7 +450,7 @@
                                 <div class="col-md-6">
                                     <div class="mb-3">
                                         <label class="form-label">Last Name</label>
-                                        <input type="email" class="form-control" value="Lewis">
+                                        <input type="text" class="form-control" value="Lewis">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -1351,62 +1360,55 @@
     <div class="modal fade" id="edit_experience">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content">
+
                 <div class="modal-header">
-                    <h4 class="modal-title">Company Information</h4>
-                    <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
-                        <i class="ti ti-x"></i>
+                    <h4 class="modal-title">Add Experience</h4>
+                    <button type="button" class="btn-close"
+                        data-bs-dismiss="modal">
                     </button>
                 </div>
+
                 <div class="modal-body pb-0">
                     <div class="row">
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label">Previous Company Name <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control">
-                            </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Previous Company Name</label>
+                            <asp:TextBox ID="txtCompanyName" runat="server"
+                                CssClass="form-control" />
                         </div>
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label">Designation <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control">
-                            </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Designation</label>
+                            <asp:TextBox ID="txtExperienceDesignation" runat="server"
+                                CssClass="form-control" />
                         </div>
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label">Start Date <span class="text-danger">*</span></label>
-                                <div class="input-icon-end position-relative">
-                                    <input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy">
-                                    <span class="input-icon-addon">
-                                        <i class="ti ti-calendar text-gray-7"></i>
-                                    </span>
-                                </div>
-                            </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Start Date</label>
+                            <asp:TextBox ID="txtExperienceFromDate" runat="server"
+                                TextMode="Date" CssClass="form-control" />
                         </div>
-                        <div class="col-md-6">
-                            <div class="mb-3">
-                                <label class="form-label">End Date <span class="text-danger">*</span></label>
-                                <div class="input-icon-end position-relative">
-                                    <input type="text" class="form-control datetimepicker" placeholder="dd/mm/yyyy">
-                                    <span class="input-icon-addon">
-                                        <i class="ti ti-calendar text-gray-7"></i>
-                                    </span>
-                                </div>
-                            </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">End Date</label>
+                            <asp:TextBox ID="txtExperienceToDate" runat="server"
+                                TextMode="Date" CssClass="form-control" />
                         </div>
-                        <div class="col-md-12">
-                            <div class="mb-3">
-                                <label class="form-check-label d-flex align-items-center mt-0">
-                                    <input class="form-check-input mt-0 me-2" type="checkbox" checked="">
-                                    <span class="text-dark">Check if you working present</span>
-                                </label>
-                            </div>
-                        </div>
+
                     </div>
                 </div>
+
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-white border me-2" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" class="btn btn-white border"
+                        data-bs-dismiss="modal">
+                        Cancel</button>
+
+                    <asp:Button ID="btnSaveExperience" runat="server"
+                        Text="Save" CssClass="btn btn-primary"
+                        OnClick="btnSaveExperience_Click"
+                        CausesValidation="false" />
                 </div>
+
             </div>
         </div>
     </div>
@@ -1553,57 +1555,58 @@
         </div>
     </div>
     <!-- Add Education Details Modal -->
-<div class="modal fade" id="add_education_details" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
+    <div class="modal fade" id="add_education_details" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
 
-            <div class="modal-header">
-                <h5 class="modal-title">Add Education Details</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                <div class="modal-header">
+                    <h5 class="modal-title">Add Education Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <label class="form-label">Education Type</label>
+                        <asp:TextBox ID="txtEducationType" runat="server"
+                            CssClass="form-control" placeholder="Enter education type" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">University Name</label>
+                        <asp:TextBox ID="txtUniversityName" runat="server"
+                            CssClass="form-control" placeholder="Enter university name" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Start Date</label>
+                        <asp:TextBox ID="txtStartDate" runat="server"
+                            TextMode="Date" CssClass="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">End Date</label>
+                        <asp:TextBox ID="txtEndDate" runat="server"
+                            TextMode="Date" CssClass="form-control" />
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light"
+                        data-bs-dismiss="modal">
+                        Cancel</button>
+
+                    <asp:Button ID="btnSaveEducationDetails" runat="server"
+                        Text="Save" CssClass="btn btn-primary"
+                        OnClick="btnSaveEducationDetails_Click"
+                        UseSubmitBehavior="false"
+                        CausesValidation="false" />
+                </div>
+
             </div>
-
-            <div class="modal-body">
-
-                <div class="mb-3">
-                    <label class="form-label">Education Type</label>
-                    <asp:TextBox ID="txtEducationType" runat="server"
-                        CssClass="form-control" placeholder="Enter education type" />
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">University Name</label>
-                    <asp:TextBox ID="txtUniversityName" runat="server"
-                        CssClass="form-control" placeholder="Enter university name" />
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Start Date</label>
-                    <asp:TextBox ID="txtStartDate" runat="server"
-                        TextMode="Date" CssClass="form-control" />
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">End Date</label>
-                    <asp:TextBox ID="txtEndDate" runat="server"
-                        TextMode="Date" CssClass="form-control" />
-                </div>
-
-            </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn btn-light"
-                    data-bs-dismiss="modal">Cancel</button>
-
-                <asp:Button ID="btnSaveEducationDetails" runat="server"
-                    Text="Save" CssClass="btn btn-primary"
-                    OnClick="btnSaveEducationDetails_Click"
-                    UseSubmitBehavior="false"
-                    CausesValidation="false" />
-            </div>
-
         </div>
     </div>
-</div>
 
 
 

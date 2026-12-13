@@ -7,11 +7,11 @@ namespace HRMS
 {
     public partial class Login : System.Web.UI.Page
     {
-        global::HRMS.Service.Service sr;
+        Service sr;
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            sr = new global::HRMS.Service.Service();
+            sr = new Service();
         }
 
         protected void btnLogin_Click(object sender, EventArgs e)
@@ -34,14 +34,9 @@ namespace HRMS
                     Session["Admin"] = usdata.Email;
                     Response.Redirect("~/Controller/Admin.aspx");
                 }
-                else if (usdata.RoleName.Equals("Employee",
-                 StringComparison.OrdinalIgnoreCase))
+                else if (usdata.RoleName.Equals("Employee"))
                 {
                     Session["Usession"] = usdata.Email;
-
-                    // Store the logged-in employee's actual database ID
-                    Session["EmployeeId"] = usdata.EmployeeId;
-
                     Response.Redirect("~/Controller/UserMaster.aspx");
                 }
                 else if (usdata.RoleName.Equals("Manager"))

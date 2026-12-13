@@ -32,7 +32,6 @@ using System.Web;
     public string Address { get; set; }
 
     public string AboutEmployee { get; set; }
-    public int EmployeeId { get; set; }
 
     public string ProfilePicture { get; set; }
 

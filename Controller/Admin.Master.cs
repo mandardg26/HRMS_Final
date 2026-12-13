@@ -11,13 +11,15 @@ namespace HRMS
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["Admin"] == null)
+            if (Session["Admin"]!=null)
             {
-                Response.Redirect("~/Controller/Auth.aspx");
-                return;
+                Label1.Text = Session["Admin"].ToString();
             }
-
-            Label1.Text = Session["Admin"].ToString();
+            else
+            {
+                Response.Write("<script>alert('You need To Login Again!!');window.location='Login.aspx';</script>");
+               
+            }
         }
 
         protected void Button2_Click(object sender, EventArgs e)

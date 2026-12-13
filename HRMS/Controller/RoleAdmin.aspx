@@ -26,20 +26,34 @@
                 </div>
 
                 <div class="d-flex my-xl-auto right-content align-items-center flex-wrap ">
-                    <div class="me-2 mb-2">
-                        <div class="dropdown">
-                            <a href="javascript:void(0);" class="dropdown-toggle btn btn-white d-inline-flex align-items-center" data-bs-toggle="dropdown">
-                                <i class="ti ti-file-export me-1"></i>Export
-                            </a>
-                            <ul class="dropdown-menu  dropdown-menu-end p-3">
-                                <li>
-                                    <a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-pdf me-1"></i>Export as PDF</a>
-                                </li>
-                                <li>
-                                    <a href="javascript:void(0);" class="dropdown-item rounded-1"><i class="ti ti-file-type-xls me-1"></i>Export as Excel </a>
-                                </li>
-                            </ul>
-                        </div>
+
+                    <div class="dropdown me-2 mb-2">
+                        <asp:LinkButton ID="btnExport" runat="server"
+                            CssClass="dropdown-toggle btn btn-white d-inline-flex align-items-center"
+                            OnClientClick="return false;"
+                            data-bs-toggle="dropdown">
+        <i class="ti ti-file-export me-1"></i>Export
+    </asp:LinkButton>
+
+                        <ul class="dropdown-menu dropdown-menu-end p-3">
+                            <li>
+                                <asp:LinkButton ID="btnExportPDF" runat="server"
+                                    CssClass="dropdown-item rounded-1"
+                                    OnClick="btnExportPDF_Click">
+                <i class="ti ti-file-type-pdf me-1"></i>
+                Export as PDF
+            </asp:LinkButton>
+                            </li>
+
+                            <li>
+                                <asp:LinkButton ID="btnExportExcel" runat="server"
+                                    CssClass="dropdown-item rounded-1"
+                                    OnClick="btnExportExcel_Click">
+                <i class="ti ti-file-type-xls me-1"></i>
+                Export as Excel
+            </asp:LinkButton>
+                            </li>
+                        </ul>
                     </div>
                     <div class="mb-2">
                         <a href="#" data-bs-toggle="modal" data-bs-target="#add_department" class="btn btn-primary d-flex align-items-center"><i class="ti ti-circle-plus me-2"></i>Add Role</a>
@@ -119,8 +133,8 @@
                                                         CommandArgument='<%# Eval("RoleId") %>'
                                                         OnClick="btnEdit_Click"
                                                         CssClass="me-2">
-                                                   <i class="ti ti-edit"></i>
-                                                  </asp:LinkButton>
+                                                <i class="ti ti-edit"></i>
+                                                    </asp:LinkButton>
 
                                                     <asp:LinkButton ID="btnDelete" runat="server"
                                                         CommandArgument='<%# Eval("RoleId") %>'
@@ -204,39 +218,39 @@
                             <i class="ti ti-x"></i>
                         </button>
                     </div>
-                    <form action="departments.html">
-                        <div class="modal-body pb-0">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <div class="mb-3">
-                                        <label class="form-label">Department Name</label>
-                                        <%--  <input type="text" class="form-control" value="Finance">--%>
-                                        <asp:TextBox ID="TextBox2" runat="server" class="form-control"></asp:TextBox>
 
-                                    </div>
+                    <div class="modal-body pb-0">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Department Name</label>
+                                    <%--  <input type="text" class="form-control" value="Finance">--%>
+                                    <asp:TextBox ID="TextBox2" runat="server" class="form-control"></asp:TextBox>
+
                                 </div>
-                                <div class="col-md-12">
-                                    <div class="mb-3">
-                                        <label class="form-label">Status</label>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label class="form-label">Status</label>
 
-                                        <asp:DropDownList ID="DropDownList2"
-                                            runat="server"
-                                            CssClass="form-select">
-                                            <asp:ListItem Text="Select" Value="" />
-                                            <asp:ListItem Text="Active" Value="Active" />
-                                            <asp:ListItem Text="Inactive" Value="Inactive" />
-                                        </asp:DropDownList>
-                                    </div>
+                                    <asp:DropDownList ID="DropDownList2"
+                                        runat="server"
+                                        CssClass="form-select">
+                                        <asp:ListItem Text="Select" Value="" />
+                                        <asp:ListItem Text="Active" Value="Active" />
+                                        <asp:ListItem Text="Inactive" Value="Inactive" />
+                                    </asp:DropDownList>
                                 </div>
                             </div>
                         </div>
-                        <div class="modal-footer">
-                            <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
-                            <%-- <button type="submit" class="btn btn-primary">Save Department</button>--%>
-                            <asp:Button ID="Button2" runat="server" Text="Save Department" class="btn btn-primary" OnClick="Button2_Click" />
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+                        <%-- <button type="submit" class="btn btn-primary">Save Department</button>--%>
+                        <asp:Button ID="Button2" runat="server" Text="Save Department" class="btn btn-primary" OnClick="Button2_Click" />
 
-                        </div>
-                    </form>
+                    </div>
+
                 </div>
             </div>
         </div>
