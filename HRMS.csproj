@@ -2000,6 +2000,7 @@
     <Content Include="Controller\EmployeeListAdmin.aspx" />
     <Content Include="Controller\EventAdd.aspx" />
     <Content Include="Controller\Eventview.aspx" />
+    <Content Include="Controller\ManagerTicketList.aspx" />
     <Content Include="Controller\RoleAdmin.aspx" />
     <Content Include="Controller\TicketList.aspx" />
     <Content Include="Controller\Trainers.aspx" />
@@ -2085,6 +2086,13 @@
     </Compile>
     <Compile Include="Controller\Eventview.aspx.designer.cs">
       <DependentUpon>Eventview.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controller\ManagerTicketList.aspx.cs">
+      <DependentUpon>ManagerTicketList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\ManagerTicketList.aspx.designer.cs">
+      <DependentUpon>ManagerTicketList.aspx</DependentUpon>
     </Compile>
     <Compile Include="Controller\RoleAdmin.aspx.cs">
       <DependentUpon>RoleAdmin.aspx</DependentUpon>

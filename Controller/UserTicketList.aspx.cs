@@ -66,19 +66,13 @@ namespace HRMS.Controller
         }
 
 
-        // Get logged-in employee ID
+        
         private int CurrentEmployeeId()
         {
             return Convert.ToInt32(Session["EmployeeId"]);
         }
 
-        // Priority CSS class
        
-
-        // Status CSS class
-      
-
-        // Load tickets belonging to logged-in employee
         private void LoadTickets()
         {
             int employeeId = CurrentEmployeeId();
@@ -96,7 +90,7 @@ namespace HRMS.Controller
             lblEmpty.Visible = dt == null || dt.Rows.Count == 0;
         }
 
-        // Load summary counts for logged-in employee
+       
         private void LoadSummary()
         {
             int employeeId = CurrentEmployeeId();
@@ -151,13 +145,12 @@ namespace HRMS.Controller
             lblLow.Text = low.ToString();
         }
 
-        // Filter tickets
+     
         protected void Filter_Changed(object sender, EventArgs e)
         {
             LoadTickets();
         }
 
-        // Get ticket by ID
         private DataRow GetTicket(int ticketId)
         {
             DataTable dt = ts.FetchById(ticketId);
@@ -168,7 +161,7 @@ namespace HRMS.Controller
             return dt.Rows[0];
         }
 
-        // Read a column safely
+       
         private string GetColumnValue(DataRow row, string column)
         {
             if (row == null || !row.Table.Columns.Contains(column))
@@ -180,7 +173,6 @@ namespace HRMS.Controller
             return Convert.ToString(row[column]);
         }
 
-        // Check whether ticket belongs to this employee
         private bool CanAccessTicket(DataRow row)
         {
             if (row == null)
@@ -200,7 +192,7 @@ namespace HRMS.Controller
             return raisedBy == employeeId || assignedTo == employeeId;
         }
 
-        // Open Raise Ticket popup
+       
         protected void btnAddNew_Click(object sender, EventArgs e)
         {
             txtSubject.Text = "";
@@ -211,7 +203,7 @@ namespace HRMS.Controller
             pnlDetails.Visible = false;
         }
 
-        // Save new ticket
+        
         protected void btnSave_Click(object sender, EventArgs e)
         {
             string subject = txtSubject.Text.Trim();
@@ -253,14 +245,14 @@ namespace HRMS.Controller
             }
         }
 
-        // Cancel Raise Ticket popup
+       
         protected void btnCancelAdd_Click(object sender, EventArgs e)
         {
             pnlAdd.Visible = false;
             lblAddMessage.Text = "";
         }
 
-        // Open ticket details from repeater
+       
         protected void rptTickets_ItemCommand(
             object source,
             RepeaterCommandEventArgs e)
@@ -273,7 +265,7 @@ namespace HRMS.Controller
             }
         }
 
-        // Display ticket details
+     
         private void ShowTicketDetails(int ticketId)
         {
             DataRow row = GetTicket(ticketId);
@@ -317,29 +309,28 @@ namespace HRMS.Controller
 
             string status = GetColumnValue(row, "Status");
 
-            // Employee can start work if assigned to them
+         
             pnlStart.Visible =
                 assignedTo == employeeId &&
                 status.Equals("Assigned",
                     StringComparison.OrdinalIgnoreCase);
 
-            // Employee can resolve ticket if assigned to them
+          
             pnlResolve.Visible =
                 assignedTo == employeeId &&
                 status.Equals("In Progress",
                     StringComparison.OrdinalIgnoreCase);
 
-            // Requester can accept or reopen after solution
+           
             pnlConfirm.Visible =
                 raisedBy == employeeId &&
                 status.Equals("Solution Provided",
                     StringComparison.OrdinalIgnoreCase);
 
-            // Allow comments for accessible tickets
+           
             pnlComment.Visible = true;
 
-            // Comments are not loaded because the current
-            // TicketService does not have a FetchComments method.
+           
             rptComments.DataSource = null;
             rptComments.DataBind();
 
@@ -349,7 +340,7 @@ namespace HRMS.Controller
             pnlDetails.Visible = true;
         }
 
-        // Add comment
+      
         protected void btnAddComment_Click(object sender, EventArgs e)
         {
             int ticketId;
@@ -391,7 +382,7 @@ namespace HRMS.Controller
             }
         }
 
-        // Start work
+    
         protected void btnStart_Click(object sender, EventArgs e)
         {
             int ticketId;
@@ -435,7 +426,7 @@ namespace HRMS.Controller
             }
         }
 
-        // Resolve ticket
+  
         protected void btnResolve_Click(object sender, EventArgs e)
         {
             int ticketId;
@@ -491,7 +482,7 @@ namespace HRMS.Controller
             }
         }
 
-        // Requester accepts solution and closes ticket
+      
         protected void btnAccept_Click(object sender, EventArgs e)
         {
             int ticketId;
@@ -537,7 +528,7 @@ namespace HRMS.Controller
             }
         }
 
-        // Requester reopens ticket
+      
         protected void btnReopen_Click(object sender, EventArgs e)
         {
             int ticketId;
@@ -583,7 +574,6 @@ namespace HRMS.Controller
             }
         }
 
-        // Close details popup
         protected void btnCloseDetails_Click(object sender, EventArgs e)
         {
             pnlDetails.Visible = false;

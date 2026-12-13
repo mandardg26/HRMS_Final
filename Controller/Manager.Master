@@ -1381,8 +1381,11 @@
                                        <span class="menu-arrow"></span>
                                   </a>
                                   <ul>
-                                      <li><a href="EmployeeList.aspx">Ticket</a></li>
-                                      <li><a href="AddDepartment.aspx">Ticket Details</a></li>
+                                      <li>
+                                     <a href="<%= ResolveUrl("~/Controller/ManagerTicketList.aspx") %>">
+                                   Employee Tickets
+                                  </a>
+                                  </li>
                                   </ul>
                               </li>
 

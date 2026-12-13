@@ -17,45 +17,44 @@ namespace HRMS.Service
             conn.Open();
         }
         public UserModel UsLogin(UserModel u)
-{
-    string q = $"exec SP_UserLoginProc '{u.Email}', '{u.PasswordHash}'";
-
-    SqlCommand cmd = new SqlCommand(q, conn);
-    SqlDataReader r = cmd.ExecuteReader();
-
-    if (r.Read())
-    {
-        UserModel user = new UserModel();
-
-        user.Email = r["Email"].ToString();
-        user.RoleName = r["RoleName"].ToString();
-
-        int employeeIdIndex;
-
-        try
         {
-            employeeIdIndex = r.GetOrdinal("EmployeeId");
+            string q = $"exec SP_UserLoginProc '{u.Email}','{u.PasswordHash}' ";
+            SqlCommand cmd = new SqlCommand(q, conn);
+            SqlDataReader r = cmd.ExecuteReader();
+            while (r.Read())
+            {
+                string Email = r["Email"].ToString();
+                string role = r["RoleName"].ToString();
 
-            if (!r.IsDBNull(employeeIdIndex))
-                user.EmployeeId = Convert.ToInt32(r["EmployeeId"]);
+                var user = new UserModel()
+                {
+
+                    Email = Email,
+                    RoleName = role,
+
+                };
+                if (r["Email"].Equals(u.Email) && r["PasswordHash"].Equals(u.PasswordHash) && r["RoleName"].Equals("Admin"))
+                {
+
+                    return user;
+                }
+                if (r["Email"].Equals(u.Email) && r["PasswordHash"].Equals(u.PasswordHash) && r["RoleName"].Equals("Employee"))
+                {
+                    return user;
+                }
+                if (r["Email"].Equals(u.Email) && r["PasswordHash"].Equals(u.PasswordHash) && r["RoleName"].Equals("Manager"))
+                {
+                    return user;
+                }
+
+            }
+            return null;
         }
-        catch (IndexOutOfRangeException)
-        {
-            user.EmployeeId = 0;
-        }
-
-        r.Close();
-        return user;
-    }
-
-    r.Close();
-    return null;
-}
 
         public string AddDepartment(Department d)
         {
 
-            string q = "exec AddDepartments @name, @status, @createdBy";
+            string q = "exec AdsdDepartments @name, @status, @createdBy";
 
             SqlCommand cmd = new SqlCommand(q, conn);
 

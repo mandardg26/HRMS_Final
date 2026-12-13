@@ -34,9 +34,14 @@ namespace HRMS
                     Session["Admin"] = usdata.Email;
                     Response.Redirect("~/Controller/Admin.aspx");
                 }
-                else if (usdata.RoleName.Equals("Employee"))
+                else if (usdata.RoleName.Equals("Employee",
+                 StringComparison.OrdinalIgnoreCase))
                 {
                     Session["Usession"] = usdata.Email;
+
+                    // Store the logged-in employee's actual database ID
+                    Session["EmployeeId"] = usdata.EmployeeId;
+
                     Response.Redirect("~/Controller/UserMaster.aspx");
                 }
                 else if (usdata.RoleName.Equals("Manager"))

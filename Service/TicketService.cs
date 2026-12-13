@@ -35,18 +35,25 @@ namespace HRMS.Service
             return dt;
         }
 
+
+
         public DataTable FetchAll(string priority, string status, string sort, int? employeeId = null)
         {
             DataTable dt = new DataTable();
 
+            string empId = employeeId.HasValue
+                ? employeeId.Value.ToString()
+                : "NULL";
+
             string q = "exec sp_GetTicketList '" + priority + "', '" +
-                       status + "', '" + sort + "', '" + employeeId + "'";
+                       status + "', '" + sort + "', " + empId;
 
             SqlDataAdapter da = new SqlDataAdapter(q, conn);
             da.Fill(dt);
 
             return dt;
         }
+
 
 
         public DataTable FetchById(int ticketId)
