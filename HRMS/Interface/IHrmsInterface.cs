@@ -153,7 +153,7 @@ interface IHrmsInterface
     DataTable GeneratePayslip(int userId, int month, int year);
 
     DataTable PayslipList(int? userId, int? month, int? year,
-        int? departmentId, int? designationId, string search);
+        int? departmentId, int? designationId, string search);  
 
     DataTable PayslipSummary(int payslipId, int? userId);
 

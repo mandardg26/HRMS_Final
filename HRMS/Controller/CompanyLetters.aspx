@@ -176,32 +176,32 @@
                             </tr>
                         </thead>
 
-                        <tbody>
+<tbody>
     <asp:Repeater ID="rptCompanyLetters" runat="server">
         <ItemTemplate>
             <tr>
                 <td><%#: Eval("AdminDocId") %></td>
 
                 <td><%#: Eval("DocName") %></td>
-<td>
-    <asp:LinkButton ID="btnDownload"
-        runat="server"
-        CommandArgument='<%# Eval("AdminDocId") %>'
-        OnClick="btnDownload_Click"
-        CausesValidation="false"
-        ToolTip="Download">
 
-        <i class="ti ti-download"></i>
+                <td>
+                    <asp:LinkButton ID="btnDownload"
+                        runat="server"
+                        CommandArgument='<%# Eval("AdminDocId") %>'
+                        OnClick="btnDownload_Click"
+                        CausesValidation="false"
+                        ToolTip="Download">
 
-    </asp:LinkButton>
-</td>
-                    <i class="ti ti-download"></i>
+                        <i class="ti ti-download"></i>
+
+                    </asp:LinkButton>
                 </td>
+
+                <td></td>
             </tr>
         </ItemTemplate>
     </asp:Repeater>
 </tbody>
-
                     </table>
 
                 </div>

@@ -29,7 +29,7 @@ namespace HRMS.Controller
 
         public void BindCompanyLetter()
         {
-            string email = Session["usession"].ToString();
+            string email = Session["Usession"].ToString();
             List<CompanyLetter> list = sr.GetCompanyLetters(email);
             rptCompanyLetters.DataSource = list;
             rptCompanyLetters.DataBind();
@@ -57,7 +57,7 @@ namespace HRMS.Controller
             {
                 string fileName = Path.GetFileName(obj.DocFile);
 
-                string folderPath = Server.MapPath("~/App_Data/CompanyLetters/");
+                string folderPath = Server.MapPath("~/App_Data/AdminDocuments/");
 
                 string filePath = Path.Combine(folderPath, fileName);
 
