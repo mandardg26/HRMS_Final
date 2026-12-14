@@ -57,7 +57,7 @@ namespace HRMS.Controller
             {
                 string fileName = Path.GetFileName(obj.DocFile);
 
-                string folderPath = Server.MapPath("~/App_Data/AdminDocuments/");
+                string folderPath = Server.MapPath("~/App_Data/CompanyLetters/");
 
                 string filePath = Path.Combine(folderPath, fileName);
 
