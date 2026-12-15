@@ -25,7 +25,6 @@ namespace HRMS.Controller
                 GetManager();
                 GetDepartment();
                 GetEmployeeCount();
-                Getdesign();
                 ApplyRoleVisibility();
             }
         }
@@ -148,7 +147,37 @@ namespace HRMS.Controller
 
         protected void btnUpdateEmployee_Click(object sender, EventArgs e)
         {
+            int id = Convert.ToInt32(ViewState["EditUserId"]);
 
+            string imagePath = ViewState["EditProfileImage"].ToString();
+
+            var emp = new Employees()
+            {
+                UserId = id,
+                FirstName = txtEditFirstName.Text,
+                LastName = txtEditLastName.Text,
+                Email = txtEditEmail.Text,
+                PhoneNumber = txtEditPhoneNumber.Text,
+                RoleId = int.Parse(ddlEditRole.SelectedValue),
+                DepartmentId = int.Parse(ddlEditDepartment.SelectedValue),
+                DesignationtId = int.Parse(ddlEditDesignation.SelectedValue),
+                ReportingManager = ddlEditManager.SelectedValue,
+                DateOfJoining = DateTime.Parse(txtEditDateOfJoining.Text),
+                DateOfBirth = DateTime.Parse(txtEditDateOfBirth.Text),
+                Gender = ddlEditGender.SelectedValue,
+                Address = txtEditAddress.Text,
+                AboutEmployee = txtEditAbout.Text,
+                Status = ddlEditStatus.SelectedValue,
+                ProfilePicture = imagePath,
+                ModifiedBy = Session["Admin"].ToString()
+            };
+
+            string msg = s.EditEmployee(emp);
+
+            Response.Write("<script>alert('" + msg + "');</script>");
+
+            getEmp();
+            GetEmployeeCount();
         }
 
 

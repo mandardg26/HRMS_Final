@@ -222,8 +222,8 @@ public class Service : IHrmsInterface
     public List<Designation> Showdesignation()
     {
         List<Designation> list = new List<Designation>();
-        string sd = $"exec SP_ShowDesignations ";
-        SqlCommand cmd = new SqlCommand(sd, conn);
+        string y = $"exec SP_ShowDesignations ";
+        SqlCommand cmd = new SqlCommand(y, conn);
         SqlDataReader rdr = cmd.ExecuteReader();
         while (rdr.Read())
         {
@@ -371,52 +371,34 @@ public class Service : IHrmsInterface
     {
         string deptId;
         if (emp.DepartmentId == null)
-        {
             deptId = "NULL";
-        }
         else
-        {
             deptId = emp.DepartmentId.ToString();
-        }
 
         string desigId;
         if (emp.DesignationtId == null)
-        {
             desigId = "NULL";
-        }
         else
-        {
             desigId = emp.DesignationtId.ToString();
-        }
 
         string reportingManager;
         if (emp.ReportingManager == null)
-        {
             reportingManager = "NULL";
-        }
         else
-        {
             reportingManager = $"'{emp.ReportingManager}'";
-        }
 
         string createdBy;
         if (emp.CreatedBy == null)
-        {
             createdBy = "NULL";
-        }
         else
-        {
             createdBy = $"'{emp.CreatedBy}'";
-        }
 
-        string add = $"EXEC SP_AddEmployee '{emp.FirstName}', '{emp.LastName}', '{emp.Email}', '{emp.PasswordHash}', '{emp.PhoneNumber}', {emp.RoleId}, {deptId}, {desigId}, '{emp.DateOfJoining:yyyy-MM-dd}', '{emp.DateOfBirth:yyyy-MM-dd}', '{emp.Gender}', '{emp.Address}', '{emp.AboutEmployee}', '{emp.ProfilePicture}', {reportingManager}, {createdBy}";
+        string add = $"EXEC SP_AddEmployee '{emp.FirstName}', '{emp.LastName}', '{emp.Email}', '{emp.PasswordHash}', '{emp.PhoneNumber}', {emp.RoleId}, {deptId}, {desigId}, '{emp.DateOfJoining:yyyy-MM-dd}', '{emp.DateOfBirth:yyyy-MM-dd}', '{emp.Gender}', '{emp.Address}', '{emp.AboutEmployee}', '{emp.ProfilePicture}', {reportingManager}, {createdBy}, '{emp.Status}'";
+
         SqlCommand cmd = new SqlCommand(add, conn);
         string msg = cmd.ExecuteScalar().ToString();
         return msg;
-
-
     }
-
 
     public string EditEmployee(Employees emp)
     {
@@ -641,7 +623,7 @@ public class Service : IHrmsInterface
     {
         List<Designation> d = new List<Designation>();
 
-        string y = "exec SP_ShowDesignation";
+        string y = "exec SP_ShowDesignations";
         SqlCommand cmd = new SqlCommand(y, conn);
         SqlDataReader r = cmd.ExecuteReader();
 
@@ -659,9 +641,10 @@ public class Service : IHrmsInterface
             d.Add(v);
         }
 
+        r.Close();
+
         return d;
     }
-
     public List<Roles> ShowRoleEmp()
     {
         List<Roles> d = new List<Roles>();
