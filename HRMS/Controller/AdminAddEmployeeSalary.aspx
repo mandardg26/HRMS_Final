@@ -27,6 +27,7 @@
             font-weight: 600;
             color: #202c4b;
             margin-bottom: 24px;
+        
         }
 
         .salary-page .salary-label {
@@ -283,54 +284,31 @@
 
     </div>
 
-    <script>
+<script>
 
 function calculateSalary() {
 
-    var salary = parseFloat(
-        document.getElementById("txtSalary").value
-    );
+    var salaryInput = document.getElementById("txtSalary");
 
-    var amounts = document.querySelectorAll(
-        ".salary-page .salary-amount"
-    );
+    if (!(salaryInput instanceof HTMLInputElement)) return;
 
-    for (var i = 0; i < amounts.length; i++) {
-
-        var percentage = parseFloat(
-            amounts[i].getAttribute("data-percentage")
-        );
-
-        if (isNaN(salary) || salary <= 0) {
-
-            amounts[i].value = "";
-
-        }
-        else {
-
-            amounts[i].value =
-                (salary * percentage / 100).toFixed(2);
-
-        }
-
-    }
-
+    var salary = parseFloat(salaryInput.value);
 }
-
 document.addEventListener("DOMContentLoaded", function () {
 
     calculateSalary();
 
     var employee = document.getElementById("ddlEmployee");
+    var previewButton = document.getElementById("btnPreview");
 
-    employee.addEventListener("change", function () {
+    if (employee !== null && previewButton !== null) {
 
-        document.getElementById("btnPreview").click();
+        employee.addEventListener("change", function () {
+            (previewButton as HTMLInputElement).click();
+        });
 
-    });
-
+    }
 });
 
 </script>
-
 </asp:Content>

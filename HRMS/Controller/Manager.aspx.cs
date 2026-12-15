@@ -6,10 +6,13 @@ using System.Linq;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using HRMS.Models;
+using HRMS.Controller;
+using System.Collections;
+using System.Reflection;
 
 namespace HRMS
 {
-    public partial class WebForm3 : Page
+    public partial class WebForm3 : ProjectPageBase
     {
         private readonly Service se = new Service();
 
@@ -52,7 +55,7 @@ namespace HRMS
                 Section("Leave types", BindLeaveTypes);
             }
 
-            ShowIssues();
+            
         }
 
         // ------------------------------------------------------------ profile
@@ -190,7 +193,7 @@ namespace HRMS
             lblNoProjects.Visible = list.Count == 0;
         }
 
-        // Team task totals and average team productivity (falls back to the manager's own numbers)
+        // Team task totals, average productivity, and the real task list for the Tasks card
         private void LoadTaskStats(List<Employees> team)
         {
             List<Employees> stats = se.GetEmployeeProjectStats();
@@ -199,53 +202,163 @@ namespace HRMS
             if (scope.Count == 0)
                 scope = stats.Where(x => x.UserId == userId).ToList();
 
-            int total = scope.Sum(x => x.TotalTasks);
-            int done = scope.Sum(x => x.DoneTasks);
-            int progress = scope.Sum(x => x.ProgressTasks);
-
             lblPerformance.Text = scope.Count > 0 ? ((int)Math.Round(scope.Average(x => (double)x.Productivity))).ToString() : "0";
 
-            // No per-task list exists in Service yet, so the Tasks card shows the totals instead.
-            lblNoTasks.Text = total > 0
-                ? done + " of " + total + " team tasks completed, " + progress + " in progress"
-                : "No tasks assigned yet";
-            lblNoTasks.Visible = true;
-            rptMyTasks.DataSource = new List<object>();
+            // Same source the Tasks page uses
+            IEnumerable all = TaskSvc.GetAllTasksWithProject(string.Empty, null);
+            var rows = new List<KeyValuePair<bool, object>>();
+            var names = new HashSet<string>(team.Select(x => (x.EmployeeName ?? "").Trim().ToLowerInvariant()));
+            names.Add(myName.Trim().ToLowerInvariant());
+
+            foreach (object t in all)
+            {
+                if (t == null) continue;
+                string status = PropStr(t, "Status", "TaskStatus");
+                bool done = status.Equals("Completed", StringComparison.OrdinalIgnoreCase);
+
+                // If the task exposes assignees, keep only my team's tasks; otherwise keep everything
+                string assignees = PropStr(t, "AssignedTo", "Assignees", "AssigneeNames", "MemberNames", "Members", "AssignedMembers", "EmployeeName").ToLowerInvariant();
+                if (assignees.Length > 0 && !names.Any(n => n.Length > 0 && assignees.Contains(n))) continue;
+
+                DateTime? dl = AsDate(PropObj(t, "Deadline", "DueDate", "TaskDeadline", "EndDate"));
+                rows.Add(new KeyValuePair<bool, object>(done, new
+                {
+                    Title = Server.HtmlEncode(PropStr(t, "Title", "TaskTitle", "TaskName", "Name")),
+                    Deadline = dl.HasValue ? dl.Value.ToString("dd MMM yyyy") : "-",
+                    Status = Server.HtmlEncode(string.IsNullOrEmpty(status) ? "Pending" : status),
+                    BadgeClass = done ? "badge-soft-success"
+                               : status.IndexOf("progress", StringComparison.OrdinalIgnoreCase) >= 0 ? "badge-soft-warning"
+                               : "badge-soft-secondary",
+                    BadgeDone = done
+                }));
+            }
+
+            var show = rows.OrderBy(r => r.Key).Take(6).Select(r => r.Value).ToList();
+            rptMyTasks.DataSource = show;
             rptMyTasks.DataBind();
+            lblNoTasks.Text = "No tasks assigned yet";
+            lblNoTasks.Visible = show.Count == 0;
         }
 
         // The manager's own attendance (this month + today)
+
+        // Manager's own attendance (reuse User dashboard logic)
         private void LoadAttendance()
         {
+            DateTime now = DateTime.Now;
             DateTime today = DateTime.Today;
             DateTime monthStart = new DateTime(today.Year, today.Month, 1);
-            DateTime weekStart = today.AddDays(-(((int)today.DayOfWeek + 6) % 7)); // Monday
 
-            DataTable att = se.MyAttendance(userId, monthStart, today, null);
-            string statusCol = FirstCol(att, "Status", "AttendanceStatus");
-            string dateCol = FirstCol(att, "AttendanceDate", "Date", "WorkDate");
+            // Hours summary
+            double todayH = 0, weekH = 0, monthH = 0, monthOT = 0;
 
-            int onTime = 0, late = 0, absent = 0;
-            double hToday = 0, hWeek = 0, hMonth = 0, overtime = 0;
+            DataTable summary = se.MyAttendanceSummary(userId);
 
-            foreach (DataRow r in att.Rows)
+            if (summary != null && summary.Rows.Count > 0)
             {
-                if (statusCol != null)
-                {
-                    string st = Str(r, statusCol).ToLowerInvariant();
-                    if (st.Contains("late")) late++;
-                    else if (st.Contains("absent")) absent++;
-                    else if (st.Contains("present") || st.Contains("on time") || st.Contains("ontime")) onTime++;
-                }
+                DataRow s = summary.Rows[0];
 
-                DateTime? d = dateCol != null ? AsDate(r[dateCol]) : null;
-                double h = WorkedHours(r);
-                hMonth += h;
-                overtime += Math.Max(0, h - DailyTarget);
-                if (d.HasValue)
+                todayH = Num(s, "TodayHours");
+                weekH = Num(s, "WeekHours");
+                monthH = Num(s, "MonthHours");
+                monthOT = Num(s, "OvertimeHours");
+            }
+
+            // Today's attendance
+            double working = 0, production = 0, brk = 0, overtime = 0;
+            string punchIn = "--";
+
+            DataTable td = se.TodayAttendance(userId);
+
+            if (td != null && td.Rows.Count > 0)
+            {
+                DataRow r = td.Rows[0];
+
+                DateTime? checkIn = AsDate(Val(r, "CheckIn"));
+                DateTime? checkOut = AsDate(Val(r, "CheckOut"));
+                DateTime? lunchIn = AsDate(Val(r, "LunchIn"));
+                DateTime? lunchOut = AsDate(Val(r, "LunchOut"));
+
+                working = Num(r, "WorkingHours");
+                production = Num(r, "ProductionHours");
+                brk = Num(r, "BreakHours");
+                overtime = Num(r, "OvertimeHours");
+
+                if (checkIn.HasValue)
+                    punchIn = checkIn.Value.ToString("hh:mm tt");
+
+                // If employee is still checked in
+                if (checkIn.HasValue && !checkOut.HasValue)
                 {
-                    if (d.Value.Date >= weekStart) hWeek += h;
-                    if (d.Value.Date == today) hToday += h;
+                    if (lunchIn.HasValue)
+                    {
+                        DateTime lunchEnd = lunchOut.HasValue
+                            ? lunchOut.Value : now;
+
+                        brk = Math.Max(0,
+                            (lunchEnd - lunchIn.Value).TotalHours);
+                    }
+
+                    double elapsed =
+                        Math.Max(0, (now - checkIn.Value).TotalHours);
+
+                    production = Math.Max(0, elapsed - brk);
+                    working = production;
+                    todayH = production;
+
+                    overtime = Math.Max(0,
+                        (now - today.AddHours(18)).TotalHours);
+                }
+            }
+
+            // Display today's attendance
+            lblPunchIn.Text = punchIn;
+            lblTotalHours.Text = working.ToString("0.0");
+            lblProduction.Text = production.ToString("0.0");
+            lblWork.Text = working.ToString("0.0");
+            lblProductive.Text = production.ToString("0.0");
+            lblBreak.Text = brk.ToString("0.0");
+            lblOT.Text = overtime.ToString("0.0");
+
+            // Display summary
+            lblToday.Text = todayH.ToString("0.##");
+            lblWeek.Text = weekH.ToString("0.##");
+            lblMonth.Text = monthH.ToString("0.##");
+            lblOvertime.Text = monthOT.ToString("0.##");
+
+            TodayPct = (int)Math.Min(100,
+                Math.Round(todayH / DailyTarget * 100));
+
+            // Monthly attendance statistics
+            int onTime = 0, late = 0, absent = 0, worked = 0;
+
+            DataTable att = se.MyAttendance(
+                userId, monthStart, today, null);
+
+            if (att != null)
+            {
+                foreach (DataRow r in att.Rows)
+                {
+                    string status = Str(r, "Status").Trim();
+
+                    if (string.Equals(status, "Absent",
+                        StringComparison.OrdinalIgnoreCase))
+                    {
+                        absent++;
+                    }
+                    else if (
+                        string.Equals(status, "Present",
+                            StringComparison.OrdinalIgnoreCase) ||
+                        string.Equals(status, "Half Day",
+                            StringComparison.OrdinalIgnoreCase))
+                    {
+                        worked++;
+
+                        if (Num(r, "Late") > 0)
+                            late++;
+                        else
+                            onTime++;
+                    }
                 }
             }
 
@@ -253,50 +366,10 @@ namespace HRMS
             lblLate.Text = late.ToString();
             lblAbsent.Text = absent.ToString();
             lblAbsent2.Text = absent.ToString();
-            lblWorked.Text = (onTime + late).ToString();
-            LeaveDonutJson = "[" + onTime + "," + late + "," + absent + "]";
+            lblWorked.Text = worked.ToString();
 
-            lblToday.Text = hToday.ToString("0.0");
-            lblWeek.Text = hWeek.ToString("0.0");
-            lblMonth.Text = hMonth.ToString("0.0");
-            lblOvertime.Text = overtime.ToString("0.0");
-
-            // Today's punches
-            double total = 0, brk = 0;
-            string punchIn = "--";
-            DataTable td = se.TodayAttendance(userId);
-            if (td.Rows.Count > 0)
-            {
-                DataRow r = td.Rows[0];
-                DateTime? inT = AsDate(Val(r, "CheckIn", "CheckInTime", "PunchIn", "InTime"));
-                DateTime? outT = AsDate(Val(r, "CheckOut", "CheckOutTime", "PunchOut", "OutTime"));
-                DateTime? lunchIn = AsDate(Val(r, "LunchIn", "BreakStart"));
-                DateTime? lunchOut = AsDate(Val(r, "LunchOut", "BreakEnd"));
-
-                if (inT.HasValue)
-                {
-                    punchIn = inT.Value.ToString("hh:mm tt");
-                    DateTime end = outT ?? DateTime.Now;
-                    total = Math.Max(0, (end - inT.Value).TotalHours);
-                    if (lunchIn.HasValue && lunchOut.HasValue && lunchOut > lunchIn)
-                        brk = (lunchOut.Value - lunchIn.Value).TotalHours;
-                }
-                else
-                {
-                    total = WorkedHours(r);
-                }
-            }
-            if (total <= 0) total = hToday;
-
-            double productive = Math.Max(0, total - brk);
-            lblPunchIn.Text = punchIn;
-            lblTotalHours.Text = total.ToString("0.0");
-            lblProduction.Text = productive.ToString("0.0");
-            lblWork.Text = total.ToString("0.0");
-            lblProductive.Text = productive.ToString("0.0");
-            lblBreak.Text = brk.ToString("0.0");
-            lblOT.Text = Math.Max(0, total - DailyTarget).ToString("0.0");
-            TodayPct = (int)Math.Min(100, Math.Round(total / DailyTarget * 100));
+            LeaveDonutJson =
+                "[" + onTime + "," + late + "," + absent + "]";
         }
 
         // The manager's own leave balance + pending requests waiting for this manager
@@ -411,6 +484,39 @@ namespace HRMS
         {
             if (issues.Count == 0 || lblMessage.Visible) return;
             Notify("Some sections could not load: " + Server.HtmlEncode(string.Join("; ", issues)), "warning");
+        }
+
+        // Finds a column whose name (ignoring case, spaces, underscores) contains one of the keywords
+        private static string FindCol(DataTable t, string[] include, string[] exclude)
+        {
+            if (t == null) return null;
+            foreach (DataColumn c in t.Columns)
+            {
+                string n = c.ColumnName.Replace("_", "").Replace(" ", "").ToLowerInvariant();
+                if (exclude.Any(x => n.Contains(x))) continue;
+                if (include.Any(x => n.Contains(x))) return c.ColumnName;
+            }
+            return null;
+        }
+
+        private static object PropObj(object o, params string[] names)
+        {
+            foreach (string n in names)
+            {
+                PropertyInfo pi = o.GetType().GetProperty(n, BindingFlags.Public | BindingFlags.Instance | BindingFlags.IgnoreCase);
+                if (pi != null) return pi.GetValue(o, null);
+            }
+            return null;
+        }
+
+        private static string PropStr(object o, params string[] names)
+        {
+            object v = PropObj(o, names);
+            if (v == null) return "";
+            if (v is string) return (string)v;
+            if (v is IEnumerable)
+                return string.Join(", ", ((IEnumerable)v).Cast<object>().Select(x => Convert.ToString(x)));
+            return Convert.ToString(v);
         }
 
         private static string FirstCol(DataTable t, params string[] names)

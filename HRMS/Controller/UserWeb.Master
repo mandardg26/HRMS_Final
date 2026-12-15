@@ -1226,13 +1226,29 @@
 
                     <!-- Mobile Menu -->
                     <div class="dropdown mobile-user-menu">
-                        <a href="javascript:void(0);" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa fa-ellipsis-v"></i></a>
+                        <a href="javascript:void(0);" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </a>
                         <div class="dropdown-menu dropdown-menu-end">
-                            <asp:Label ID="Label1" runat="server" Text="Label"></asp:Label>
-                            <a class="dropdown-item" href="profile.html">My Profile</a>
+                            <div class="dropdown-item-text border-bottom mb-2 pb-2">
+                                <div class="d-flex align-items-center">
+                                    <span class="avatar avatar-lg me-2 avatar-rounded">
+                                        <asp:Image ID="imgEmployeeMobile" runat="server"
+                                            CssClass="img-fluid rounded-circle" AlternateText="Employee Profile" />
+                                    </span>
+                                    <div>
+                                        <div class="fw-semibold">
+                                            <asp:Label ID="Label1" runat="server"></asp:Label>
+                                        </div>
+                                        <small class="text-muted">
+                                            <asp:Label ID="lblEmployeeMobileEmail" runat="server"></asp:Label>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                            <a class="dropdown-item" href="UserProfile.aspx">My Profile</a>
                             <a class="dropdown-item" href="profile-settings.html">Settings</a>
                             <asp:Button class="dropdown-item" ID="Button2" runat="server" Text="Logout" OnClick="Button2_Click" />
-
                         </div>
                     </div>
                     <!-- /Mobile Menu -->

@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection.Emit;
+﻿
+using System;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -12,14 +10,47 @@ namespace HRMS
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            if (Session["Manager"] != null)
+            if (Session["Manager"] != null && Session["UserId"] != null)
             {
-                Label1.Text = Session["Manager"].ToString();
+                if (!IsPostBack)
+                {
+                    GetManagerDetails();
+                }
             }
             else
             {
-                Response.Write("<html><head><script>alert('You need To Login Again!!');window.location='" + ResolveUrl("~/Controller/Auth.aspx") + "';</script></head><body></body></html>");
-                Response.End();
+                Response.Redirect("~/Controller/Auth.aspx");
+            }
+        }
+
+        public void GetManagerDetails()
+        {
+            Service sr = new Service();
+
+            int userId = Convert.ToInt32(Session["UserId"]);
+
+            var manager = sr.GetEmployeeById(userId);
+
+            if (manager != null)
+            {
+                string name = manager.FirstName + " " + manager.LastName;
+
+                string image = ResolveUrl("~/assets/img/profiles/avatar-12.jpg");
+
+                if (!string.IsNullOrEmpty(manager.ProfilePicture))
+                {
+                    image = manager.ProfilePicture.StartsWith("~/")
+                        ? ResolveUrl(manager.ProfilePicture)
+                        : ResolveUrl("~/" + manager.ProfilePicture.TrimStart('/'));
+                }
+
+                imgManagerProfile.ImageUrl = image;
+                imgManagerProfileLarge.ImageUrl = image;
+
+                lblManagerName.Text = name;
+                lblManagerEmail.Text = manager.Email;
+
+                Label1.Text = name;
             }
         }
 
@@ -33,7 +64,6 @@ namespace HRMS
         {
             Session.Abandon();
             Response.Redirect("~/Controller/Auth.aspx");
-
         }
     }
 }
