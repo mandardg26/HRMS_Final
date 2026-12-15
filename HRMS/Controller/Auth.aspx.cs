@@ -144,12 +144,12 @@ namespace HRMS
                         true);
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
                 ClientScript.RegisterStartupScript(
                     this.GetType(),
                     "GoogleError",
-                    "alert('Google authentication failed. Please try again.');",
+                    "alert('" + ex.Message.Replace("'", "\\'") + "');",
                     true);
             }
         }

@@ -1,6 +1,7 @@
 ﻿using HRMS.Models;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -18,6 +19,25 @@ namespace HRMS.Controller
 
         protected void btnAddOrganization_Click(object sender, EventArgs e)
         {
+            string logoPath = "";
+
+            if (fuOrganizationLogo.HasFile)
+            {
+                string folderPath = Server.MapPath("~/Uploads/Organizations/");
+
+                if (!Directory.Exists(folderPath))
+                {
+                    Directory.CreateDirectory(folderPath);
+                }
+
+                string fileName = Guid.NewGuid().ToString() +
+                                  Path.GetExtension(fuOrganizationLogo.FileName);
+
+                fuOrganizationLogo.SaveAs(Path.Combine(folderPath, fileName));
+
+                logoPath = "~/Uploads/Organizations/" + fileName;
+            }
+
             Organization org = new Organization()
             {
                 OrganizationName = txtOrganizationName.Text,
@@ -25,7 +45,7 @@ namespace HRMS.Controller
                 OrganizationAddress = txtOrganizationAddress.Text,
                 OrganizationPhone = txtOrganizationPhone.Text,
                 OrganizationEmail = txtOrganizationEmail.Text,
-                
+                OrganizationLogo = logoPath
             };
 
             string msg = se.AddOrganization(org);
@@ -38,7 +58,6 @@ namespace HRMS.Controller
             txtOrganizationPhone.Text = "";
             txtOrganizationEmail.Text = "";
         }
-        
 
         protected void Button2_Click(object sender, EventArgs e)
         {

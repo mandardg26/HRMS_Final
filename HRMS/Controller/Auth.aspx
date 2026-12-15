@@ -156,24 +156,24 @@ function togglePassword() {
 
 
 <script type="text/javascript">
-function handleGoogleLogin() {
-
-    var response = arguments[0];
+function handleGoogleLogin(response) {
 
     var tokenField = document.getElementById(
-            '<%= hfGoogleToken.ClientID %>'
-        );
+        '<%= hfGoogleToken.ClientID %>'
+    );
 
-        var loginButton = document.getElementById(
-            '<%= btnGoogleLogin.ClientID %>'
-        );
+    var loginButton = document.getElementById(
+        '<%= btnGoogleLogin.ClientID %>'
+    );
 
-        if (tokenField && loginButton) {
-            tokenField.setAttribute("value", response.credential);
-            loginButton.click();
-        }
+    if (response && response.credential && tokenField && loginButton) {
+        tokenField.value = response.credential;
+        loginButton.click();
     }
-</script>
+    else {
+        alert("Unable to receive Google authentication token.");
+    }
+}</script>
 
 
 </body>
