@@ -670,11 +670,14 @@
                                     <span class="menu-arrow"></span>
                                 </a>
                                 <ul>
-                                    <li><a href="AdminAttendanceReport.aspx">Attendance Report</a></li>
-                                    <li><a href="AdminLeaveReport.aspx">Leave Report </a></li>
-                                    <li><a href="AdminPayslipReport.aspx">PaySlip Report </a></li>
-                                    
-                                    
+                                    <li><a href="EmployeeReport.aspx">Employee Report </a></li>
+                                    <li><a href="AttendanceReport.aspx">Attendance Report</a></li>
+                                    <li><a href="LeaveReport.aspx">Leave Report </a></li>
+                                    <li><a href="PayslipReport.aspx">PaySlip Report </a></li>
+                                    <li><a href="ProjectReport.aspx">Project Report</a></li>
+                                    <li><a href="TaskReport.aspx">Task Report </a></li>
+                                    <li><a href="DailyReport.aspx">Daily Report</a></li>
+
                                 </ul>
                             </li>
 
