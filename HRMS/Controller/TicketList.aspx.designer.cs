@@ -177,6 +177,33 @@ namespace HRMS.Controller
         protected global::System.Web.UI.WebControls.DropDownList ddlNewPriority;
 
         /// <summary>
+        /// pnlAssignOnCreate control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlAssignOnCreate;
+
+        /// <summary>
+        /// ddlAssignOnCreate control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlAssignOnCreate;
+
+        /// <summary>
+        /// txtAssignedBy control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtAssignedBy;
+
+        /// <summary>
         /// btnSave control.
         /// </summary>
         /// <remarks>
@@ -202,6 +229,15 @@ namespace HRMS.Controller
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Panel pnlDetails;
+
+        /// <summary>
+        /// hdnDetailsTicketId control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.HiddenField hdnDetailsTicketId;
 
         /// <summary>
         /// lblTicketNo control.

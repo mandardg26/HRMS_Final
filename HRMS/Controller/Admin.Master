@@ -580,7 +580,7 @@
                             </li>
 
                             <!-- Performance & Goal -->
-                           <%-- <li class="submenu">
+                            <%-- <li class="submenu">
                                 <a href="#">
                                     <i class="ti ti-chart-line"></i>
                                     <span>Performance &amp; Goal</span>
@@ -638,6 +638,11 @@
 
                                             <li>
                                                 <a href="~/Controller/EmployeeDocumentNameList.aspx" runat="server">Employee Document List
+                                                </a>
+                                            </li>
+
+                                            <li>
+                                                <a href="~/Controller/EmployeeUploadedDocuments.aspx" runat="server">Employee Uploaded Documents
                                                 </a>
                                             </li>
                                         </ul>

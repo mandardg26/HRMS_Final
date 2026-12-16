@@ -2127,6 +2127,7 @@
     <Content Include="Controller\EmployeePayslipView.aspx" />
     <Content Include="Controller\EmployeeReport.aspx" />
     <Content Include="Controller\EmployeeTimeSheet.aspx" />
+    <Content Include="Controller\EmployeeUploadedDocuments.aspx" />
     <Content Include="Controller\EmployeeViewMyLeaveRequests.aspx" />
     <Content Include="Controller\EventAdd.aspx" />
     <Content Include="Controller\Eventview.aspx" />
@@ -2466,6 +2467,13 @@
     <Compile Include="Controller\EmployeeTimeSheet.aspx.designer.cs">
       <DependentUpon>EmployeeTimeSheet.aspx</DependentUpon>
     </Compile>
+    <Compile Include="Controller\EmployeeUploadedDocuments.aspx.cs">
+      <DependentUpon>EmployeeUploadedDocuments.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controller\EmployeeUploadedDocuments.aspx.designer.cs">
+      <DependentUpon>EmployeeUploadedDocuments.aspx</DependentUpon>
+    </Compile>
     <Compile Include="Controller\EmployeeViewMyLeaveRequests.aspx.cs">
       <DependentUpon>EmployeeViewMyLeaveRequests.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -2704,6 +2712,7 @@
     <Compile Include="Interface\IAdminDocument.cs" />
     <Compile Include="Interface\ICompanyLetter.cs" />
     <Compile Include="Interface\IEmployeeDocName.cs" />
+    <Compile Include="Interface\IEmployeeUploadedDocument.cs" />
     <Compile Include="Interface\IEventService.cs" />
     <Compile Include="Interface\IFileUpload.cs" />
     <Compile Include="Interface\IHrmsInterface.cs" />
@@ -2722,6 +2731,7 @@
     <Compile Include="Interface\ITrainingTypeService.cs" />
     <Compile Include="Models\BankDetails.cs" />
     <Compile Include="Models\Employee.cs" />
+    <Compile Include="Models\EmployeeUploadedDocument.cs" />
     <Compile Include="Models\EventItem.cs" />
     <Compile Include="Models\KnowledgeBaseTopics.cs" />
     <Compile Include="Models\Organization.cs" />
@@ -2775,6 +2785,7 @@
     <Compile Include="Service\AdminDocumentService.cs" />
     <Compile Include="Service\CompanyLetterService.cs" />
     <Compile Include="Service\EmployeeDocNameService.cs" />
+    <Compile Include="Service\EmployeeUploadedDocumentService.cs" />
     <Compile Include="Service\EventService.cs" />
     <Compile Include="Service\EventTypeService.aspx.cs">
       <DependentUpon>EventTypeService.aspx</DependentUpon>

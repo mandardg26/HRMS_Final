@@ -1119,6 +1119,7 @@
                                                                     <span
                                                                         class="text-dark fw-semibold">Shawn</span>
                                                                     performance in Math is below the threshold.
+                                                               
                                                                 </p>
                                                                 <span>Just Now</span>
                                                             </div>
@@ -1136,6 +1137,7 @@
                                                                     <span
                                                                         class="text-dark fw-semibold">Sylvia</span> added
 															appointment on 02:00 PM
+                                                               
                                                                 </p>
                                                                 <span>10 mins ago</span>
                                                                 <div
@@ -1185,7 +1187,8 @@
                                     <a href="javascript:void(0);" class="dropdown-toggle d-flex align-items-center"
                                         data-bs-toggle="dropdown">
                                         <span class="avatar avatar-sm online">
-                                            <img src="assets/img/profiles/avatar-12.jpg" alt="Img" class="img-fluid rounded-circle">
+                                            <asp:Image ID="imgEmployeeDesktop" runat="server"
+                                                CssClass="img-fluid rounded-circle" />
                                         </span>
                                     </a>
                                     <div class="dropdown-menu shadow-none">
@@ -1196,8 +1199,13 @@
                                                         <img src="assets/img/profiles/avatar-12.jpg" alt="img">
                                                     </span>
                                                     <div>
-                                                        <h5 class="mb-0">Kevin Larry</h5>
-                                                        <p class="fs-12 fw-medium mb-0">warren@example.com</p>
+                                                        <h5 class="mb-0">
+                                                            <asp:Label ID="lblEmployeeName" runat="server"></asp:Label>
+                                                        </h5>
+
+                                                        <p class="fs-12 fw-medium mb-0">
+                                                            <asp:Label ID="lblEmployeeEmail" runat="server"></asp:Label>
+                                                        </p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1445,7 +1453,7 @@
                                     <span class="menu-arrow"></span>
                                 </a>
                                 <ul>
-                                    <li><a href="CompanyLetters.aspx">Company Letter </a></li>
+                                    <li><a href="CompanyLetters.aspx">Recieve Document </a></li>
                                     <li><a href="MyDocument.aspx">My Document</a></li>
                                     <li><a href="Document.aspx">Upload Documet</a></li>
 
@@ -1460,7 +1468,7 @@
 
 
 
-                            <!-- Help & Supports -->
+                          <%--  <!-- Help & Supports -->
                             <li class="submenu">
                                 <a href="#">
                                     <i class="ti ti-headset"></i>
@@ -1471,7 +1479,7 @@
                                     <li><a href="EmployeeList.aspx">Knowledge Base</a></li>
                                     <li><a href="AddDepartment.aspx">Activities</a></li>
                                 </ul>
-                            </li>
+                            </li>--%>
 
                             <!-- Tickets -->
                             <li class="submenu">
@@ -1497,11 +1505,11 @@
             <!-- /Sidebar -->
 
 
-           
-    <div >
-        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
-        </asp:ContentPlaceHolder>
-    </div>
+
+            <div>
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
 
 
 
@@ -1509,6 +1517,7 @@
 
         </div>
         </div>
+   
     </form>
 
 

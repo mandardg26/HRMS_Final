@@ -2,7 +2,10 @@
 using HRMS.Models;
 using HRMS.TicketServices;
 using System;
+using System.Collections.Generic;
+using System.Configuration;
 using System.Data;
+using System.Data.SqlClient;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -11,41 +14,58 @@ namespace HRMS.Controller
 {
     public partial class TicketList : Page
     {
-        TicketService ts = new TicketService();
 
-        protected string ApiBase = "";
-        protected string Token = "";
-        protected string IsAdmin = "false";
-        protected string EmployeeId = "0";
+        private readonly TicketService ts = new TicketService();
 
-        
+
+        private int CurrentUserId()
+        {
+            if (Session["UserId"] == null)
+                return 0;
+
+            return Convert.ToInt32(Session["UserId"]);
+        }
+
+
+        private bool IsAdminUser()
+        {
+            return Session["Admin"] != null ||
+                   Session["Manager"] != null;
+        }
+
+
+        private int CurrentEmployeeId()
+        {
+            if (Session["EmployeeId"] != null)
+                return Convert.ToInt32(Session["EmployeeId"]);
+
+            int userId = CurrentUserId();
+
+            if (userId <= 0)
+                return 0;
+
+            int employeeId = ts.GetEmployeeId(userId);
+
+            if (employeeId > 0)
+                Session["EmployeeId"] = employeeId;
+
+            return employeeId;
+        }
+
 
         protected void Page_Load(object sender, EventArgs e)
         {
-            bool admin = IsAdminUser();
-
-            bool loggedIn = admin || Session["EmployeeId"] != null;
-
-            if (!loggedIn)
+            if (Session["UserId"] == null)
             {
                 Response.Redirect("~/Controller/Auth.aspx");
                 return;
             }
 
-            string api = System.Configuration.ConfigurationManager
-                .AppSettings["TicketApiUrl"] ?? "";
-
-            ApiBase = HttpUtility.JavaScriptStringEncode(
-                api.TrimEnd('/'));
-
-            Token = HttpUtility.JavaScriptStringEncode(
-                Convert.ToString(Session["Token"]));
-
-            IsAdmin = admin ? "true" : "false";
-
-            EmployeeId = Session["EmployeeId"] == null
-                ? "0"
-                : Convert.ToString(Session["EmployeeId"]);
+            if (!IsAdminUser())
+            {
+                Response.Redirect("~/Controller/UserTicketList.aspx");
+                return;
+            }
 
             if (!IsPostBack)
             {
@@ -55,185 +75,198 @@ namespace HRMS.Controller
             }
         }
 
-       
-
-        private bool IsAdminUser()
-        {
-            return Session["Admin"] != null ||
-                   Session["Manager"] != null;
-        }
-
-        private int CurrentEmployeeId()
-        {
-            if (Session["EmployeeId"] != null)
-                return Convert.ToInt32(Session["EmployeeId"]);
-
-            return 0;
-        }
-
-        private int? CurrentFilterEmployeeId()
-        {
-            if (IsAdminUser())
-                return null;
-
-            if (Session["EmployeeId"] != null)
-                return CurrentEmployeeId();
-
-            return null;
-        }
-
-       
-
         private void BindAssignUsers()
         {
-            ddlAssignTo.DataSource = ts.FetchUsers();
+            var users = ts.FetchUsers();
 
+            ddlAssignTo.DataSource = users;
             ddlAssignTo.DataTextField = "EmployeeName";
-            ddlAssignTo.DataValueField = "EmployeeId";
-
+            ddlAssignTo.DataValueField = "UserId";
             ddlAssignTo.DataBind();
+
+            ddlAssignTo.Items.Insert(
+                0, new ListItem("-- Select Employee --", ""));
+
+            ddlAssignOnCreate.DataSource = users;
+            ddlAssignOnCreate.DataTextField = "EmployeeName";
+            ddlAssignOnCreate.DataValueField = "UserId";
+            ddlAssignOnCreate.DataBind();
+
+            ddlAssignOnCreate.Items.Insert(
+                0, new ListItem("-- Select Employee --", ""));
         }
 
-        
+
 
         private void LoadTickets()
         {
+            string priority = ddlPriority.SelectedValue;
+            string status = ddlStatus.SelectedValue;
+            string sort = ddlSort.SelectedValue;
+
+            if (string.IsNullOrEmpty(priority))
+                priority = "All";
+
+            if (string.IsNullOrEmpty(status))
+                status = "All";
+
+            if (string.IsNullOrEmpty(sort))
+                sort = "Newest";
+
             DataTable dt = ts.FetchAll(
-                ddlPriority.SelectedValue,
-                ddlStatus.SelectedValue,
-                ddlSort.SelectedValue,
-                CurrentFilterEmployeeId()
+                priority,
+                status,
+                sort,
+                null
             );
 
             rptTickets.DataSource = dt;
             rptTickets.DataBind();
 
-            lblEmpty.Visible = dt.Rows.Count == 0;
+            lblEmpty.Visible = (dt.Rows.Count == 0);
         }
 
-        
 
         private void LoadSummary()
         {
-            DataTable dt = ts.FetchSummary(
-                CurrentFilterEmployeeId()
-            );
+            DataTable dt = ts.FetchSummary(null);
 
-            if (dt.Rows.Count > 0)
-            {
-                lblTotal.Text = Convert.ToString(
-                    dt.Rows[0]["TotalTickets"]);
-
-                lblInProgress.Text = Convert.ToString(
-                    dt.Rows[0]["InProgressTickets"]);
-
-                lblHigh.Text = Convert.ToString(
-                    dt.Rows[0]["HighPriorityTickets"]);
-
-                lblLow.Text = Convert.ToString(
-                    dt.Rows[0]["LowPriorityTickets"]);
-            }
-            else
+            if (dt.Rows.Count == 0)
             {
                 lblTotal.Text = "0";
                 lblInProgress.Text = "0";
                 lblHigh.Text = "0";
                 lblLow.Text = "0";
+                return;
+            }
+
+            DataRow row = dt.Rows[0];
+
+            lblTotal.Text =
+                GetValue(row, "TotalTickets", "Total").ToString();
+
+            lblInProgress.Text =
+                GetValue(row, "InProgressTickets", "InProgress").ToString();
+
+            lblHigh.Text =
+                GetValue(row, "HighPriorityTickets", "High").ToString();
+
+            lblLow.Text =
+                GetValue(row, "LowPriorityTickets", "Low").ToString();
+        }
+
+        private object GetValue(
+            DataRow row, string column1, string column2)
+        {
+            if (row.Table.Columns.Contains(column1) &&
+                row[column1] != DBNull.Value)
+                return row[column1];
+
+            if (row.Table.Columns.Contains(column2) &&
+                row[column2] != DBNull.Value)
+                return row[column2];
+
+            return 0;
+        }
+
+        public string PriorityClass(object value)
+        {
+            string priority =
+                Convert.ToString(value).ToLower();
+
+            if (priority == "high")
+                return "p-high";
+
+            if (priority == "medium")
+                return "p-medium";
+
+            return "p-low";
+        }
+
+
+        public string StatusClass(object value)
+        {
+            string status =
+                Convert.ToString(value).ToLower();
+
+            switch (status)
+            {
+                case "raised":
+                    return "s-raised";
+
+                case "assigned":
+                    return "s-assigned";
+
+                case "in progress":
+                    return "s-progress";
+
+                case "solution provided":
+                    return "s-solution";
+
+                case "reopened":
+                    return "s-reopened";
+
+                case "closed":
+                    return "s-closed";
+
+                default:
+                    return "s-raised";
             }
         }
 
-        
+
+        public bool CanChange(object status, object raisedBy)
+        {
+            string currentStatus =
+                Convert.ToString(status);
+
+            return currentStatus == "Raised" ||
+                   currentStatus == "Reopened";
+        }
+
 
         protected void Filter_Changed(object sender, EventArgs e)
         {
             LoadTickets();
+            LoadSummary();
         }
 
-        
-
-        protected string PriorityClass(object priority)
-        {
-            string value = Convert.ToString(priority).ToLower();
-
-            if (value == "high")
-                return "p-high";
-
-            if (value == "low")
-                return "p-low";
-
-            return "p-medium";
-        }
-
-        
-
-        protected string StatusClass(object status)
-        {
-            string value = Convert.ToString(status).ToLower();
-
-            if (value == "raised")
-                return "s-raised";
-
-            if (value == "assigned")
-                return "s-assigned";
-
-            if (value == "in progress")
-                return "s-progress";
-
-            if (value == "solution provided")
-                return "s-solution";
-
-            if (value == "reopened")
-                return "s-reopened";
-
-            if (value == "closed")
-                return "s-closed";
-
-            return "s-raised";
-        }
-
-       
-
-        protected bool CanChange(object status, object raisedBy)
-        {
-            if (IsAdminUser())
-                return true;
-
-            int raisedEmployee = 0;
-
-            int.TryParse(Convert.ToString(raisedBy),
-                out raisedEmployee);
-
-            return Convert.ToString(status) == "Raised" &&
-                   raisedEmployee == CurrentEmployeeId();
-        }
-
-        
 
         protected void btnAddNew_Click(object sender, EventArgs e)
         {
             ClearAddForm();
 
             litAddTitle.Text = "Add New Ticket";
-            hdnTicketId.Value = "0";
 
-            btnSave.Text = "Submit Ticket";
+            pnlAssignOnCreate.Visible = true;
 
-            lblAddMessage.Text = "";
+            txtAssignedBy.Text = "Current Admin / Manager";
 
             pnlAdd.Visible = true;
         }
 
-        
+        private void ClearAddForm()
+        {
+            hdnTicketId.Value = "0";
+
+            txtSubject.Text = "";
+            txtDescription.Text = "";
+
+            ddlNewPriority.SelectedValue = "Medium";
+
+            lblAddMessage.Text = "";
+
+            if (ddlAssignOnCreate.Items.Count > 0)
+                ddlAssignOnCreate.SelectedIndex = 0;
+        }
+
 
         protected void btnSave_Click(object sender, EventArgs e)
         {
             try
             {
-                string subject = txtSubject.Text.Trim();
-                string description = txtDescription.Text.Trim();
-                string priority = ddlNewPriority.SelectedValue;
-
-                if (subject == "" || description == "")
+                if (string.IsNullOrWhiteSpace(txtSubject.Text) ||
+                    string.IsNullOrWhiteSpace(txtDescription.Text))
                 {
                     lblAddMessage.Text =
                         "Please enter subject and description.";
@@ -242,61 +275,53 @@ namespace HRMS.Controller
                     return;
                 }
 
-                int ticketId = Convert.ToInt32(hdnTicketId.Value);
+                int ticketId =
+                    Convert.ToInt32(hdnTicketId.Value);
 
-                if (ticketId == 0)
+                if (ticketId > 0)
                 {
-                    
 
-                    ts.Create(
-                        subject,
+                    ts.Update(
+                        ticketId,
+                        "Ticket",
                         "General",
-                        subject,
-                        description,
-                        priority,
-                        "Public",
-                        CurrentEmployeeId()
-                    );
+                        txtSubject.Text.Trim(),
+                        txtDescription.Text.Trim(),
+                        ddlNewPriority.SelectedValue,
+                        "Private");
 
-                    lblMessage.Text = "Ticket created successfully.";
+                    lblMessage.Text =
+                        "Ticket updated successfully.";
                 }
                 else
                 {
-                   
 
-                    DataTable dt = ts.FetchById(ticketId);
+                    int newTicketId = ts.Create(
+                        "Ticket",
+                        "General",
+                        txtSubject.Text.Trim(),
+                        txtDescription.Text.Trim(),
+                        ddlNewPriority.SelectedValue,
+                        "Private",
+                        CurrentUserId());
 
-                    if (dt.Rows.Count == 0)
+
+                    if (!string.IsNullOrEmpty(
+                        ddlAssignOnCreate.SelectedValue))
                     {
-                        lblAddMessage.Text = "Ticket not found.";
-                        pnlAdd.Visible = true;
-                        return;
+                        ts.Assign(
+                            newTicketId,
+                            Convert.ToInt32(
+                                ddlAssignOnCreate.SelectedValue),
+                            CurrentUserId(),
+                            "Ticket assigned during creation");
                     }
 
-                    string title = Convert.ToString(
-                        dt.Rows[0]["TicketTitle"]);
-
-                    string category = Convert.ToString(
-                        dt.Rows[0]["EventCategory"]);
-
-                    string visibility = Convert.ToString(
-                        dt.Rows[0]["Visibility"]);
-
-                    int result = ts.Update(
-                        ticketId,
-                        title,
-                        category,
-                        subject,
-                        description,
-                        priority,
-                        visibility
-                    );
-
                     lblMessage.Text =
-                        result == 0
-                        ? "Ticket was not updated. Check its status."
-                        : "Ticket updated successfully.";
+                        "Ticket created successfully.";
                 }
+
+                lblMessage.CssClass = "tk-ok";
 
                 pnlAdd.Visible = false;
 
@@ -310,40 +335,25 @@ namespace HRMS.Controller
             }
         }
 
-      
-
-        private void ClearAddForm()
-        {
-            txtSubject.Text = "";
-            txtDescription.Text = "";
-
-            ddlNewPriority.SelectedValue = "Medium";
-
-            hdnTicketId.Value = "0";
-        }
-
-       
 
         protected void btnCancelAdd_Click(object sender, EventArgs e)
         {
             pnlAdd.Visible = false;
-            ClearAddForm();
         }
 
-        
 
         protected void rptTickets_ItemCommand(
             object source, RepeaterCommandEventArgs e)
         {
             if (e.CommandName == "view")
             {
-                int ticketId = Convert.ToInt32(e.CommandArgument);
+                int ticketId =
+                    Convert.ToInt32(e.CommandArgument);
 
                 ShowTicketDetails(ticketId);
             }
         }
 
-       
 
         private void ShowTicketDetails(int ticketId)
         {
@@ -351,6 +361,7 @@ namespace HRMS.Controller
 
             if (dt.Rows.Count == 0)
             {
+                lblMessage.CssClass = "tk-err";
                 lblMessage.Text = "Ticket not found.";
                 return;
             }
@@ -359,298 +370,411 @@ namespace HRMS.Controller
 
             hdnTicketId.Value = ticketId.ToString();
 
-            lblTicketNo.Text = Convert.ToString(row["TicketNo"]);
-            lblSubject.Text = Convert.ToString(row["Subject"]);
-            lblDescription.Text = Convert.ToString(row["Description"]);
-            lblPriority.Text = Convert.ToString(row["Priority"]);
-            lblStatus.Text = Convert.ToString(row["Status"]);
+            lblTicketNo.Text =
+                ReadValue(row, "TicketNo", "TicketId");
 
-            lblRaisedBy.Text = Convert.ToString(row["RaisedByName"]);
-            lblAssignedTo.Text = Convert.ToString(row["AssignedToName"]);
-            lblAssignedBy.Text = Convert.ToString(row["AssignedByName"]);
+            lblSubject.Text =
+                ReadValue(row, "Subject");
 
-            lblSolution.Text = Convert.ToString(row["Solution"]);
+            lblDescription.Text =
+                ReadValue(row, "Description");
 
-            pnlAssign.Visible = IsAdminUser();
+            lblPriority.Text =
+                ReadValue(row, "Priority");
 
-            int assignedTo = row["AssignedTo"] == DBNull.Value
-                ? 0
-                : Convert.ToInt32(row["AssignedTo"]);
+            lblStatus.Text =
+                ReadValue(row, "Status");
 
-            int raisedBy = row["RaisedBy"] == DBNull.Value
-                ? 0
-                : Convert.ToInt32(row["RaisedBy"]);
+            lblRaisedBy.Text =
+                ReadValue(row, "RaisedByName");
 
-            string status = Convert.ToString(row["Status"]);
+            lblAssignedTo.Text =
+                ReadValue(row, "AssignedToName");
 
-            bool isAssignedEmployee =
-                assignedTo == CurrentEmployeeId();
+            lblAssignedBy.Text =
+                ReadValue(row, "AssignedByName");
 
-            bool isRaisedEmployee =
-                raisedBy == CurrentEmployeeId();
+            lblSolution.Text =
+                ReadValue(row, "Solution");
 
-            pnlStart.Visible =
-                isAssignedEmployee && status == "Assigned";
+            string status = ReadValue(row, "Status");
 
-            pnlResolve.Visible =
-                isAssignedEmployee && status == "In Progress";
-
-            pnlConfirm.Visible =
-                isRaisedEmployee && status == "Solution Provided";
-
+            pnlAssign.Visible = true;
+            pnlStart.Visible = false;
+            pnlResolve.Visible = false;
+            pnlConfirm.Visible = false;
             pnlComment.Visible = true;
 
-           
+            if (status == "Assigned" || status == "Reopened")
+            {
+                pnlStart.Visible = true;
+            }
+            else if (status == "In Progress")
+            {
+                pnlResolve.Visible = true;
+            }
 
-            rptComments.DataSource = null;
-            rptComments.DataBind();
+            if (status == "Solution Provided")
+            {
+                pnlConfirm.Visible = true;
+            }
 
-            lblNoComments.Visible = true;
+            BindComments(ticketId);
 
             pnlDetails.Visible = true;
         }
 
-        
+
+        private string ReadValue(DataRow row, string column)
+        {
+            if (!row.Table.Columns.Contains(column) ||
+                row[column] == DBNull.Value)
+                return "";
+
+            return Convert.ToString(row[column]);
+        }
+
+        private string ReadValue(
+            DataRow row, string column1, string column2)
+        {
+            if (row.Table.Columns.Contains(column1))
+                return ReadValue(row, column1);
+
+            return ReadValue(row, column2);
+        }
+
+
+        private void BindComments(int ticketId)
+        {
+            string conStr =
+                ConfigurationManager.ConnectionStrings["dbconn"]
+                .ConnectionString;
+
+            DataTable dt = new DataTable();
+
+            string query = @"
+                SELECT
+                    E.EmployeeName AS CommentByName,
+                    C.CommentText,
+                    C.CommentDate
+                FROM dbo.TicketComments C
+                LEFT JOIN dbo.Employees E
+                    ON E.EmployeeId = C.CommentBy
+                WHERE C.TicketId = @TicketId
+                ORDER BY C.CommentDate ASC";
+
+            using (SqlConnection con =
+                new SqlConnection(conStr))
+            using (SqlCommand cmd =
+                new SqlCommand(query, con))
+            {
+                cmd.Parameters.Add(
+                    "@TicketId", SqlDbType.Int).Value = ticketId;
+
+                using (SqlDataAdapter da =
+                    new SqlDataAdapter(cmd))
+                {
+                    da.Fill(dt);
+                }
+            }
+
+            rptComments.DataSource = dt;
+            rptComments.DataBind();
+
+            lblNoComments.Visible =
+                dt.Rows.Count == 0;
+        }
+
 
         protected void btnEdit_Click(object sender, EventArgs e)
         {
-            LinkButton btn = (LinkButton)sender;
+            try
+            {
+                LinkButton btn = (LinkButton)sender;
 
-            int ticketId = Convert.ToInt32(btn.CommandArgument);
+                int ticketId =
+                    Convert.ToInt32(btn.CommandArgument);
 
-            DataTable dt = ts.FetchById(ticketId);
+                DataTable dt = ts.FetchById(ticketId);
 
-            if (dt.Rows.Count == 0)
-                return;
+                if (dt.Rows.Count == 0)
+                    return;
 
-            DataRow row = dt.Rows[0];
+                DataRow row = dt.Rows[0];
 
-            hdnTicketId.Value = ticketId.ToString();
+                hdnTicketId.Value = ticketId.ToString();
 
-            txtSubject.Text = Convert.ToString(row["Subject"]);
+                txtSubject.Text =
+                    ReadValue(row, "Subject");
 
-            txtDescription.Text =
-                Convert.ToString(row["Description"]);
+                txtDescription.Text =
+                    ReadValue(row, "Description");
 
-            ddlNewPriority.SelectedValue =
-                Convert.ToString(row["Priority"]);
+                string priority =
+                    ReadValue(row, "Priority");
 
-            litAddTitle.Text = "Edit Ticket";
+                if (ddlNewPriority.Items.FindByValue(priority) != null)
+                    ddlNewPriority.SelectedValue = priority;
 
-            btnSave.Text = "Update Ticket";
+                litAddTitle.Text = "Edit Ticket";
 
-            lblAddMessage.Text = "";
-
-            pnlAdd.Visible = true;
+                pnlAssignOnCreate.Visible = false;
+                pnlAdd.Visible = true;
+            }
+            catch (Exception ex)
+            {
+                lblMessage.CssClass = "tk-err";
+                lblMessage.Text = ex.Message;
+            }
         }
-
-      
 
         protected void btnDelete_Click(object sender, EventArgs e)
         {
-            LinkButton btn = (LinkButton)sender;
-
-            int ticketId = Convert.ToInt32(btn.CommandArgument);
-
             try
             {
+                LinkButton btn = (LinkButton)sender;
+
+                int ticketId =
+                    Convert.ToInt32(btn.CommandArgument);
+
                 ts.Delete(ticketId);
 
-                lblMessage.Text = "Ticket deleted successfully.";
+                lblMessage.CssClass = "tk-ok";
+                lblMessage.Text =
+                    "Ticket deleted successfully.";
 
                 LoadTickets();
                 LoadSummary();
             }
             catch (Exception ex)
             {
+                lblMessage.CssClass = "tk-err";
                 lblMessage.Text = ex.Message;
             }
         }
 
-      
-
-        protected void btnAddComment_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                int ticketId = Convert.ToInt32(hdnTicketId.Value);
-
-                string comment = txtComment.Text.Trim();
-
-                if (comment == "")
-                    return;
-
-                ts.AddComment(
-                    ticketId,
-                    comment,
-                    CurrentEmployeeId()
-                );
-
-                txtComment.Text = "";
-
-                ShowTicketDetails(ticketId);
-
-                lblMessage.Text = "Comment added successfully.";
-            }
-            catch (Exception ex)
-            {
-                lblMessage.Text = ex.Message;
-            }
-        }
-
-        
 
         protected void btnAssign_Click(object sender, EventArgs e)
         {
             try
             {
-                int ticketId = Convert.ToInt32(hdnTicketId.Value);
+                if (string.IsNullOrEmpty(ddlAssignTo.SelectedValue))
+                {
+                    lblMessage.CssClass = "tk-err";
+                    lblMessage.Text =
+                        "Please select an employee.";
 
-                int assignedTo = Convert.ToInt32(
-                    ddlAssignTo.SelectedValue);
+                    return;
+                }
 
-                string comment = txtAssignComment.Text.Trim();
+                int ticketId =
+                    Convert.ToInt32(hdnTicketId.Value);
+
+                int assignedTo =
+                    Convert.ToInt32(ddlAssignTo.SelectedValue);
+
 
                 ts.Assign(
                     ticketId,
                     assignedTo,
-                    CurrentEmployeeId(),
-                    comment
-                );
+                    CurrentUserId(),
+                    txtAssignComment.Text.Trim());
+
+                lblMessage.CssClass = "tk-ok";
+                lblMessage.Text =
+                    "Ticket assigned successfully.";
+
+                pnlDetails.Visible = false;
 
                 LoadTickets();
                 LoadSummary();
-
-                ShowTicketDetails(ticketId);
-
-                lblMessage.Text = "Ticket assigned successfully.";
             }
             catch (Exception ex)
             {
+                lblMessage.CssClass = "tk-err";
                 lblMessage.Text = ex.Message;
             }
         }
 
-       
 
         protected void btnStart_Click(object sender, EventArgs e)
         {
             try
             {
-                int ticketId = Convert.ToInt32(hdnTicketId.Value);
+                int ticketId =
+                    Convert.ToInt32(hdnTicketId.Value);
 
-                ts.StartWork(ticketId, CurrentEmployeeId());
+                int employeeId = CurrentEmployeeId();
+
+                if (employeeId <= 0)
+                    throw new Exception("Employee mapping not found.");
+
+                ts.StartWork(ticketId, employeeId);
+
+                lblMessage.CssClass = "tk-ok";
+                lblMessage.Text =
+                    "Work started successfully.";
+
+                pnlDetails.Visible = false;
 
                 LoadTickets();
                 LoadSummary();
-
-                ShowTicketDetails(ticketId);
-
-                lblMessage.Text = "Work started successfully.";
             }
             catch (Exception ex)
             {
+                lblMessage.CssClass = "tk-err";
                 lblMessage.Text = ex.Message;
             }
         }
 
-        
 
         protected void btnResolve_Click(object sender, EventArgs e)
         {
             try
             {
-                int ticketId = Convert.ToInt32(hdnTicketId.Value);
-
-                string solution = txtSolution.Text.Trim();
-                string notes = txtNotes.Text.Trim();
-
-                if (solution == "")
+                if (string.IsNullOrWhiteSpace(txtSolution.Text))
                 {
-                    lblMessage.Text = "Please enter solution.";
+                    lblMessage.CssClass = "tk-err";
+                    lblMessage.Text =
+                        "Please enter the solution.";
+
                     return;
                 }
 
+                int ticketId =
+                    Convert.ToInt32(hdnTicketId.Value);
+
+                int employeeId = CurrentEmployeeId();
+
+                if (employeeId <= 0)
+                    throw new Exception("Employee mapping not found.");
+
                 ts.Resolve(
                     ticketId,
-                    CurrentEmployeeId(),
-                    solution,
-                    notes
-                );
+                    employeeId,
+                    txtSolution.Text.Trim(),
+                    txtNotes.Text.Trim());
+
+                lblMessage.CssClass = "tk-ok";
+                lblMessage.Text =
+                    "Solution submitted successfully.";
+
+                pnlDetails.Visible = false;
 
                 LoadTickets();
                 LoadSummary();
-
-                ShowTicketDetails(ticketId);
-
-                lblMessage.Text = "Solution submitted successfully.";
             }
             catch (Exception ex)
             {
+                lblMessage.CssClass = "tk-err";
                 lblMessage.Text = ex.Message;
             }
         }
 
-       
+        protected void btnAddComment_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(txtComment.Text))
+                    return;
+
+                int ticketId =
+                    Convert.ToInt32(hdnTicketId.Value);
+
+                int employeeId = CurrentEmployeeId();
+
+                if (employeeId <= 0)
+                    throw new Exception("Employee mapping not found.");
+
+                ts.AddComment(
+                    ticketId,
+                    txtComment.Text.Trim(),
+                    employeeId);
+
+                txtComment.Text = "";
+
+                BindComments(ticketId);
+            }
+            catch (Exception ex)
+            {
+                lblMessage.CssClass = "tk-err";
+                lblMessage.Text = ex.Message;
+            }
+        }
+
 
         protected void btnAccept_Click(object sender, EventArgs e)
         {
             try
             {
-                int ticketId = Convert.ToInt32(hdnTicketId.Value);
+                int ticketId =
+                    Convert.ToInt32(hdnTicketId.Value);
+
+                int employeeId = CurrentEmployeeId();
+
+                if (employeeId <= 0)
+                    throw new Exception("Employee mapping not found.");
 
                 ts.Close(
                     ticketId,
-                    CurrentEmployeeId(),
-                    "Solution accepted"
-                );
+                    employeeId,
+                    "Solution accepted by ticket raiser");
 
-                LoadTickets();
-                LoadSummary();
+                lblMessage.CssClass = "tk-ok";
+                lblMessage.Text =
+                    "Ticket closed successfully.";
 
                 pnlDetails.Visible = false;
 
-                lblMessage.Text = "Ticket closed successfully.";
+                LoadTickets();
+                LoadSummary();
             }
             catch (Exception ex)
             {
+                lblMessage.CssClass = "tk-err";
                 lblMessage.Text = ex.Message;
             }
         }
 
-        
 
         protected void btnReopen_Click(object sender, EventArgs e)
         {
             try
             {
-                int ticketId = Convert.ToInt32(hdnTicketId.Value);
+                int ticketId =
+                    Convert.ToInt32(hdnTicketId.Value);
+
+                int employeeId = CurrentEmployeeId();
+
+                if (employeeId <= 0)
+                    throw new Exception("Employee mapping not found.");
 
                 ts.Reopen(
                     ticketId,
-                    CurrentEmployeeId(),
-                    "Ticket reopened by employee"
-                );
+                    employeeId,
+                    "Ticket reopened by raiser");
+
+                lblMessage.CssClass = "tk-ok";
+                lblMessage.Text =
+                    "Ticket reopened successfully.";
+
+                pnlDetails.Visible = false;
 
                 LoadTickets();
                 LoadSummary();
-
-                ShowTicketDetails(ticketId);
-
-                lblMessage.Text = "Ticket reopened successfully.";
             }
             catch (Exception ex)
             {
+                lblMessage.CssClass = "tk-err";
                 lblMessage.Text = ex.Message;
             }
         }
 
-       
 
         protected void btnCloseDetails_Click(object sender, EventArgs e)
-
         {
             pnlDetails.Visible = false;
         }
     }
 }
+

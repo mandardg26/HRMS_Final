@@ -12,5 +12,6 @@ namespace HRMS.Models
         public string EmployeeName { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
         public int? ManagerId { get; set; }
+        public int UserId { get; set; }
     }
 }

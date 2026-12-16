@@ -525,8 +525,6 @@
 
     </div>
 
-    <script src="assets/js/jquery.dataTables.min.js" defer></script>
-    <script src="assets/js/dataTables.bootstrap5.min.js" defer></script>
 
     <script>
 

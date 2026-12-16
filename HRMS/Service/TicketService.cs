@@ -15,235 +15,311 @@ namespace HRMS.TicketServices
     public class TicketService : ITicketService
     {
 
-        SqlConnection conn;
-
-        public TicketService()
+        string conStr = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
+        public int AddAttachment(int ticketId, string fileName, string filePath, int employeeId)
         {
-            string con = ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString;
-            conn = new SqlConnection(con);
+            string query = $@"
+                EXEC sp_AddTicketAttachment
+                {ticketId},
+                '{fileName.Replace("'", "''")}',
+                '{filePath.Replace("'", "''")}',
+                {employeeId}";
+
+            return ExecuteQuery(query);
         }
 
-        public DataTable FetchSummary(int? employeeId = null)
+        public int AddComment(int ticketId, string comment, int employeeId)
         {
-            DataTable dt = new DataTable();
+            string query = $@"
+                EXEC sp_AddTicketComment
+                {ticketId},
+                {employeeId},
+                '{comment.Replace("'", "''")}'";
 
-            string q = "exec sp_GetTicketSummary '" + employeeId + "'";
+            return ExecuteQuery(query);
+        }
 
-            SqlDataAdapter da = new SqlDataAdapter(q, conn);
-            da.Fill(dt);
+        public int Assign(int ticketId, int assignedTo, int managerId, string comment)
+        {
+            string c = string.IsNullOrWhiteSpace(comment)
+                ? "NULL" : $"'{comment.Replace("'", "''")}'";
 
-            return dt;
+            string query = $@"
+                EXEC sp_AssignTicket
+                {ticketId},
+                {managerId},
+                {assignedTo},
+                {c}";
+
+            return ExecuteQuery(query);
+        }
+
+
+        public int StartWork(int ticketId, int employeeId)
+        {
+            string query = $"EXEC sp_StartWork {ticketId}, {employeeId}";
+
+            return ExecuteQuery(query);
+        }
+
+
+
+        public int Create(string title, string category, string subject, string description, string priority, string visibility, int userId)
+        {
+            int employeeId = GetEmployeeId(userId);
+
+            if (employeeId <= 0)
+                throw new Exception("Employee mapping not found.");
+
+            string query = $@"
+                EXEC sp_RaiseTicket
+                '{title.Replace("'", "''")}',
+                '{category.Replace("'", "''")}',
+                '{subject.Replace("'", "''")}',
+                '{description.Replace("'", "''")}',
+                '{priority.Replace("'", "''")}',
+                '{visibility.Replace("'", "''")}',
+                {employeeId}";
+
+            SqlConnection con = new SqlConnection(conStr);
+            SqlCommand cmd = new SqlCommand(query, con);
+
+            try
+            {
+                con.Open();
+                return Convert.ToInt32(cmd.ExecuteScalar());
+            }
+            finally
+            {
+                con.Close();
+            }
+        }
+
+        public int Delete(int ticketId)
+        {
+            string query = $"EXEC sp_DeleteTicket {ticketId}";
+
+            return ExecuteQuery(query);
         }
 
 
 
         public DataTable FetchAll(string priority, string status, string sort, int? employeeId = null)
         {
-            DataTable dt = new DataTable();
+            string p = string.IsNullOrEmpty(priority) ? "All" : priority;
+            string s = string.IsNullOrEmpty(status) ? "All" : status;
+            string so = string.IsNullOrEmpty(sort) ? "Newest" : sort;
 
-            string empId = employeeId.HasValue
-                ? employeeId.Value.ToString()
-                : "NULL";
+            string query = $@"
+        EXEC dbo.sp_GetTicketList
+            '{p.Replace("'", "''")}',
+            '{s.Replace("'", "''")}',
+            '{so.Replace("'", "''")}',
+            {employeeId?.ToString() ?? "NULL"}";
 
-            string q = "exec sp_GetTicketList '" + priority + "', '" +
-                       status + "', '" + sort + "', " + empId;
-
-            SqlDataAdapter da = new SqlDataAdapter(q, conn);
-            da.Fill(dt);
-
-            return dt;
+            return GetData(query);
         }
 
 
 
         public DataTable FetchById(int ticketId)
         {
-            DataTable dt = new DataTable();
+            string query = $"EXEC sp_FetchTicketById {ticketId}";
 
-            string q = $"exec sp_FetchTicketById '{ticketId}'";
-
-            SqlDataAdapter da = new SqlDataAdapter(q, conn);
-            da.Fill(dt);
-
-            return dt;
-        }
-        public int AddAttachment(int ticketId, string fileName, string filePath, int employeeId)
-        {
-            string q = $"exec sp_AddTicketAttachment '{ticketId}', '{fileName}', '{filePath}', '{employeeId}'";
-
-            conn.Open();
-
-            SqlCommand cmd = new SqlCommand(q, conn);
-
-            int result = cmd.ExecuteNonQuery();
-
-            conn.Close();
-
-            return result;
+            return GetData(query);
         }
 
-        public int AddComment(int ticketId, string comment, int employeeId)
+        public DataTable FetchMyRaisedTickets(int employeeId, string priority, string status, string sort)
         {
-            string q = $"exec sp_AddTicketComment '{ticketId}', '{employeeId}', '{comment}'";
+            string p = string.IsNullOrEmpty(priority) ? "NULL" : $"'{priority.Replace("'", "''")}'";
+            string s = string.IsNullOrEmpty(status) ? "NULL" : $"'{status.Replace("'", "''")}'";
+            string so = string.IsNullOrEmpty(sort) ? "'Newest'" : $"'{sort.Replace("'", "''")}'";
 
-            conn.Open();
+            string query = $"EXEC sp_GetMyRaisedTickets {employeeId}, {p}, {s}, {so}";
 
-            SqlCommand cmd = new SqlCommand(q, conn);
-
-            int result = cmd.ExecuteNonQuery();
-
-            conn.Close();
-
-            return result;
+            return GetData(query);
         }
 
-        public int Assign(int ticketId, int assignedTo, int managerId, string comment)
+        public DataTable FetchMyRaisedTicketSummary(int employeeId)
         {
-            string q = $"exec sp_AssignTicket '{ticketId}', '{managerId}', '{assignedTo}', '{comment}'";
+            string query = $"EXEC sp_GetMyRaisedTicketSummary {employeeId}";
 
-            conn.Open();
-
-            SqlCommand cmd = new SqlCommand(q, conn);
-
-            int result = cmd.ExecuteNonQuery();
-
-            conn.Close();
-
-            return result;
+            return GetData(query);
         }
 
-        public int Close(int ticketId, int employeeId, string remarks)
+        public DataTable FetchSummary(int? employeeId = null)
         {
-            string q = $"exec sp_CloseTicket '{ticketId}', '{employeeId}', '{remarks}'";
 
-            conn.Open();
+            string query = $"EXEC sp_GetTicketSummary {employeeId?.ToString() ?? "NULL"}";
 
-            SqlCommand cmd = new SqlCommand(q, conn);
-
-            int result = cmd.ExecuteNonQuery();
-
-            conn.Close();
-
-            return result;
+            return GetData(query);
         }
 
-        public int Create(string title, string category, string subject, string description, string priority, string visibility, int employeeId)
+
+        public List<Employee> FetchUsers()
         {
-            string q = $"exec sp_RaiseTicket '{title}', '{category}', '{subject}', '{description}', '{priority}', '{visibility}', '{employeeId}'";
+            List<Employee> users = new List<Employee>();
 
-            conn.Open();
+            using (SqlConnection con = new SqlConnection(
+                ConfigurationManager.ConnectionStrings["dbconn"].ConnectionString))
+            {
+                string query = @"
+            SELECT DISTINCT
+                e.EmployeeId,
+                m.UserId,
+                e.EmployeeName,
+                e.Email
+            FROM dbo.UserEmployeeMap m
+            INNER JOIN dbo.Employees e
+                ON e.EmployeeId = m.EmployeeId
+            INNER JOIN dbo.[User] u
+                ON u.UserId = m.UserId
+            ORDER BY e.EmployeeName";
 
-            SqlCommand cmd = new SqlCommand(q, conn);
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    con.Open();
 
-            int ticketId = Convert.ToInt32(cmd.ExecuteScalar());
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        while (dr.Read())
+                        {
+                            Employee emp = new Employee();
 
-            conn.Close();
+                            emp.EmployeeId = Convert.ToInt32(dr["EmployeeId"]);
+                            emp.UserId = Convert.ToInt32(dr["UserId"]);
+                            emp.EmployeeName = dr["EmployeeName"].ToString();
+                            emp.Email = dr["Email"].ToString();
 
-            return ticketId;
+                            users.Add(emp);
+                        }
+                    }
+                }
+            }
 
+            return users;
+        }
+
+
+        public int GetEmployeeId(int userId)
+        {
+            string query = $"SELECT EmployeeId FROM dbo.UserEmployeeMap WHERE UserId = {userId}";
+
+            SqlConnection con = new SqlConnection(conStr);
+            SqlCommand cmd = new SqlCommand(query, con);
+
+            try
+            {
+                con.Open();
+
+                object result = cmd.ExecuteScalar();
+
+                if (result == null || result == DBNull.Value)
+                    return 0;
+
+                return Convert.ToInt32(result);
+            }
+            finally
+            {
+                con.Close();
+            }
         }
 
         public int Reopen(int ticketId, int employeeId, string remarks)
         {
-            string q = $"exec sp_ReopenTicket '{ticketId}', '{employeeId}', '{remarks}'";
+            string query = $@"
+                EXEC sp_ReopenTicket
+                {ticketId},
+                {employeeId},
+                '{remarks.Replace("'", "''")}'";
 
-            conn.Open();
-
-            SqlCommand cmd = new SqlCommand(q, conn);
-
-            int result = cmd.ExecuteNonQuery();
-
-            conn.Close();
-
-            return result;
+            return ExecuteQuery(query);
         }
 
         public int Resolve(int ticketId, int employeeId, string solution, string notes)
         {
-            string q = $"exec sp_ResolveTicket '{ticketId}', '{employeeId}', '{solution}', '{notes}'";
+            string n = string.IsNullOrWhiteSpace(notes)
+                ? "NULL" : $"'{notes.Replace("'", "''")}'";
 
-            conn.Open();
+            string query = $@"
+                EXEC sp_ResolveTicket
+                {ticketId},
+                {employeeId},
+                '{solution.Replace("'", "''")}',
+                {n}";
 
-            SqlCommand cmd = new SqlCommand(q, conn);
-
-            int result = cmd.ExecuteNonQuery();
-
-            conn.Close();
-
-            return result;
+            return ExecuteQuery(query);
         }
 
-        public int StartWork(int ticketId, int employeeId)
+
+        public int Close(int ticketId, int employeeId, string remarks)
         {
-            string q = $"exec sp_StartWork '{ticketId}', '{employeeId}'";
+            string query = $@"
+                EXEC sp_CloseTicket
+                {ticketId},
+                {employeeId},
+                '{remarks.Replace("'", "''")}'";
 
-            conn.Open();
-
-            SqlCommand cmd = new SqlCommand(q, conn);
-
-            int result = cmd.ExecuteNonQuery();
-
-            conn.Close();
-
-            return result;
+            return ExecuteQuery(query);
         }
 
-        public List<Employee> FetchUsers()
-        {
-            List<Employee> list = new List<Employee>();
-
-            conn.Open();
-
-            SqlCommand cmd = new SqlCommand("exec sp_FetchTicketUsers", conn);
-
-            SqlDataReader dr = cmd.ExecuteReader();
-
-            while (dr.Read())
-            {
-                Employee u = new Employee();
-
-                u.EmployeeId = Convert.ToInt32(dr["EmployeeId"]);
-                u.EmployeeName = dr["EmployeeName"].ToString();
-
-                list.Add(u);
-            }
-
-            dr.Close();
-            conn.Close();
-
-            return list;
-        }
 
         public int Update(int ticketId, string title, string category, string subject, string description, string priority, string visibility)
         {
-            string q = $"exec sp_UpdateTicket '{ticketId}', '{title}', " +
-              $"'{category}', '{subject}', '{description}', " +
-              $"'{priority}', '{visibility}'";
+            string query = $@"
+                EXEC sp_UpdateTicket
+                {ticketId},
+                '{title.Replace("'", "''")}',
+                '{category.Replace("'", "''")}',
+                '{subject.Replace("'", "''")}',
+                '{description.Replace("'", "''")}',
+                '{priority.Replace("'", "''")}',
+                '{visibility.Replace("'", "''")}'";
 
-            conn.Open();
-
-            SqlCommand cmd = new SqlCommand(q, conn);
-
-            int result = cmd.ExecuteNonQuery();
-
-            conn.Close();
-
-            return result;
+            return ExecuteQuery(query);
         }
 
-        public int Delete(int ticketId)
+        private DataTable GetData(string query)
         {
-            string q = $"exec sp_DeleteTicket '{ticketId}'";
+            DataTable dt = new DataTable();
 
-            conn.Open();
+            SqlConnection con = new SqlConnection(conStr);
+            SqlCommand cmd = new SqlCommand(query, con);
+            SqlDataAdapter da = new SqlDataAdapter(cmd);
 
-            SqlCommand cmd = new SqlCommand(q, conn);
+            try
+            {
+                da.Fill(dt);
+            }
+            finally
+            {
+                con.Close();
+                da.Dispose();
+                cmd.Dispose();
+                con.Dispose();
+            }
 
-            int result = cmd.ExecuteNonQuery();
+            return dt;
+        }
 
-            conn.Close();
 
-            return result;
+        private int ExecuteQuery(string query)
+        {
+            SqlConnection con = new SqlConnection(conStr);
+            SqlCommand cmd = new SqlCommand(query, con);
+
+            try
+            {
+                con.Open();
+
+                return cmd.ExecuteNonQuery();
+            }
+            finally
+            {
+                con.Close();
+                cmd.Dispose();
+                con.Dispose();
+            }
         }
     }
 }

@@ -35,6 +35,9 @@ namespace HRMS
             {
                 string employeeName = (employee.FirstName + " " + employee.LastName).Trim();
 
+                lblEmployeeName.Text = employeeName;
+                lblEmployeeEmail.Text = employee.Email;
+
                 string imagePath = ResolveUrl("~/assets/img/profiles/avatar-12.jpg");
 
                 if (!string.IsNullOrWhiteSpace(employee.ProfilePicture))
@@ -51,12 +54,14 @@ namespace HRMS
                     }
                 }
 
+                // Set profile images after imagePath is ready
+                imgEmployeeDesktop.ImageUrl = imagePath;
                 imgEmployeeMobile.ImageUrl = imagePath;
+
                 Label1.Text = employeeName;
                 lblEmployeeMobileEmail.Text = employee.Email;
             }
         }
-
         protected void Button1_Click(object sender, EventArgs e)
         {
             Session.Abandon();
