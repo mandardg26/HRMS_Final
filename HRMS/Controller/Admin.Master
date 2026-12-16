@@ -580,7 +580,7 @@
                             </li>
 
                             <!-- Performance & Goal -->
-                            <li class="submenu">
+                           <%-- <li class="submenu">
                                 <a href="#">
                                     <i class="ti ti-chart-line"></i>
                                     <span>Performance &amp; Goal</span>
@@ -592,7 +592,7 @@
 
 
                                 </ul>
-                            </li>
+                            </li>--%>
 
                             <!-- Master Documents -->
                             <li class="submenu">

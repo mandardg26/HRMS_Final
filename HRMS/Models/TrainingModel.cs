@@ -12,8 +12,7 @@ namespace HRMS.Models
         public int TrainerId { get; set; }
         public int TrainingTypeId { get; set; }
         public int UserId { get; set; }
-        public string TrainingCost { get; set; }
-      
+        public decimal TrainingCost { get; set; }
         public string Description { get; set; }
         public string Status { get; set; }
         public string StartDate { get; set; }

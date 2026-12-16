@@ -5,6 +5,7 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using System.IO;
+using System.Text.RegularExpressions;
 using ClosedXML.Excel;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
@@ -31,7 +32,18 @@ namespace HRMS.Controller
 
         protected void btnSaveEmployee_Click(object sender, EventArgs e)
         {
-            string fname = txtFirstName.Text;
+            Page.Validate("AddEmployee");
+
+            if (!Page.IsValid)
+            {
+                ScriptManager.RegisterStartupScript(
+                    this, this.GetType(), "OpenAddEmployeeModal",
+                    "bootstrap.Modal.getOrCreateInstance(document.getElementById('add_employee')).show();",
+                    true);
+                return;
+            }
+
+            string fname = txtFirstName.Text.Trim();
             string lname = txtLastName.Text;
             string email = txtEmail.Text;
             string password = txtPassword.Text;
@@ -63,9 +75,9 @@ namespace HRMS.Controller
             {
                 FirstName = fname,
                 LastName = lname,
-                Email = email,
+                Email = email.Trim(),
                 PasswordHash = password,
-                PhoneNumber = phone,
+                PhoneNumber = phone.Trim(),
                 RoleId = role,
                 DepartmentId = dept,
                 DesignationtId = desig,
@@ -147,6 +159,17 @@ namespace HRMS.Controller
 
         protected void btnUpdateEmployee_Click(object sender, EventArgs e)
         {
+            Page.Validate("EditEmployee");
+
+            if (!Page.IsValid)
+            {
+                ScriptManager.RegisterStartupScript(
+                    this, this.GetType(), "OpenEditEmployeeModal",
+                    "bootstrap.Modal.getOrCreateInstance(document.getElementById('edit_employee')).show();",
+                    true);
+                return;
+            }
+
             int id = Convert.ToInt32(ViewState["EditUserId"]);
 
             string imagePath = ViewState["EditProfileImage"].ToString();
@@ -154,10 +177,10 @@ namespace HRMS.Controller
             var emp = new Employees()
             {
                 UserId = id,
-                FirstName = txtEditFirstName.Text,
+                FirstName = txtEditFirstName.Text.Trim(),
                 LastName = txtEditLastName.Text,
-                Email = txtEditEmail.Text,
-                PhoneNumber = txtEditPhoneNumber.Text,
+                Email = txtEditEmail.Text.Trim(),
+                PhoneNumber = txtEditPhoneNumber.Text.Trim(),
                 RoleId = int.Parse(ddlEditRole.SelectedValue),
                 DepartmentId = int.Parse(ddlEditDepartment.SelectedValue),
                 DesignationtId = int.Parse(ddlEditDesignation.SelectedValue),

@@ -5,7 +5,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
     <title>Add Training</title>
-     <style>
+    <style>
         body {
             font-family: Arial, sans-serif;
             background: #f5f6f8;
@@ -13,81 +13,96 @@
             color: #172b4d;
         }
 
+        /* Smaller form: fixed max width, centered */
         .training-card {
             background: #fff;
-            padding: 25px 30px;
+            padding: 18px 22px;
             border: 1px solid #e5e7eb;
             border-radius: 6px;
-            margin: 15px 20px;
+            margin: 15px auto;
+            max-width: 560px;
         }
 
         .training-title {
-            font-size: 24px;
+            font-size: 20px;
             font-weight: 600;
-            margin: 0 0 30px 0;
+            margin: 0 0 16px 0;
             color: #172b4d;
         }
 
         .training-field {
-            margin-bottom: 2px;
+            margin-bottom: 8px;
         }
 
         .training-field label {
             display: block;
             color: #64748b;
-            font-size: 16px;
+            font-size: 13px;
             margin-bottom: 3px;
         }
 
         .training-control {
             display: block;
             width: 100%;
-            height: 46px;
-            padding: 8px 12px;
+            height: 34px;
+            padding: 4px 10px;
             border: 1px solid #dfe3e8;
             border-radius: 6px;
-            font-size: 16px;
+            font-size: 14px;
             color: #172b4d;
             background: #fff;
             box-sizing: border-box;
         }
 
         textarea.training-control {
-            height: 76px;
+            height: 56px;
             resize: vertical;
         }
 
         .training-actions {
             text-align: right;
-            margin-top: 55px;
+            margin-top: 18px;
+        }
+
+        .btn-submit-training,
+        .btn-cancel-training {
+            border: none;
+            border-radius: 6px;
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-left: 8px;
         }
 
         .btn-submit-training {
             background: #ff681f;
             color: #fff;
-            border: none;
-            border-radius: 6px;
-            padding: 13px 22px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
         }
 
         .btn-submit-training:hover {
             background: #e95a16;
         }
 
+        .btn-cancel-training {
+            background: #e5e7eb;
+            color: #172b4d;
+        }
+
+        .btn-cancel-training:hover {
+            background: #d1d5db;
+        }
+
         .message {
             display: block;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
+            font-size: 14px;
         }
     </style>
-   
-
 </head>
 <body>
     <form id="form1" runat="server">
-         <div class="training-card">
+        <div class="training-card">
 
             <h2 class="training-title">Add Training List</h2>
 
@@ -158,6 +173,13 @@
             </div>
 
             <div class="training-actions">
+                <%-- Cancel / Back: goes to the previous page, no postback --%>
+                <asp:Button ID="btnCancel" runat="server"
+                    Text="Cancel"
+                    CssClass="btn-cancel-training"
+                    CausesValidation="false"
+                    OnClientClick="history.back(); return false;" />
+
                 <asp:Button ID="btnSave" runat="server"
                     Text="Submit"
                     CssClass="btn-submit-training"

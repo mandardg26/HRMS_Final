@@ -333,14 +333,27 @@
     </div>
     <!-- /Delete Confirmation Modal -->
 
-    <script>
-        function openDeleteProjectModal(projectId, projectName) {
-            document.getElementById('<%= hdnDeleteProjectId.ClientID %>').value = projectId;
-            document.getElementById('delProjectName').textContent = projectName || 'this project';
-            if (window.bootstrap) {
-                bootstrap.Modal.getOrCreateInstance(document.getElementById('delete_modal')).show();
-            }
-        }
-    </script>
+<script>
+// @ts-nocheck
 
+function openDeleteProjectModal(projectId, projectName) {
+
+    var hiddenField = document.getElementById('<%= hdnDeleteProjectId.ClientID %>');
+        var projectNameElement = document.getElementById('delProjectName');
+
+        if (hiddenField) {
+            hiddenField.value = String(projectId);
+        }
+
+        if (projectNameElement) {
+            projectNameElement.textContent = projectName || 'this project';
+        }
+
+        var modalElement = document.getElementById('delete_modal');
+
+        if (modalElement && window.bootstrap) {
+            bootstrap.Modal.getOrCreateInstance(modalElement).show();
+        }
+    }
+</script>
 </asp:Content>

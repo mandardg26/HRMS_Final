@@ -32,7 +32,7 @@ namespace HRMS.Controller
             }
         }
 
-             private void BindTrainers()
+        private void BindTrainers()
         {
             ddlTrainer.DataSource = ts.FetchTrainers();
 
@@ -47,7 +47,7 @@ namespace HRMS.Controller
             );
         }
 
-        
+
 
         private void BindTrainingTypes()
         {
@@ -64,7 +64,7 @@ namespace HRMS.Controller
             );
         }
 
-       
+
 
         private void BindEmployees()
         {
@@ -89,7 +89,7 @@ namespace HRMS.Controller
                 lblMessage.ForeColor =
                     System.Drawing.Color.Red;
 
-             
+
                 int trainerId;
 
                 if (!int.TryParse(
@@ -100,7 +100,7 @@ namespace HRMS.Controller
                     return;
                 }
 
-             
+
                 int trainingTypeId;
 
                 if (!int.TryParse(
@@ -111,7 +111,7 @@ namespace HRMS.Controller
                     return;
                 }
 
-                
+
                 int userId;
 
                 if (!int.TryParse(
@@ -122,7 +122,7 @@ namespace HRMS.Controller
                     return;
                 }
 
-              
+
                 decimal cost;
 
                 if (!decimal.TryParse(
@@ -136,7 +136,7 @@ namespace HRMS.Controller
                     return;
                 }
 
-             
+
                 if (string.IsNullOrWhiteSpace(txtDescription.Text))
                 {
                     lblMessage.Text =
@@ -152,7 +152,7 @@ namespace HRMS.Controller
                     return;
                 }
 
-             
+
                 DateTime startDate;
 
                 if (!DateTime.TryParseExact(
@@ -181,7 +181,7 @@ namespace HRMS.Controller
                     return;
                 }
 
-               
+
                 if (endDate < startDate)
                 {
                     lblMessage.Text =
@@ -189,7 +189,7 @@ namespace HRMS.Controller
                     return;
                 }
 
-               
+
 
                 TrainingModel tm = new TrainingModel();
 
@@ -198,10 +198,7 @@ namespace HRMS.Controller
                 tm.TrainingTypeId = trainingTypeId;
 
                 tm.UserId = userId;
-
-                tm.TrainingCost =
-                    cost.ToString(CultureInfo.InvariantCulture);
-
+                tm.TrainingCost = System.Convert.ToDecimal(txtTrainingCost.Text);
                 tm.Description =
                     txtDescription.Text.Trim();
 
@@ -214,10 +211,10 @@ namespace HRMS.Controller
                 tm.EndDate =
                     endDate.ToString("yyyy-MM-dd");
 
-               
+
                 string createdBy = Session["Admin"].ToString();
 
-               
+
 
                 bool result = ts.Save(tm, createdBy);
 
@@ -250,7 +247,7 @@ namespace HRMS.Controller
             }
         }
 
-        
+
 
         protected void btnClear_Click(object sender, EventArgs e)
         {
@@ -259,7 +256,7 @@ namespace HRMS.Controller
             lblMessage.Text = "";
         }
 
-        
+
 
         private void ClearFields()
         {
@@ -279,4 +276,4 @@ namespace HRMS.Controller
     }
 
 
-    }
+}

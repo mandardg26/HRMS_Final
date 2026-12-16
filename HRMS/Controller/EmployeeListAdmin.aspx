@@ -285,11 +285,11 @@
                                             <td><%# Eval("DesignationName") %></td>
                                             <td><%# Eval("DateOfJoining", "{0:dd MMM yyyy}") %></td>
                                             <td>
-                                                <span class='badge <%# Eval("Status").ToString() == "Active" ? "badge-success" : "badge-danger" %> d-inline-flex align-items-center badge-xs'>
-                                                    <i class="ti ti-point-filled me-1"></i>
+                                                <span class='<%# Eval("Status").ToString() == "Inactive" ? "badge badge-danger" : "badge badge-success" %>'>
                                                     <%# Eval("Status") %>
-                                              </span>
+                                                    </span>
                                             </td>
+
 
                                             <td><%# Eval("ReportingManagerName") %></td>
                                             <td><%# Eval("CreatedBy") %></td>

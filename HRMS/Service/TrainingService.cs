@@ -1,4 +1,5 @@
-﻿using HRMS.Interface;
+﻿using DocumentFormat.OpenXml.EMMA;
+using HRMS.Interface;
 using HRMS.Models;
 using System;
 using System.Collections.Generic;
@@ -10,7 +11,7 @@ using System.Globalization;
 namespace HRMS.TrainingServices
 {
 
-    
+
     public class LookupItem
     {
         public int Id { get; set; }
@@ -68,7 +69,7 @@ namespace HRMS.TrainingServices
                     t.TrainerName = dr["TrainerName"].ToString();
                     t.TrainingTypeName = dr["TrainingTypeName"].ToString();
 
-                    
+
                     if (HasColumn(dr, "EmployeeName"))
                     {
                         t.EmployeeName = dr["EmployeeName"].ToString();
@@ -78,7 +79,7 @@ namespace HRMS.TrainingServices
                         t.EmployeeName = "";
                     }
 
-                    t.TrainingCost = dr["TrainingCost"].ToString();
+                    t.TrainingCost = Convert.ToDecimal(dr["TrainingCost"]);
                     t.Description = dr["Description"].ToString();
                     t.Status = dr["Status"].ToString();
 
@@ -113,7 +114,7 @@ namespace HRMS.TrainingServices
             return list;
         }
 
-       
+
         private bool HasColumn(SqlDataReader dr, string columnName)
         {
             for (int i = 0; i < dr.FieldCount; i++)
@@ -149,7 +150,7 @@ namespace HRMS.TrainingServices
                 t.TrainingTypeId = Convert.ToInt32(dr["TrainingTypeId"]);
                 t.UserId = Convert.ToInt32(dr["UserId"]);
 
-                t.TrainingCost = dr["TrainingCost"].ToString();
+                t.TrainingCost = Convert.ToDecimal(dr["TrainingCost"]);
                 t.Description = dr["Description"].ToString();
                 t.Status = dr["Status"].ToString();
 
@@ -220,7 +221,7 @@ namespace HRMS.TrainingServices
 
         public bool Save(TrainingModel t, string createdBy)
         {
-            string q = $"exec sp_saveTraining '{t.TrainerId}', '{t.TrainingTypeId}', '{t.UserId}', '{t.TrainingCost}', '{t.Description}', '{t.Status}', '{t.StartDate}', '{t.EndDate}', '{createdBy}'";
+            string q = $"exec sp_saveTraining {t.TrainerId}, {t.TrainingTypeId}, {t.UserId}, {t.TrainingCost.ToString(CultureInfo.InvariantCulture)}, '{t.Description}', '{t.Status}', '{t.StartDate}', '{t.EndDate}', '{createdBy}'";
 
             conn.Open();
 
@@ -235,7 +236,7 @@ namespace HRMS.TrainingServices
 
         public bool Update(TrainingModel t, string modifiedBy)
         {
-            string q = $"exec sp_updateTraining '{t.TrainingId}', '{t.TrainerId}', '{t.TrainingTypeId}', '{t.UserId}', '{t.TrainingCost}', '{t.Description}', '{t.Status}', '{t.StartDate}', '{t.EndDate}', '{modifiedBy}'";
+            string q = $"exec sp_updateTraining {t.TrainingId}, {t.TrainerId}, {t.TrainingTypeId}, {t.UserId}, {t.TrainingCost.ToString(CultureInfo.InvariantCulture)}, '{t.Description}', '{t.Status}', '{t.StartDate}', '{t.EndDate}', '{modifiedBy}'";
 
             conn.Open();
 
@@ -247,7 +248,6 @@ namespace HRMS.TrainingServices
 
             return result > 0;
         }
-
 
         public List<LookupItem> FetchEmployees()
         {
